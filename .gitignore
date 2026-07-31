@@ -1,0 +1,18 @@
+# 依赖
+node_modules/
+
+# 构建产物
+frontend/out/
+frontend/.next/
+
+# 临时文件
+*.tgz
+*.zip
+
+# 系统
+.DS_Store
+Thumbs.db
+
+# 环境
+.env
+.env.local

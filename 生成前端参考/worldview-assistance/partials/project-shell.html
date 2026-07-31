@@ -1,0 +1,35 @@
+<!-- ============================================================
+     WorldviewAssistance · Project Shell (shared snippets)
+     This partial documents shared regions consumed by all leaf pages.
+     Leaf pages are standalone HTML; they do NOT physically include
+     this file. Shared design system is delivered via colors_and_type.css
+     + apply-html-head-contract.mjs head. Pages copy these snippets.
+     ============================================================ -->
+
+<!-- ===== Shared: Theme Toggle (light/dark/system) ===== -->
+<!-- Place in top bar / header of every page. JS toggles html.light|html.dark -->
+<button class="wa-icon-btn" id="theme-toggle" aria-label="切换主题" title="切换主题">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-moon" style="display:none"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+</button>
+
+<!-- ===== Shared: Theme Toggle JS (inline in each page) ===== -->
+<script>
+(function(){
+  var root = document.documentElement;
+  var saved = localStorage.getItem('wa-theme');
+  if (saved === 'dark') root.classList.replace('light','dark');
+  else if (saved === 'light') root.classList.replace('dark','light');
+  var btn = document.getElementById('theme-toggle');
+  if (btn) btn.addEventListener('click', function(){
+    var isDark = root.classList.toggle('dark');
+    root.classList.toggle('light', !isDark);
+    localStorage.setItem('wa-theme', isDark ? 'dark' : 'light');
+    var sun = btn.querySelector('.icon-sun'), moon = btn.querySelector('.icon-moon');
+    if (sun && moon){ sun.style.display = isDark ? 'none' : 'block'; moon.style.display = isDark ? 'block' : 'none'; }
+  });
+})();
+</script>
+
+<!-- ===== Shared: Inline SVG icon set (Lucide-style, stroke) ===== -->
+<!-- globe (世界观), users (人物), clock (时间线), list-checks (大纲), bookmark (摘录), sparkles (提示词), bot (AI开关), search, send, copy, refresh, plus, settings, chevron-down, x, arrow-left, check, trash, download, eye, eye-off, paperclip, menu -->

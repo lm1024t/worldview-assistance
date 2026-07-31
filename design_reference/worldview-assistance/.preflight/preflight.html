@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preflight</title>
+    <style id="theme-vars">
+/* WorldviewAssistance 品牌 CSS
+   配色：浅蓝 / 黑 / 浅灰 / 白
+   视觉：玻璃拟态卡片（glassmorphism）
+   brandPrefix: wa */
+
+:root {
+  /* ===== 主品牌色：浅蓝（单一品牌色相，仅生成 tints） ===== */
+  --wa-primary-50:  #eef6ff;
+  --wa-primary-100: #d9ecff;
+  --wa-primary-200: #bcdeff;
+  --wa-primary-300: #8ec8ff;
+  --wa-primary-400: #59a8ff;
+  --wa-primary-500: #3b8efc;   /* 品牌主色 */
+  --wa-primary-600: #2570ec;
+  --wa-primary-700: #1d5bd4;
+  --wa-primary-800: #1e4bac;
+  --wa-primary-900: #1d4187;
+
+  /* ===== 中性色：黑 / 浅灰 / 白 ===== */
+  --wa-neutral-0:   #ffffff;
+  --wa-neutral-50:  #f7f9fc;
+  --wa-neutral-100: #eef2f7;
+  --wa-neutral-200: #e2e8f0;
+  --wa-neutral-300: #cbd5e1;
+  --wa-neutral-400: #94a3b8;
+  --wa-neutral-500: #64748b;
+  --wa-neutral-600: #475569;
+  --wa-neutral-700: #334155;
+  --wa-neutral-800: #1e293b;
+  --wa-neutral-900: #0f172a;   /* 近黑 */
+  --wa-neutral-950: #020617;   /* 纯黑底色 */
+
+  /* ===== 语义状态色（仅用于状态，非身份/分类） ===== */
+  --state-success: #16a34a;
+  --state-warning: #d97706;
+  --state-error:   #dc2626;
+  --state-info:    #3b8efc;
+
+  /* ===== 语义别名（供 apply-html-head-contract.mjs 使用） ===== */
+  --wa-background:         var(--wa-neutral-50);
+  --wa-foreground:         var(--wa-neutral-900);
+  --wa-card:               rgba(255, 255, 255, 0.72);
+  --wa-card-foreground:    var(--wa-neutral-900);
+  --wa-popover:            rgba(255, 255, 255, 0.92);
+  --wa-popover-foreground: var(--wa-neutral-900);
+  --wa-primary:            var(--wa-primary-500);
+  --wa-primary-foreground: var(--wa-neutral-0);
+  --wa-muted:              var(--wa-neutral-100);
+  --wa-muted-foreground:   var(--wa-neutral-500);
+  --wa-border:             rgba(15, 23, 42, 0.08);
+  --wa-input:              rgba(15, 23, 42, 0.12);
+  --wa-ring:               var(--wa-primary-500);
+
+  /* ===== 圆角（克制尺度，不超过 16px） ===== */
+  --wa-radius-small:  4px;
+  --wa-radius-medium: 8px;
+  --wa-radius-large:  12px;
+  --wa-radius-full:   9999px;
+
+  --radius-sm: var(--wa-radius-small);
+  --radius-md: var(--wa-radius-medium);
+  --radius-lg: var(--wa-radius-large);
+  --radius-full: var(--wa-radius-full);
+
+  /* ===== 玻璃拟态层 ===== */
+  --wa-glass-bg:        rgba(255, 255, 255, 0.62);
+  --wa-glass-bg-strong: rgba(255, 255, 255, 0.80);
+  --wa-glass-border:    rgba(255, 255, 255, 0.55);
+  --wa-glass-blur:      18px;
+
+  /* 浮层阴影（仅浮层使用） */
+  --wa-shadow-popover: 0 12px 32px -8px rgba(15, 23, 42, 0.16), 0 2px 8px -2px rgba(15, 23, 42, 0.08);
+  --wa-shadow-modal:   0 24px 64px -16px rgba(15, 23, 42, 0.24), 0 4px 16px -4px rgba(15, 23, 42, 0.12);
+
+  /* ===== 字体系统 ===== */
+  --wa-font-sans: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --wa-font-mono: "JetBrains Mono", "Fira Code", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --font-sans: var(--wa-font-sans);
+  --font-mono: var(--wa-font-mono);
+
+  /* 行高尺度 */
+  --wa-leading-tight:  1.2;
+  --wa-leading-normal: 1.55;
+  --wa-leading-loose:  1.8;
+}
+
+.dark {
+  /* 深色模式语义覆盖（玻璃拟态在深色下保持质感） */
+  --wa-background:         var(--wa-neutral-950);
+  --wa-foreground:         var(--wa-neutral-100);
+  --wa-card:               rgba(30, 41, 59, 0.62);
+  --wa-card-foreground:    var(--wa-neutral-100);
+  --wa-popover:            rgba(15, 23, 42, 0.92);
+  --wa-popover-foreground: var(--wa-neutral-100);
+  --wa-muted:              rgba(30, 41, 59, 0.6);
+  --wa-muted-foreground:   var(--wa-neutral-400);
+  --wa-border:             rgba(255, 255, 255, 0.08);
+  --wa-input:              rgba(255, 255, 255, 0.12);
+
+  --wa-glass-bg:        rgba(30, 41, 59, 0.55);
+  --wa-glass-bg-strong: rgba(30, 41, 59, 0.78);
+  --wa-glass-border:    rgba(148, 163, 184, 0.18);
+
+  --wa-primary-foreground: var(--wa-neutral-0);
+}
+
+/* ===== Tailwind @theme inline 映射 ===== */
+@theme inline {
+  --color-background: var(--wa-background);
+  --color-foreground: var(--wa-foreground);
+  --color-card: var(--wa-card);
+  --color-card-foreground: var(--wa-card-foreground);
+  --color-popover: var(--wa-popover);
+  --color-popover-foreground: var(--wa-popover-foreground);
+  --color-primary: var(--wa-primary);
+  --color-primary-foreground: var(--wa-primary-foreground);
+  --color-muted: var(--wa-muted);
+  --color-muted-foreground: var(--wa-muted-foreground);
+  --color-border: var(--wa-border);
+  --color-input: var(--wa-input);
+  --color-ring: var(--wa-ring);
+
+  --color-primary-50:  var(--wa-primary-50);
+  --color-primary-100: var(--wa-primary-100);
+  --color-primary-200: var(--wa-primary-200);
+  --color-primary-300: var(--wa-primary-300);
+  --color-primary-400: var(--wa-primary-400);
+  --color-primary-500: var(--wa-primary-500);
+  --color-primary-600: var(--wa-primary-600);
+  --color-primary-700: var(--wa-primary-700);
+  --color-primary-800: var(--wa-primary-800);
+  --color-primary-900: var(--wa-primary-900);
+
+  --color-neutral-0:   var(--wa-neutral-0);
+  --color-neutral-50:  var(--wa-neutral-50);
+  --color-neutral-100: var(--wa-neutral-100);
+  --color-neutral-200: var(--wa-neutral-200);
+  --color-neutral-300: var(--wa-neutral-300);
+  --color-neutral-400: var(--wa-neutral-400);
+  --color-neutral-500: var(--wa-neutral-500);
+  --color-neutral-600: var(--wa-neutral-600);
+  --color-neutral-700: var(--wa-neutral-700);
+  --color-neutral-800: var(--wa-neutral-800);
+  --color-neutral-900: var(--wa-neutral-900);
+  --color-neutral-950: var(--wa-neutral-950);
+
+  --color-state-success: var(--state-success);
+  --color-state-warning: var(--state-warning);
+  --color-state-error:   var(--state-error);
+  --color-state-info:    var(--state-info);
+
+  --font-sans: var(--wa-font-sans);
+  --font-mono: var(--wa-font-mono);
+
+  --radius-sm:   var(--wa-radius-small);
+  --radius-md:   var(--wa-radius-medium);
+  --radius-lg:   var(--wa-radius-large);
+  --radius-full: var(--wa-radius-full);
+}
+
+/* ===== 基础排版类 ===== */
+.font-sans { font-family: var(--wa-font-sans); }
+.font-mono { font-family: var(--wa-font-mono); }
+
+.text-xs   { font-size: 12px; line-height: 1.5; }
+.text-sm   { font-size: 13px; line-height: 1.55; }
+.text-base { font-size: 15px; line-height: 1.6; }
+.text-lg   { font-size: 18px; line-height: 1.5; }
+.text-xl   { font-size: 22px; line-height: 1.4; }
+.text-2xl  { font-size: 28px; line-height: 1.3; }
+.text-3xl  { font-size: 36px; line-height: 1.25; }
+
+.font-medium  { font-weight: 500; }
+.font-semibold{ font-weight: 600; }
+.font-bold    { font-weight: 700; }
+
+/* ===== 玻璃拟态卡片基类 ===== */
+.glass-card {
+  background: var(--wa-glass-bg);
+  backdrop-filter: blur(var(--wa-glass-blur)) saturate(150%);
+  -webkit-backdrop-filter: blur(var(--wa-glass-blur)) saturate(150%);
+  border: 1px solid var(--wa-glass-border);
+  border-radius: var(--wa-radius-large);
+  box-shadow: 0 1px 0 0 rgba(255,255,255,0.5) inset, 0 1px 2px 0 rgba(15,23,42,0.03);
+}
+
+.glass-card-strong {
+  background: var(--wa-glass-bg-strong);
+  backdrop-filter: blur(calc(var(--wa-glass-blur) + 4px)) saturate(160%);
+  -webkit-backdrop-filter: blur(calc(var(--wa-glass-blur) + 4px)) saturate(160%);
+  border: 1px solid var(--wa-glass-border);
+  border-radius: var(--wa-radius-large);
+}
+
+/* 浮层（modal / popover / dropdown / toast） */
+.glass-popover {
+  background: var(--wa-popover);
+  backdrop-filter: blur(calc(var(--wa-glass-blur) + 8px)) saturate(180%);
+  -webkit-backdrop-filter: blur(calc(var(--wa-glass-blur) + 8px)) saturate(180%);
+  border: 1px solid var(--wa-glass-border);
+  border-radius: var(--wa-radius-large);
+  box-shadow: var(--wa-shadow-popover);
+}
+
+/* 背景氛围层（浅蓝渐变 + 噪点纹理感） */
+.app-bg {
+  background:
+    radial-gradient(1200px 600px at 12% -10%, var(--wa-primary-50) 0%, transparent 55%),
+    radial-gradient(1000px 500px at 100% 0%, var(--wa-primary-100) 0%, transparent 50%),
+    linear-gradient(180deg, var(--wa-neutral-50) 0%, var(--wa-neutral-100) 100%);
+  min-height: 100vh;
+}
+
+.dark .app-bg {
+  background:
+    radial-gradient(1200px 600px at 12% -10%, rgba(59,142,252,0.12) 0%, transparent 55%),
+    radial-gradient(1000px 500px at 100% 0%, rgba(37,112,236,0.10) 0%, transparent 50%),
+    linear-gradient(180deg, var(--wa-neutral-950) 0%, #060a16 100%);
+}
+
+/* 分隔条（拖拽手柄） */
+.resize-handle {
+  background: var(--wa-border);
+  transition: background 0.15s ease;
+}
+.resize-handle:hover { background: var(--wa-primary-300); }
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-background: var(--wa-background);
+    --color-foreground: var(--wa-foreground);
+    --color-card: var(--wa-card);
+    --color-card-foreground: var(--wa-card-foreground);
+    --color-popover: var(--wa-popover);
+    --color-popover-foreground: var(--wa-popover-foreground);
+    --color-primary: var(--wa-primary);
+    --color-primary-foreground: var(--wa-primary-foreground);
+    --color-muted: var(--wa-muted);
+    --color-muted-foreground: var(--wa-muted-foreground);
+    --color-border: var(--wa-border);
+    --color-input: var(--wa-input);
+    --color-ring: var(--wa-ring);
+    --color-primary-50: var(--wa-primary-50);
+    --color-primary-100: var(--wa-primary-100);
+    --color-primary-200: var(--wa-primary-200);
+    --color-primary-300: var(--wa-primary-300);
+    --color-primary-400: var(--wa-primary-400);
+    --color-primary-500: var(--wa-primary-500);
+    --color-primary-600: var(--wa-primary-600);
+    --color-primary-700: var(--wa-primary-700);
+    --color-primary-800: var(--wa-primary-800);
+    --color-primary-900: var(--wa-primary-900);
+    --color-neutral-0: var(--wa-neutral-0);
+    --color-neutral-50: var(--wa-neutral-50);
+    --color-neutral-100: var(--wa-neutral-100);
+    --color-neutral-200: var(--wa-neutral-200);
+    --color-neutral-300: var(--wa-neutral-300);
+    --color-neutral-400: var(--wa-neutral-400);
+    --color-neutral-500: var(--wa-neutral-500);
+    --color-neutral-600: var(--wa-neutral-600);
+    --color-neutral-700: var(--wa-neutral-700);
+    --color-neutral-800: var(--wa-neutral-800);
+    --color-neutral-900: var(--wa-neutral-900);
+    --color-neutral-950: var(--wa-neutral-950);
+    --color-state-success: var(--state-success);
+    --color-state-warning: var(--state-warning);
+    --color-state-error: var(--state-error);
+    --color-state-info: var(--state-info);
+    --radius-sm: var(--wa-radius-small);
+    --radius-md: var(--wa-radius-medium);
+    --radius-lg: var(--wa-radius-large);
+    --radius-full: var(--wa-radius-full);
+  }
+  @layer base {
+    body { background: var(--wa-background); color: var(--wa-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style id="semantic-token-fallback">
+      .bg-background { background-color: var(--wa-background); }
+      .text-background { color: var(--wa-background); }
+      .border-background { border-color: var(--wa-background); }
+      .ring-background { --tw-ring-color: var(--wa-background); }
+      .bg-foreground { background-color: var(--wa-foreground); }
+      .text-foreground { color: var(--wa-foreground); }
+      .border-foreground { border-color: var(--wa-foreground); }
+      .ring-foreground { --tw-ring-color: var(--wa-foreground); }
+      .bg-card { background-color: var(--wa-card); }
+      .text-card { color: var(--wa-card); }
+      .border-card { border-color: var(--wa-card); }
+      .ring-card { --tw-ring-color: var(--wa-card); }
+      .bg-card-foreground { background-color: var(--wa-card-foreground); }
+      .text-card-foreground { color: var(--wa-card-foreground); }
+      .border-card-foreground { border-color: var(--wa-card-foreground); }
+      .ring-card-foreground { --tw-ring-color: var(--wa-card-foreground); }
+      .bg-popover { background-color: var(--wa-popover); }
+      .text-popover { color: var(--wa-popover); }
+      .border-popover { border-color: var(--wa-popover); }
+      .ring-popover { --tw-ring-color: var(--wa-popover); }
+      .bg-popover-foreground { background-color: var(--wa-popover-foreground); }
+      .text-popover-foreground { color: var(--wa-popover-foreground); }
+      .border-popover-foreground { border-color: var(--wa-popover-foreground); }
+      .ring-popover-foreground { --tw-ring-color: var(--wa-popover-foreground); }
+      .bg-primary { background-color: var(--wa-primary); }
+      .text-primary { color: var(--wa-primary); }
+      .border-primary { border-color: var(--wa-primary); }
+      .ring-primary { --tw-ring-color: var(--wa-primary); }
+      .bg-primary-foreground { background-color: var(--wa-primary-foreground); }
+      .text-primary-foreground { color: var(--wa-primary-foreground); }
+      .border-primary-foreground { border-color: var(--wa-primary-foreground); }
+      .ring-primary-foreground { --tw-ring-color: var(--wa-primary-foreground); }
+      .bg-muted { background-color: var(--wa-muted); }
+      .text-muted { color: var(--wa-muted); }
+      .border-muted { border-color: var(--wa-muted); }
+      .ring-muted { --tw-ring-color: var(--wa-muted); }
+      .bg-muted-foreground { background-color: var(--wa-muted-foreground); }
+      .text-muted-foreground { color: var(--wa-muted-foreground); }
+      .border-muted-foreground { border-color: var(--wa-muted-foreground); }
+      .ring-muted-foreground { --tw-ring-color: var(--wa-muted-foreground); }
+      .bg-border { background-color: var(--wa-border); }
+      .text-border { color: var(--wa-border); }
+      .border-border { border-color: var(--wa-border); }
+      .ring-border { --tw-ring-color: var(--wa-border); }
+      .bg-input { background-color: var(--wa-input); }
+      .text-input { color: var(--wa-input); }
+      .border-input { border-color: var(--wa-input); }
+      .ring-input { --tw-ring-color: var(--wa-input); }
+      .bg-ring { background-color: var(--wa-ring); }
+      .text-ring { color: var(--wa-ring); }
+      .border-ring { border-color: var(--wa-ring); }
+      .ring-ring { --tw-ring-color: var(--wa-ring); }
+      .bg-primary-50 { background-color: var(--wa-primary-50); }
+      .text-primary-50 { color: var(--wa-primary-50); }
+      .border-primary-50 { border-color: var(--wa-primary-50); }
+      .ring-primary-50 { --tw-ring-color: var(--wa-primary-50); }
+      .bg-primary-100 { background-color: var(--wa-primary-100); }
+      .text-primary-100 { color: var(--wa-primary-100); }
+      .border-primary-100 { border-color: var(--wa-primary-100); }
+      .ring-primary-100 { --tw-ring-color: var(--wa-primary-100); }
+      .bg-primary-200 { background-color: var(--wa-primary-200); }
+      .text-primary-200 { color: var(--wa-primary-200); }
+      .border-primary-200 { border-color: var(--wa-primary-200); }
+      .ring-primary-200 { --tw-ring-color: var(--wa-primary-200); }
+      .bg-primary-300 { background-color: var(--wa-primary-300); }
+      .text-primary-300 { color: var(--wa-primary-300); }
+      .border-primary-300 { border-color: var(--wa-primary-300); }
+      .ring-primary-300 { --tw-ring-color: var(--wa-primary-300); }
+      .bg-primary-400 { background-color: var(--wa-primary-400); }
+      .text-primary-400 { color: var(--wa-primary-400); }
+      .border-primary-400 { border-color: var(--wa-primary-400); }
+      .ring-primary-400 { --tw-ring-color: var(--wa-primary-400); }
+      .bg-primary-500 { background-color: var(--wa-primary-500); }
+      .text-primary-500 { color: var(--wa-primary-500); }
+      .border-primary-500 { border-color: var(--wa-primary-500); }
+      .ring-primary-500 { --tw-ring-color: var(--wa-primary-500); }
+      .bg-primary-600 { background-color: var(--wa-primary-600); }
+      .text-primary-600 { color: var(--wa-primary-600); }
+      .border-primary-600 { border-color: var(--wa-primary-600); }
+      .ring-primary-600 { --tw-ring-color: var(--wa-primary-600); }
+      .bg-primary-700 { background-color: var(--wa-primary-700); }
+      .text-primary-700 { color: var(--wa-primary-700); }
+      .border-primary-700 { border-color: var(--wa-primary-700); }
+      .ring-primary-700 { --tw-ring-color: var(--wa-primary-700); }
+      .bg-primary-800 { background-color: var(--wa-primary-800); }
+      .text-primary-800 { color: var(--wa-primary-800); }
+      .border-primary-800 { border-color: var(--wa-primary-800); }
+      .ring-primary-800 { --tw-ring-color: var(--wa-primary-800); }
+      .bg-primary-900 { background-color: var(--wa-primary-900); }
+      .text-primary-900 { color: var(--wa-primary-900); }
+      .border-primary-900 { border-color: var(--wa-primary-900); }
+      .ring-primary-900 { --tw-ring-color: var(--wa-primary-900); }
+      .bg-neutral-0 { background-color: var(--wa-neutral-0); }
+      .text-neutral-0 { color: var(--wa-neutral-0); }
+      .border-neutral-0 { border-color: var(--wa-neutral-0); }
+      .ring-neutral-0 { --tw-ring-color: var(--wa-neutral-0); }
+      .bg-neutral-50 { background-color: var(--wa-neutral-50); }
+      .text-neutral-50 { color: var(--wa-neutral-50); }
+      .border-neutral-50 { border-color: var(--wa-neutral-50); }
+      .ring-neutral-50 { --tw-ring-color: var(--wa-neutral-50); }
+      .bg-neutral-100 { background-color: var(--wa-neutral-100); }
+      .text-neutral-100 { color: var(--wa-neutral-100); }
+      .border-neutral-100 { border-color: var(--wa-neutral-100); }
+      .ring-neutral-100 { --tw-ring-color: var(--wa-neutral-100); }
+      .bg-neutral-200 { background-color: var(--wa-neutral-200); }
+      .text-neutral-200 { color: var(--wa-neutral-200); }
+      .border-neutral-200 { border-color: var(--wa-neutral-200); }
+      .ring-neutral-200 { --tw-ring-color: var(--wa-neutral-200); }
+      .bg-neutral-300 { background-color: var(--wa-neutral-300); }
+      .text-neutral-300 { color: var(--wa-neutral-300); }
+      .border-neutral-300 { border-color: var(--wa-neutral-300); }
+      .ring-neutral-300 { --tw-ring-color: var(--wa-neutral-300); }
+      .bg-neutral-400 { background-color: var(--wa-neutral-400); }
+      .text-neutral-400 { color: var(--wa-neutral-400); }
+      .border-neutral-400 { border-color: var(--wa-neutral-400); }
+      .ring-neutral-400 { --tw-ring-color: var(--wa-neutral-400); }
+      .bg-neutral-500 { background-color: var(--wa-neutral-500); }
+      .text-neutral-500 { color: var(--wa-neutral-500); }
+      .border-neutral-500 { border-color: var(--wa-neutral-500); }
+      .ring-neutral-500 { --tw-ring-color: var(--wa-neutral-500); }
+      .bg-neutral-600 { background-color: var(--wa-neutral-600); }
+      .text-neutral-600 { color: var(--wa-neutral-600); }
+      .border-neutral-600 { border-color: var(--wa-neutral-600); }
+      .ring-neutral-600 { --tw-ring-color: var(--wa-neutral-600); }
+      .bg-neutral-700 { background-color: var(--wa-neutral-700); }
+      .text-neutral-700 { color: var(--wa-neutral-700); }
+      .border-neutral-700 { border-color: var(--wa-neutral-700); }
+      .ring-neutral-700 { --tw-ring-color: var(--wa-neutral-700); }
+      .bg-neutral-800 { background-color: var(--wa-neutral-800); }
+      .text-neutral-800 { color: var(--wa-neutral-800); }
+      .border-neutral-800 { border-color: var(--wa-neutral-800); }
+      .ring-neutral-800 { --tw-ring-color: var(--wa-neutral-800); }
+      .bg-neutral-900 { background-color: var(--wa-neutral-900); }
+      .text-neutral-900 { color: var(--wa-neutral-900); }
+      .border-neutral-900 { border-color: var(--wa-neutral-900); }
+      .ring-neutral-900 { --tw-ring-color: var(--wa-neutral-900); }
+      .bg-neutral-950 { background-color: var(--wa-neutral-950); }
+      .text-neutral-950 { color: var(--wa-neutral-950); }
+      .border-neutral-950 { border-color: var(--wa-neutral-950); }
+      .ring-neutral-950 { --tw-ring-color: var(--wa-neutral-950); }
+      .bg-state-success { background-color: var(--state-success); }
+      .text-state-success { color: var(--state-success); }
+      .border-state-success { border-color: var(--state-success); }
+      .ring-state-success { --tw-ring-color: var(--state-success); }
+      .bg-state-warning { background-color: var(--state-warning); }
+      .text-state-warning { color: var(--state-warning); }
+      .border-state-warning { border-color: var(--state-warning); }
+      .ring-state-warning { --tw-ring-color: var(--state-warning); }
+      .bg-state-error { background-color: var(--state-error); }
+      .text-state-error { color: var(--state-error); }
+      .border-state-error { border-color: var(--state-error); }
+      .ring-state-error { --tw-ring-color: var(--state-error); }
+      .bg-state-info { background-color: var(--state-info); }
+      .text-state-info { color: var(--state-info); }
+      .border-state-info { border-color: var(--state-info); }
+      .ring-state-info { --tw-ring-color: var(--state-info); }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased">
+    <main>
+    </main>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

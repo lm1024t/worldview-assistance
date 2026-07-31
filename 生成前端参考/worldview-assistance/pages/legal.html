@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="zh" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>使用条款与合规声明 · WorldviewAssistance</title>
+    <style id="theme-vars">
+/* ============================================================
+   WorldviewAssistance · Brand CSS
+   Prefix: wa
+   Theme: 浅蓝 / 黑 / 浅灰 / 白 · 玻璃拟态卡片
+   Modes: light / dark
+   ============================================================ */
+
+/* ---------- Design Tokens + Light Semantic Aliases ---------- */
+:root {
+  /* Primary scale (single brand hue: blue) */
+  --wa-primary-50:  #EFF6FF;
+  --wa-primary-100: #DBEAFE;
+  --wa-primary-200: #BFDBFE;
+  --wa-primary-300: #93C5FD;
+  --wa-primary-400: #60A5FA;
+  --wa-primary-500: #3B82FC;
+  --wa-primary-600: #2563EB;
+  --wa-primary-700: #1E40AF;
+  --wa-primary-800: #1E3A8A;
+  --wa-primary-900: #172554;
+
+  /* Neutral scale */
+  --wa-neutral-0:   #FFFFFF;
+  --wa-neutral-50:  #F9FAFB;
+  --wa-neutral-100: #F3F4F6;
+  --wa-neutral-200: #E5E7EB;
+  --wa-neutral-300: #D1D5DB;
+  --wa-neutral-400: #9CA3AF;
+  --wa-neutral-500: #6B7280;
+  --wa-neutral-600: #4B5563;
+  --wa-neutral-700: #374151;
+  --wa-neutral-800: #1F2937;
+  --wa-neutral-900: #1A1A2E;
+
+  /* Semantic state colors (status only) */
+  --state-success: #10B981;
+  --state-warning: #F59E0B;
+  --state-error:   #EF4444;
+  --state-info:    #3B82FC;
+
+  /* Radius scale (restrained) */
+  --wa-radius-small: 8px;
+  --wa-radius-medium: 12px;
+  --wa-radius-large: 16px;
+  --wa-radius-full: 9999px;
+
+  /* Typography */
+  --wa-font-sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    sans-serif;
+  --wa-font-mono: "JetBrains Mono", "SFMono-Regular", "Consolas", monospace;
+
+  /* ---- Light-mode semantic aliases (defaults) ---- */
+  --wa-background: #FFFFFF;
+  --wa-foreground: #1A1A2E;
+
+  --wa-card: rgba(255, 255, 255, 0.72);
+  --wa-card-solid: #FFFFFF;
+  --wa-card-foreground: #1A1A2E;
+
+  --wa-popover: #FFFFFF;
+  --wa-popover-foreground: #1A1A2E;
+
+  --wa-primary: #3B82FC;
+  --wa-primary-foreground: #FFFFFF;
+
+  --wa-muted: #F3F4F6;
+  --wa-muted-foreground: #6B7280;
+
+  --wa-border: #E5E7EB;
+  --wa-border-strong: #D1D5DB;
+  --wa-input: #E5E7EB;
+  --wa-ring: #3B82FC;
+
+  --wa-glass-bg: rgba(255, 255, 255, 0.7);
+  --wa-glass-border: rgba(255, 255, 255, 0.45);
+  --wa-scrim: rgba(0, 0, 0, 0.4);
+
+  --wa-sidebar-bg: rgba(249, 250, 251, 0.85);
+  --wa-user-bubble: #EFF6FF;
+
+  /* Excerpt tag category colors (spec-mandated) — light */
+  --wa-tag-setting-bg: #DBEAFE;  --wa-tag-setting-fg: #1E40AF;
+  --wa-tag-quote-bg:   #E9D5FF;  --wa-tag-quote-fg:   #6B21A8;
+  --wa-tag-gold-bg:    #FEF3C7;  --wa-tag-gold-fg:    #92400E;
+  --wa-tag-prompt-bg:  #FCE7F3;  --wa-tag-prompt-fg:  #9D174D;
+  --wa-tag-custom-bg:  #F3F4F6;  --wa-tag-custom-fg:  #4B5563;
+}
+
+/* explicit light class keeps parity if html.light is applied */
+html.light {
+  --wa-background: #FFFFFF;
+  --wa-foreground: #1A1A2E;
+  --wa-card: rgba(255, 255, 255, 0.72);
+  --wa-card-solid: #FFFFFF;
+  --wa-card-foreground: #1A1A2E;
+  --wa-popover: #FFFFFF;
+  --wa-popover-foreground: #1A1A2E;
+  --wa-primary: #3B82FC;
+  --wa-primary-foreground: #FFFFFF;
+  --wa-muted: #F3F4F6;
+  --wa-muted-foreground: #6B7280;
+  --wa-border: #E5E7EB;
+  --wa-border-strong: #D1D5DB;
+  --wa-input: #E5E7EB;
+  --wa-ring: #3B82FC;
+  --wa-glass-bg: rgba(255, 255, 255, 0.7);
+  --wa-glass-border: rgba(255, 255, 255, 0.45);
+  --wa-scrim: rgba(0, 0, 0, 0.4);
+  --wa-sidebar-bg: rgba(249, 250, 251, 0.85);
+  --wa-user-bubble: #EFF6FF;
+  --wa-neutral-0: #FFFFFF;
+}
+
+/* ---------- Dark Mode Semantic Aliases ---------- */
+html.dark {
+  --wa-background: #1A1A2E;
+  --wa-foreground: #E4E4EF;
+
+  --wa-card: rgba(30, 30, 50, 0.72);
+  --wa-card-solid: #1F1F35;
+  --wa-card-foreground: #E4E4EF;
+
+  --wa-popover: #232347;
+  --wa-popover-foreground: #E4E4EF;
+
+  --wa-primary: #5BA3FC;
+  --wa-primary-foreground: #0B1220;
+
+  --wa-muted: #2D2D44;
+  --wa-muted-foreground: #9CA3AF;
+
+  --wa-border: #2D2D44;
+  --wa-border-strong: #3D3D5C;
+  --wa-input: #2D2D44;
+  --wa-ring: #5BA3FC;
+
+  --wa-glass-bg: rgba(30, 30, 50, 0.7);
+  --wa-glass-border: rgba(255, 255, 255, 0.08);
+  --wa-scrim: rgba(0, 0, 0, 0.55);
+
+  --wa-sidebar-bg: rgba(26, 26, 46, 0.9);
+  --wa-user-bubble: rgba(91, 163, 252, 0.16);
+
+  --wa-neutral-0: #1F1F35;
+
+  --wa-tag-setting-bg: rgba(59,142,252,0.20);  --wa-tag-setting-fg: #93C5FD;
+  --wa-tag-quote-bg:   rgba(168,85,247,0.20);  --wa-tag-quote-fg:   #C4B5FD;
+  --wa-tag-gold-bg:    rgba(245,158,11,0.20);  --wa-tag-gold-fg:    #FCD34D;
+  --wa-tag-prompt-bg:  rgba(236,72,153,0.20);  --wa-tag-prompt-fg:  #F9A8D4;
+  --wa-tag-custom-bg:  rgba(107,114,128,0.20); --wa-tag-custom-fg:  #D1D5DB;
+}
+
+/* ============================================================
+   Base reset & typography
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--wa-font-sans);
+  background: var(--wa-background);
+  color: var(--wa-foreground);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+h1, h2, h3, h4, h5, h6 { margin: 0; font-weight: 700; line-height: 1.3; color: var(--wa-foreground); }
+p { margin: 0; }
+a { color: var(--wa-primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button { font-family: inherit; cursor: pointer; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+
+/* ---------- Typographic helpers ---------- */
+.wa-text-xs   { font-size: 10px; line-height: 1.5; }
+.wa-text-sm   { font-size: 12px; line-height: 1.5; }
+.wa-text-base { font-size: 14px; line-height: 1.6; }
+.wa-text-lg   { font-size: 16px; line-height: 1.5; }
+.wa-text-xl   { font-size: 18px; line-height: 1.4; }
+.wa-text-2xl  { font-size: 22px; line-height: 1.3; }
+.wa-text-3xl  { font-size: 28px; line-height: 1.25; }
+
+.wa-muted { color: var(--wa-muted-foreground); }
+.wa-mono  { font-family: var(--wa-font-mono); }
+
+/* ============================================================
+   Surfaces — glass & solid cards
+   ============================================================ */
+.wa-glass {
+  background: var(--wa-glass-bg);
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  border: 1px solid var(--wa-glass-border);
+  border-radius: var(--wa-radius-medium);
+}
+.wa-card {
+  background: var(--wa-card-solid);
+  border: 1px solid var(--wa-border);
+  border-radius: var(--wa-radius-small);
+}
+.wa-card-elevated {
+  background: var(--wa-card-solid);
+  border: 1px solid var(--wa-border);
+  border-radius: var(--wa-radius-medium);
+}
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+.wa-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 36px; padding: 0 16px;
+  border: none; border-radius: var(--wa-radius-small);
+  font-size: 14px; font-weight: 600; line-height: 1;
+  transition: background-color 150ms ease, color 150ms ease, opacity 150ms ease;
+  white-space: nowrap; user-select: none;
+}
+.wa-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.wa-btn-primary { background: var(--wa-primary); color: #FFFFFF; }
+.wa-btn-primary:hover:not(:disabled) { background: var(--wa-primary-600); }
+html.dark .wa-btn-primary { color: var(--wa-primary-foreground); }
+.wa-btn-secondary { background: transparent; color: var(--wa-foreground); border: 1px solid var(--wa-border); }
+.wa-btn-secondary:hover:not(:disabled) { background: var(--wa-muted); }
+.wa-btn-danger { background: var(--state-error); color: #FFFFFF; }
+.wa-btn-danger:hover:not(:disabled) { opacity: 0.9; }
+.wa-btn-ghost { background: transparent; color: var(--wa-muted-foreground); }
+.wa-btn-ghost:hover:not(:disabled) { background: var(--wa-muted); color: var(--wa-foreground); }
+
+.wa-icon-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 38px; height: 38px;
+  border: none; border-radius: var(--wa-radius-small);
+  background: transparent; color: var(--wa-muted-foreground);
+  transition: background-color 150ms ease, color 150ms ease;
+}
+.wa-icon-btn:hover { background: var(--wa-muted); color: var(--wa-foreground); }
+
+/* ============================================================
+   Inputs
+   ============================================================ */
+.wa-input,
+.wa-select,
+.wa-textarea {
+  width: 100%; height: 36px; padding: 8px 12px;
+  background: var(--wa-card-solid);
+  border: 1px solid var(--wa-border);
+  border-radius: var(--wa-radius-small);
+  color: var(--wa-foreground); font-size: 14px; font-family: inherit;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.wa-textarea { height: auto; min-height: 40px; max-height: 120px; resize: none; line-height: 1.6; }
+.wa-input::placeholder, .wa-textarea::placeholder { color: var(--wa-neutral-400); }
+.wa-input:focus, .wa-select:focus, .wa-textarea:focus {
+  outline: none; border-color: var(--wa-primary);
+  box-shadow: 0 0 0 3px rgba(59, 130, 252, 0.15);
+}
+
+/* ============================================================
+   Pills / tags / chips
+   ============================================================ */
+.wa-pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  height: 28px; padding: 0 12px;
+  border-radius: var(--wa-radius-full);
+  font-size: 12px; font-weight: 500;
+  background: var(--wa-primary-50);
+  border: 1px solid var(--wa-primary-200);
+  color: var(--wa-primary-700);
+  transition: background-color 150ms ease;
+}
+html.dark .wa-pill {
+  background: rgba(91,163,252,0.14);
+  border-color: rgba(91,163,252,0.3);
+  color: var(--wa-primary-300);
+}
+.wa-pill:hover { background: var(--wa-primary-100); }
+
+.wa-tag { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: var(--wa-radius-full); }
+
+/* ============================================================
+   Scrollbars
+   ============================================================ */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--wa-border-strong); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--wa-neutral-400); }
+
+/* ============================================================
+   Utility animations
+   ============================================================ */
+@keyframes wa-fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes wa-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes wa-blink { 0%, 80%, 100% { opacity: 0.25; } 40% { opacity: 1; } }
+.wa-anim-fade-up { animation: wa-fade-up 200ms ease-out both; }
+.wa-anim-fade-in { animation: wa-fade-in 200ms ease-out both; }
+.wa-typing-dot { display: inline-block; width: 6px; height: 6px; margin: 0 2px; border-radius: 50%; background: var(--wa-muted-foreground); animation: wa-blink 1.2s infinite ease-in-out; }
+.wa-typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.wa-typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+/* Layout primitives */
+.wa-flex { display: flex; }
+.wa-flex-col { display: flex; flex-direction: column; }
+.wa-flex-1 { flex: 1 1 0%; }
+.wa-items-center { align-items: center; }
+.wa-justify-center { justify-content: center; }
+.wa-justify-between { justify-content: space-between; }
+.wa-gap-2 { gap: 8px; }
+.wa-gap-3 { gap: 12px; }
+.wa-gap-4 { gap: 16px; }
+.wa-hidden { display: none; }
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-background: var(--wa-background);
+    --color-foreground: var(--wa-foreground);
+    --color-card: var(--wa-card);
+    --color-card-foreground: var(--wa-card-foreground);
+    --color-popover: var(--wa-popover);
+    --color-popover-foreground: var(--wa-popover-foreground);
+    --color-primary: var(--wa-primary);
+    --color-primary-foreground: var(--wa-primary-foreground);
+    --color-muted: var(--wa-muted);
+    --color-muted-foreground: var(--wa-muted-foreground);
+    --color-border: var(--wa-border);
+    --color-input: var(--wa-input);
+    --color-ring: var(--wa-ring);
+    --radius-sm: var(--wa-radius-small);
+    --radius-md: var(--wa-radius-medium);
+    --radius-lg: var(--wa-radius-large);
+  }
+  @layer base {
+    body { background: var(--wa-background); color: var(--wa-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style id="semantic-token-fallback">
+      .bg-background { background-color: var(--wa-background); }
+      .text-background { color: var(--wa-background); }
+      .border-background { border-color: var(--wa-background); }
+      .ring-background { --tw-ring-color: var(--wa-background); }
+      .bg-foreground { background-color: var(--wa-foreground); }
+      .text-foreground { color: var(--wa-foreground); }
+      .border-foreground { border-color: var(--wa-foreground); }
+      .ring-foreground { --tw-ring-color: var(--wa-foreground); }
+      .bg-card { background-color: var(--wa-card); }
+      .text-card { color: var(--wa-card); }
+      .border-card { border-color: var(--wa-card); }
+      .ring-card { --tw-ring-color: var(--wa-card); }
+      .bg-card-foreground { background-color: var(--wa-card-foreground); }
+      .text-card-foreground { color: var(--wa-card-foreground); }
+      .border-card-foreground { border-color: var(--wa-card-foreground); }
+      .ring-card-foreground { --tw-ring-color: var(--wa-card-foreground); }
+      .bg-popover { background-color: var(--wa-popover); }
+      .text-popover { color: var(--wa-popover); }
+      .border-popover { border-color: var(--wa-popover); }
+      .ring-popover { --tw-ring-color: var(--wa-popover); }
+      .bg-popover-foreground { background-color: var(--wa-popover-foreground); }
+      .text-popover-foreground { color: var(--wa-popover-foreground); }
+      .border-popover-foreground { border-color: var(--wa-popover-foreground); }
+      .ring-popover-foreground { --tw-ring-color: var(--wa-popover-foreground); }
+      .bg-primary { background-color: var(--wa-primary); }
+      .text-primary { color: var(--wa-primary); }
+      .border-primary { border-color: var(--wa-primary); }
+      .ring-primary { --tw-ring-color: var(--wa-primary); }
+      .bg-primary-foreground { background-color: var(--wa-primary-foreground); }
+      .text-primary-foreground { color: var(--wa-primary-foreground); }
+      .border-primary-foreground { border-color: var(--wa-primary-foreground); }
+      .ring-primary-foreground { --tw-ring-color: var(--wa-primary-foreground); }
+      .bg-muted { background-color: var(--wa-muted); }
+      .text-muted { color: var(--wa-muted); }
+      .border-muted { border-color: var(--wa-muted); }
+      .ring-muted { --tw-ring-color: var(--wa-muted); }
+      .bg-muted-foreground { background-color: var(--wa-muted-foreground); }
+      .text-muted-foreground { color: var(--wa-muted-foreground); }
+      .border-muted-foreground { border-color: var(--wa-muted-foreground); }
+      .ring-muted-foreground { --tw-ring-color: var(--wa-muted-foreground); }
+      .bg-border { background-color: var(--wa-border); }
+      .text-border { color: var(--wa-border); }
+      .border-border { border-color: var(--wa-border); }
+      .ring-border { --tw-ring-color: var(--wa-border); }
+      .bg-input { background-color: var(--wa-input); }
+      .text-input { color: var(--wa-input); }
+      .border-input { border-color: var(--wa-input); }
+      .ring-input { --tw-ring-color: var(--wa-input); }
+      .bg-ring { background-color: var(--wa-ring); }
+      .text-ring { color: var(--wa-ring); }
+      .border-ring { border-color: var(--wa-ring); }
+      .ring-ring { --tw-ring-color: var(--wa-ring); }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased">
+    <main class="legal-page-bg">
+      <!-- Theme toggle -->
+      <button class="wa-icon-btn" id="theme-toggle" aria-label="切换主题" title="切换主题" style="position:fixed;top:16px;right:16px;z-index:10">
+        <i data-lucide="sun" style="width:18px;height:18px" class="icon-sun"></i>
+        <i data-lucide="moon" style="display:none;width:18px;height:18px" class="icon-moon"></i>
+      </button>
+
+      <div class="legal-card wa-glass">
+        <header class="legal-header">
+          <div class="legal-header-icon">
+            <i data-lucide="shield"></i>
+          </div>
+          <div class="legal-header-text">
+            <h1 class="legal-title">使用条款与合规声明</h1>
+            <p class="legal-subtitle">请仔细阅读以下条款后继续 · WorldviewAssistance</p>
+          </div>
+        </header>
+
+        <div class="legal-scroll" id="legal-scroll">
+          <section class="legal-section">
+            <div class="legal-section-head">
+              <span class="legal-section-badge">一</span>
+              <h2 class="legal-section-title">服务性质</h2>
+            </div>
+            <p class="legal-section-body">本工具是个人创作辅助工具，不是内容发布平台。所有 AI 输出仅在您的浏览器本地生成和存储，不会上传到任何服务器或对外展示。本项目为纯前端应用，无后端服务器运营。</p>
+          </section>
+
+          <section class="legal-section">
+            <div class="legal-section-head">
+              <span class="legal-section-badge">二</span>
+              <h2 class="legal-section-title">AI 输出免责</h2>
+            </div>
+            <p class="legal-section-body">AI 生成的内容不保证真实、准确、合法。您需自行核实所有 AI 输出的准确性与合规性。因 AI 输出造成的任何后果由用户自行承担。本项目不对 AI 输出的任何错误、遗漏、误导性信息承担责任。</p>
+          </section>
+
+          <section class="legal-section legal-section-warning">
+            <div class="legal-section-head">
+              <span class="legal-section-badge legal-section-badge-warning">
+                <i data-lucide="alert-triangle"></i>
+              </span>
+              <h2 class="legal-section-title">禁止用途</h2>
+            </div>
+            <p class="legal-warning-intro">用户不得将本工具用于以下用途：</p>
+            <ol class="legal-list">
+              <li>生成违反中华人民共和国法律法规的内容</li>
+              <li>生成危害国家安全、社会稳定的内容</li>
+              <li>生成涉及未成年人的色情、暴力等不当内容</li>
+              <li>生成侵犯他人知识产权、肖像权、隐私权的内容</li>
+              <li>生成误导性信息、虚假信息</li>
+              <li>协助他人进行违法活动</li>
+              <li>任何违反当地法律法规的用途</li>
+            </ol>
+          </section>
+
+          <section class="legal-section">
+            <div class="legal-section-head">
+              <span class="legal-section-badge">四</span>
+              <h2 class="legal-section-title">数据与隐私</h2>
+            </div>
+            <p class="legal-section-body">本项目为纯前端应用，无后端服务器。您的所有创作数据（世界观、人物、对话等）仅存储在您当前浏览器的本地存储中。本项目不收集、不存储、不传输任何用户个人信息。IP 地址、设备信息等仅由浏览器自身管理，本项目代码不读取、不记录。</p>
+          </section>
+
+          <section class="legal-section">
+            <div class="legal-section-head">
+              <span class="legal-section-badge">五</span>
+              <h2 class="legal-section-title">知识产权</h2>
+            </div>
+            <p class="legal-section-body">您通过本工具创作的内容归您本人所有。AI 生成的内容可能涉及训练数据中的版权元素，您需确保最终作品符合相关版权法规。本项目使用的图标、字体等资源均为免费授权（Font Awesome 免费版、Google Fonts、自绘 SVG）。</p>
+          </section>
+
+          <section class="legal-section">
+            <div class="legal-section-head">
+              <span class="legal-section-badge">六</span>
+              <h2 class="legal-section-title">第三方服务</h2>
+            </div>
+            <p class="legal-section-body">本工具会直接请求您配置的第三方 LLM API。这些 API 的服务条款、隐私政策由相应服务商负责。本项目不对第三方服务的可用性、安全性、合规性承担责任。</p>
+          </section>
+
+          <section class="legal-section">
+            <div class="legal-section-head">
+              <span class="legal-section-badge">七</span>
+              <h2 class="legal-section-title">责任限制</h2>
+            </div>
+            <p class="legal-section-body">因使用本工具造成的任何直接或间接损失，包括但不限于：数据丢失、AI 输出误导、法律纠纷、利润损失等，本项目不承担任何责任。用户需自行评估使用本工具的风险。</p>
+          </section>
+
+          <section class="legal-section">
+            <div class="legal-section-head">
+              <span class="legal-section-badge">八</span>
+              <h2 class="legal-section-title">条款更新</h2>
+            </div>
+            <p class="legal-section-body">本使用条款可能不时更新。更新后的条款将在本页面公布，继续使用本工具即视为同意更新后的条款。</p>
+          </section>
+        </div>
+
+        <footer class="legal-footer">
+          <label class="legal-checkbox-wrap">
+            <input type="checkbox" id="agree-checkbox" data-dom-id="legal-agree-checkbox" class="legal-checkbox-input">
+            <span class="legal-checkbox-box">
+              <i data-lucide="check"></i>
+            </span>
+            <span class="legal-checkbox-label">我已阅读并同意以上条款，承诺合法使用本工具</span>
+          </label>
+          <div class="legal-buttons">
+            <button type="button" class="wa-btn wa-btn-secondary" id="disagree-btn" data-dom-id="legal-disagree-btn">不同意</button>
+            <button type="button" class="wa-btn wa-btn-primary" id="agree-btn" data-dom-id="legal-agree-btn" disabled>同意并继续</button>
+          </div>
+        </footer>
+      </div>
+    </main>
+
+    <style>
+      .legal-page-bg {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background:
+          radial-gradient(circle at 12% 10%, color-mix(in srgb, var(--wa-primary) 12%, transparent), transparent 42%),
+          radial-gradient(circle at 88% 90%, color-mix(in srgb, var(--wa-primary) 8%, transparent), transparent 42%),
+          var(--wa-background);
+      }
+
+      .legal-card {
+        width: 100%;
+        max-width: 640px;
+        max-height: calc(100vh - 48px);
+        display: flex;
+        flex-direction: column;
+        padding: 28px;
+        box-shadow: 0 12px 40px color-mix(in srgb, var(--wa-foreground) 8%, transparent);
+        animation: wa-fade-up 240ms ease-out both;
+      }
+
+      .legal-header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding-bottom: 18px;
+        border-bottom: 1px solid var(--wa-border);
+        margin-bottom: 18px;
+      }
+      .legal-header-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        height: 48px;
+        border-radius: var(--wa-radius-medium);
+        background: color-mix(in srgb, var(--wa-primary) 13%, transparent);
+        color: var(--wa-primary);
+        flex-shrink: 0;
+      }
+      .legal-header-icon i { width: 26px; height: 26px; }
+      .legal-header-text { min-width: 0; }
+      .legal-title { font-size: 22px; font-weight: 700; color: var(--wa-foreground); line-height: 1.25; }
+      .legal-subtitle { font-size: 12px; color: var(--wa-muted-foreground); margin-top: 4px; }
+
+      .legal-scroll {
+        flex: 1 1 auto;
+        overflow-y: auto;
+        padding-right: 8px;
+        margin-right: -8px;
+      }
+
+      .legal-section { margin-bottom: 20px; }
+      .legal-section:last-child { margin-bottom: 0; }
+      .legal-section-head {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 8px;
+      }
+      .legal-section-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        border-radius: var(--wa-radius-full);
+        background: color-mix(in srgb, var(--wa-primary) 14%, transparent);
+        color: var(--wa-primary);
+        font-size: 12px;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+      .legal-section-title {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--wa-foreground);
+      }
+      .legal-section-body {
+        font-size: 13px;
+        line-height: 1.75;
+        color: var(--wa-muted-foreground);
+        padding-left: 34px;
+      }
+
+      .legal-section-warning {
+        background: color-mix(in srgb, var(--state-error) 8%, transparent);
+        border: 1px solid color-mix(in srgb, var(--state-error) 22%, transparent);
+        border-radius: var(--wa-radius-medium);
+        padding: 16px;
+      }
+      .legal-section-warning .legal-section-head { margin-bottom: 10px; }
+      .legal-section-badge-warning {
+        background: color-mix(in srgb, var(--state-error) 16%, transparent);
+        color: var(--state-error);
+      }
+      .legal-section-badge-warning i { width: 14px; height: 14px; }
+      .legal-warning-intro {
+        font-size: 13px;
+        line-height: 1.75;
+        color: var(--wa-muted-foreground);
+        padding-left: 34px;
+        margin-bottom: 4px;
+      }
+      .legal-list {
+        counter-reset: legal-item;
+        padding-left: 34px;
+        margin-top: 8px;
+      }
+      .legal-list > li {
+        position: relative;
+        padding-left: 26px;
+        margin-bottom: 8px;
+        counter-increment: legal-item;
+        font-size: 13px;
+        line-height: 1.7;
+        color: var(--wa-muted-foreground);
+      }
+      .legal-list > li:last-child { margin-bottom: 0; }
+      .legal-list > li::before {
+        content: counter(legal-item);
+        position: absolute;
+        left: 0;
+        top: 1px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 18px;
+        height: 18px;
+        border-radius: var(--wa-radius-full);
+        background: color-mix(in srgb, var(--state-error) 16%, transparent);
+        color: var(--state-error);
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .legal-footer {
+        padding-top: 18px;
+        border-top: 1px solid var(--wa-border);
+        margin-top: 18px;
+      }
+      .legal-checkbox-wrap {
+        position: relative;
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        cursor: pointer;
+        margin-bottom: 16px;
+        user-select: none;
+      }
+      .legal-checkbox-input {
+        position: absolute;
+        opacity: 0;
+        width: 0;
+        height: 0;
+        pointer-events: none;
+      }
+      .legal-checkbox-box {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 20px;
+        height: 20px;
+        border-radius: 5px;
+        border: 1.5px solid var(--wa-border-strong);
+        background: var(--wa-card-solid);
+        flex-shrink: 0;
+        margin-top: 1px;
+        transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+      }
+      .legal-checkbox-box i {
+        width: 14px;
+        height: 14px;
+        color: var(--wa-primary-foreground);
+        opacity: 0;
+        transform: scale(0.5);
+        transition: opacity 150ms ease, transform 150ms ease;
+      }
+      .legal-checkbox-input:checked + .legal-checkbox-box {
+        background: var(--wa-primary);
+        border-color: var(--wa-primary);
+      }
+      .legal-checkbox-input:checked + .legal-checkbox-box i {
+        opacity: 1;
+        transform: scale(1);
+      }
+      .legal-checkbox-input:focus-visible + .legal-checkbox-box {
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--wa-primary) 25%, transparent);
+      }
+      .legal-checkbox-label {
+        font-size: 13px;
+        line-height: 1.55;
+        color: var(--wa-foreground);
+      }
+      .legal-buttons {
+        display: flex;
+        gap: 10px;
+      }
+      .legal-buttons .wa-btn {
+        flex: 1;
+        height: 42px;
+        font-size: 14px;
+      }
+
+      @media (max-width: 767px) {
+        .legal-page-bg {
+          padding: 0;
+          align-items: stretch;
+        }
+        .legal-card {
+          max-width: none;
+          max-height: none;
+          min-height: 100vh;
+          border-radius: 0;
+          padding: 20px 16px 0;
+          box-shadow: none;
+        }
+        .legal-card.wa-glass {
+          border: none;
+          border-radius: 0;
+        }
+        .legal-footer {
+          position: sticky;
+          bottom: 0;
+          background: var(--wa-glass-bg);
+          backdrop-filter: blur(12px) saturate(150%);
+          -webkit-backdrop-filter: blur(12px) saturate(150%);
+          margin: 18px -16px 0;
+          padding: 16px;
+          border-top: 1px solid var(--wa-border);
+        }
+      }
+    </style>
+
+    <script>
+    (function(){
+      var root = document.documentElement;
+      var saved = localStorage.getItem('wa-theme');
+      if (saved === 'dark') { root.classList.remove('light'); root.classList.add('dark'); }
+      var btn = document.getElementById('theme-toggle');
+      if (btn) btn.addEventListener('click', function(){
+        var isDark = root.classList.toggle('dark');
+        root.classList.toggle('light', !isDark);
+        localStorage.setItem('wa-theme', isDark ? 'dark' : 'light');
+        var sun = btn.querySelector('.icon-sun'), moon = btn.querySelector('.icon-moon');
+        if (sun && moon){ sun.style.display = isDark ? 'none' : 'inline-flex'; moon.style.display = isDark ? 'inline-flex' : 'none'; }
+      });
+      // Checkbox logic
+      var cb = document.getElementById('agree-checkbox');
+      var agreeBtn = document.getElementById('agree-btn');
+      if (cb && agreeBtn) {
+        cb.addEventListener('change', function() {
+          agreeBtn.disabled = !cb.checked;
+        });
+      }
+      // Sync theme toggle icons on initial load
+      (function syncInitial(){
+        if (!btn) return;
+        var isDark = root.classList.contains('dark');
+        var sun = btn.querySelector('.icon-sun'), moon = btn.querySelector('.icon-moon');
+        if (sun && moon){ sun.style.display = isDark ? 'none' : 'inline-flex'; moon.style.display = isDark ? 'inline-flex' : 'none'; }
+      })();
+    })();
+    </script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

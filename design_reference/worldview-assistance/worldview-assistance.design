@@ -1,0 +1,145 @@
+{
+  "data": [
+    {
+      "id": "page-onboarding",
+      "title": "首次进入引导",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1753651200000,
+      "canvasData": {
+        "x": 0,
+        "y": 0,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/onboarding.html",
+        "interactions": [
+          {
+            "domId": "cta-continue",
+            "targetPageId": "page-login",
+            "transitionLabel": "我已了解，继续"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-login",
+      "title": "登录注册",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1753651200000,
+      "canvasData": {
+        "x": 620,
+        "y": 0,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/login.html",
+        "interactions": [
+          {
+            "domId": "cta-login",
+            "targetPageId": "page-settings",
+            "transitionLabel": "登录成功"
+          },
+          {
+            "domId": "back-onboarding",
+            "targetPageId": "page-onboarding",
+            "hideEdge": true,
+            "transitionLabel": "返回引导"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-settings",
+      "title": "设置页",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1753651200000,
+      "canvasData": {
+        "x": 1240,
+        "y": 0,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/settings.html",
+        "interactions": [
+          {
+            "domId": "cta-enter-workspace",
+            "targetPageId": "page-workspace-chat",
+            "transitionLabel": "进入工作台"
+          },
+          {
+            "domId": "back-login",
+            "targetPageId": "page-login",
+            "hideEdge": true,
+            "transitionLabel": "返回登录"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-workspace-chat",
+      "title": "主工作台 - 对话",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1753651200000,
+      "canvasData": {
+        "x": 1860,
+        "y": 0,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/workspace-chat.html",
+        "interactions": [
+          {
+            "domId": "cta-start-draft",
+            "targetPageId": "page-workspace-draft",
+            "transitionLabel": "开启试写作"
+          },
+          {
+            "domId": "nav-settings",
+            "targetPageId": "page-settings",
+            "hideEdge": true,
+            "transitionLabel": "设置"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-workspace-draft",
+      "title": "主工作台 - 试写作",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1753651200000,
+      "canvasData": {
+        "x": 2480,
+        "y": 0,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/workspace-draft.html",
+        "interactions": [
+          {
+            "domId": "back-workspace-chat",
+            "targetPageId": "page-workspace-chat",
+            "hideEdge": true,
+            "transitionLabel": "返回对话"
+          },
+          {
+            "domId": "nav-settings",
+            "targetPageId": "page-settings",
+            "hideEdge": true,
+            "transitionLabel": "设置"
+          }
+        ]
+      }
+    }
+  ],
+  "config": {
+    "autoLayout": true,
+    "deviceType": "desktop",
+    "projectName": "WorldviewAssistance 小说辅助",
+    "designLibrary": null
+  }
+}

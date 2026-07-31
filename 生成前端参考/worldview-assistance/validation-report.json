@@ -1,0 +1,95 @@
+{
+  "success": true,
+  "outcome": "passed",
+  "repairable": true,
+  "terminalViolations": [],
+  "terminalBlockingSummary": null,
+  "skillProvenance": {
+    "name": "solo-design",
+    "version": "2026.07.22.00.00.00",
+    "version_source": "skill-release-manifest.json",
+    "runtime_skill_dir": null,
+    "recorded_at": null,
+    "expected_version": "2026.07.22.00.00.00",
+    "status": "matched",
+    "read_status": "loaded"
+  },
+  "operatingMode": "free-explore",
+  "renderBlockingErrorCount": 0,
+  "softWarningCount": 0,
+  "renderBlockingErrors": [],
+  "errorSignatures": [],
+  "softWarnings": [],
+  "repairPlanHints": [],
+  "repairActionTable": [],
+  "errorCount": 0,
+  "warningCount": 0,
+  "errors": [],
+  "warnings": [],
+  "validationRunDisciplineStatus": {
+    "declared": true,
+    "restoreMode": false,
+    "maxFullValidationRuns": 2,
+    "validationHistoryCount": 0,
+    "repairLedgerCount": 0,
+    "softWarningsTriggerRepair": false,
+    "terminalState": null,
+    "nextAction": null,
+    "violations": [],
+    "success": true
+  },
+  "terminalState": null,
+  "nextCheck": {
+    "type": "finish-readiness",
+    "command": "node '/data/user/builtin/design/default/skills/solo-design/shared-runtime/deterministic-tooling/validate-finish-readiness.mjs' '/workspace/worldview-assistance' --check=all",
+    "fullValidationAllowed": false,
+    "reason": "workspace validation passed; run complete finish readiness before final delivery"
+  },
+  "repairBatch": [],
+  "repairContextPacket": {
+    "schema_version": "1.0",
+    "purpose": "small-context repair packet; read this before full validation-report.json",
+    "success": true,
+    "terminalState": null,
+    "skillProvenance": {
+      "name": "solo-design",
+      "version": "2026.07.22.00.00.00",
+      "version_source": "skill-release-manifest.json",
+      "runtime_skill_dir": null,
+      "recorded_at": null,
+      "expected_version": "2026.07.22.00.00.00",
+      "status": "matched",
+      "read_status": "loaded"
+    },
+    "renderBlockingErrorCount": 0,
+    "softWarningCount": 0,
+    "renderBlockingErrors": [],
+    "repairActionTable": [],
+    "nextCheck": {
+      "type": "finish-readiness",
+      "command": "node '/data/user/builtin/design/default/skills/solo-design/shared-runtime/deterministic-tooling/validate-finish-readiness.mjs' '/workspace/worldview-assistance' --check=all",
+      "fullValidationAllowed": false,
+      "reason": "workspace validation passed; run complete finish readiness before final delivery"
+    },
+    "forbidden": [
+      "do not read validator source",
+      "do not rerun full validation when nextCheck.fullValidationAllowed=false",
+      "do not start preview/browser unless user explicitly asks",
+      "do not hand-edit repair ledger fields"
+    ]
+  },
+  "projectFileHashes": {
+    "worldview-assistance.design": "b2ef2792d3669d0ab0effe3fa9a6043a1fe921e356b3a14552eb9a331cdac3c3",
+    "colors_and_type.css": "8a4eb5a7b770407e313826593345e89e60799ec2ef35f4fa499fada6f0c922f4",
+    "runtime-orchestration-summary.json": "efea95a8ba0c555f11b5c02cb7ad188f21d76f0c078176e0ef40c01dc616bf77",
+    "pages/legal.html": "c58d865a195419d78ea74ca462c839430935279893a0c753c023550c27b32be6",
+    "pages/login.html": "f7f31892900f00e477b55f5b6c788d244228d6179bb1828a79fcea04c892d005",
+    "pages/settings.html": "d8c7fe531ed686d8993a373148ebaaa0324c7414c53248f7acf167805d3fba16",
+    "pages/workspace-chat.html": "91dfec679b1e414d46f5e1fc53f4373c851f8dd7845560c6bf07aa28150a5498",
+    "pages/workspace-draft.html": "0bc8aac1b5a71bb4020b5f2e8c79f5f0cf1c284892c852acb5a83dc4a9167a2c"
+  },
+  "designDir": "/workspace/worldview-assistance",
+  "expectedPages": 5,
+  "requireInteractions": "legal-agree-btn:pages/legal.html,submit-btn:pages/login.html,legal-link:pages/login.html,draft-mode-btn:pages/workspace-chat.html,settings-link-btn:pages/workspace-chat.html,draft-back-btn:pages/workspace-draft.html,settings-back-btn:pages/settings.html,view-terms-btn:pages/settings.html",
+  "checkedAt": "2026-07-29T10:28:11.394Z"
+}

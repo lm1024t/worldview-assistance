@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="zh" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>设置 · WorldviewAssistance</title>
+    <style id="theme-vars">
+/* ============================================================
+   WorldviewAssistance · Brand CSS
+   Prefix: wa
+   Theme: 浅蓝 / 黑 / 浅灰 / 白 · 玻璃拟态卡片
+   Modes: light / dark
+   ============================================================ */
+
+/* ---------- Design Tokens + Light Semantic Aliases ---------- */
+:root {
+  /* Primary scale (single brand hue: blue) */
+  --wa-primary-50:  #EFF6FF;
+  --wa-primary-100: #DBEAFE;
+  --wa-primary-200: #BFDBFE;
+  --wa-primary-300: #93C5FD;
+  --wa-primary-400: #60A5FA;
+  --wa-primary-500: #3B82FC;
+  --wa-primary-600: #2563EB;
+  --wa-primary-700: #1E40AF;
+  --wa-primary-800: #1E3A8A;
+  --wa-primary-900: #172554;
+
+  /* Neutral scale */
+  --wa-neutral-0:   #FFFFFF;
+  --wa-neutral-50:  #F9FAFB;
+  --wa-neutral-100: #F3F4F6;
+  --wa-neutral-200: #E5E7EB;
+  --wa-neutral-300: #D1D5DB;
+  --wa-neutral-400: #9CA3AF;
+  --wa-neutral-500: #6B7280;
+  --wa-neutral-600: #4B5563;
+  --wa-neutral-700: #374151;
+  --wa-neutral-800: #1F2937;
+  --wa-neutral-900: #1A1A2E;
+
+  /* Semantic state colors (status only) */
+  --state-success: #10B981;
+  --state-warning: #F59E0B;
+  --state-error:   #EF4444;
+  --state-info:    #3B82FC;
+
+  /* Radius scale (restrained) */
+  --wa-radius-small: 8px;
+  --wa-radius-medium: 12px;
+  --wa-radius-large: 16px;
+  --wa-radius-full: 9999px;
+
+  /* Typography */
+  --wa-font-sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    sans-serif;
+  --wa-font-mono: "JetBrains Mono", "SFMono-Regular", "Consolas", monospace;
+
+  /* ---- Light-mode semantic aliases (defaults) ---- */
+  --wa-background: #FFFFFF;
+  --wa-foreground: #1A1A2E;
+
+  --wa-card: rgba(255, 255, 255, 0.72);
+  --wa-card-solid: #FFFFFF;
+  --wa-card-foreground: #1A1A2E;
+
+  --wa-popover: #FFFFFF;
+  --wa-popover-foreground: #1A1A2E;
+
+  --wa-primary: #3B82FC;
+  --wa-primary-foreground: #FFFFFF;
+
+  --wa-muted: #F3F4F6;
+  --wa-muted-foreground: #6B7280;
+
+  --wa-border: #E5E7EB;
+  --wa-border-strong: #D1D5DB;
+  --wa-input: #E5E7EB;
+  --wa-ring: #3B82FC;
+
+  --wa-glass-bg: rgba(255, 255, 255, 0.7);
+  --wa-glass-border: rgba(255, 255, 255, 0.45);
+  --wa-scrim: rgba(0, 0, 0, 0.4);
+
+  --wa-sidebar-bg: rgba(249, 250, 251, 0.85);
+  --wa-user-bubble: #EFF6FF;
+
+  /* Excerpt tag category colors (spec-mandated) — light */
+  --wa-tag-setting-bg: #DBEAFE;  --wa-tag-setting-fg: #1E40AF;
+  --wa-tag-quote-bg:   #E9D5FF;  --wa-tag-quote-fg:   #6B21A8;
+  --wa-tag-gold-bg:    #FEF3C7;  --wa-tag-gold-fg:    #92400E;
+  --wa-tag-prompt-bg:  #FCE7F3;  --wa-tag-prompt-fg:  #9D174D;
+  --wa-tag-custom-bg:  #F3F4F6;  --wa-tag-custom-fg:  #4B5563;
+}
+
+/* explicit light class keeps parity if html.light is applied */
+html.light {
+  --wa-background: #FFFFFF;
+  --wa-foreground: #1A1A2E;
+  --wa-card: rgba(255, 255, 255, 0.72);
+  --wa-card-solid: #FFFFFF;
+  --wa-card-foreground: #1A1A2E;
+  --wa-popover: #FFFFFF;
+  --wa-popover-foreground: #1A1A2E;
+  --wa-primary: #3B82FC;
+  --wa-primary-foreground: #FFFFFF;
+  --wa-muted: #F3F4F6;
+  --wa-muted-foreground: #6B7280;
+  --wa-border: #E5E7EB;
+  --wa-border-strong: #D1D5DB;
+  --wa-input: #E5E7EB;
+  --wa-ring: #3B82FC;
+  --wa-glass-bg: rgba(255, 255, 255, 0.7);
+  --wa-glass-border: rgba(255, 255, 255, 0.45);
+  --wa-scrim: rgba(0, 0, 0, 0.4);
+  --wa-sidebar-bg: rgba(249, 250, 251, 0.85);
+  --wa-user-bubble: #EFF6FF;
+  --wa-neutral-0: #FFFFFF;
+}
+
+/* ---------- Dark Mode Semantic Aliases ---------- */
+html.dark {
+  --wa-background: #1A1A2E;
+  --wa-foreground: #E4E4EF;
+
+  --wa-card: rgba(30, 30, 50, 0.72);
+  --wa-card-solid: #1F1F35;
+  --wa-card-foreground: #E4E4EF;
+
+  --wa-popover: #232347;
+  --wa-popover-foreground: #E4E4EF;
+
+  --wa-primary: #5BA3FC;
+  --wa-primary-foreground: #0B1220;
+
+  --wa-muted: #2D2D44;
+  --wa-muted-foreground: #9CA3AF;
+
+  --wa-border: #2D2D44;
+  --wa-border-strong: #3D3D5C;
+  --wa-input: #2D2D44;
+  --wa-ring: #5BA3FC;
+
+  --wa-glass-bg: rgba(30, 30, 50, 0.7);
+  --wa-glass-border: rgba(255, 255, 255, 0.08);
+  --wa-scrim: rgba(0, 0, 0, 0.55);
+
+  --wa-sidebar-bg: rgba(26, 26, 46, 0.9);
+  --wa-user-bubble: rgba(91, 163, 252, 0.16);
+
+  --wa-neutral-0: #1F1F35;
+
+  --wa-tag-setting-bg: rgba(59,142,252,0.20);  --wa-tag-setting-fg: #93C5FD;
+  --wa-tag-quote-bg:   rgba(168,85,247,0.20);  --wa-tag-quote-fg:   #C4B5FD;
+  --wa-tag-gold-bg:    rgba(245,158,11,0.20);  --wa-tag-gold-fg:    #FCD34D;
+  --wa-tag-prompt-bg:  rgba(236,72,153,0.20);  --wa-tag-prompt-fg:  #F9A8D4;
+  --wa-tag-custom-bg:  rgba(107,114,128,0.20); --wa-tag-custom-fg:  #D1D5DB;
+}
+
+/* ============================================================
+   Base reset & typography
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--wa-font-sans);
+  background: var(--wa-background);
+  color: var(--wa-foreground);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+h1, h2, h3, h4, h5, h6 { margin: 0; font-weight: 700; line-height: 1.3; color: var(--wa-foreground); }
+p { margin: 0; }
+a { color: var(--wa-primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button { font-family: inherit; cursor: pointer; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+
+/* ---------- Typographic helpers ---------- */
+.wa-text-xs   { font-size: 10px; line-height: 1.5; }
+.wa-text-sm   { font-size: 12px; line-height: 1.5; }
+.wa-text-base { font-size: 14px; line-height: 1.6; }
+.wa-text-lg   { font-size: 16px; line-height: 1.5; }
+.wa-text-xl   { font-size: 18px; line-height: 1.4; }
+.wa-text-2xl  { font-size: 22px; line-height: 1.3; }
+.wa-text-3xl  { font-size: 28px; line-height: 1.25; }
+
+.wa-muted { color: var(--wa-muted-foreground); }
+.wa-mono  { font-family: var(--wa-font-mono); }
+
+/* ============================================================
+   Surfaces — glass & solid cards
+   ============================================================ */
+.wa-glass {
+  background: var(--wa-glass-bg);
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  border: 1px solid var(--wa-glass-border);
+  border-radius: var(--wa-radius-medium);
+}
+.wa-card {
+  background: var(--wa-card-solid);
+  border: 1px solid var(--wa-border);
+  border-radius: var(--wa-radius-small);
+}
+.wa-card-elevated {
+  background: var(--wa-card-solid);
+  border: 1px solid var(--wa-border);
+  border-radius: var(--wa-radius-medium);
+}
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+.wa-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 36px; padding: 0 16px;
+  border: none; border-radius: var(--wa-radius-small);
+  font-size: 14px; font-weight: 600; line-height: 1;
+  transition: background-color 150ms ease, color 150ms ease, opacity 150ms ease;
+  white-space: nowrap; user-select: none;
+}
+.wa-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.wa-btn-primary { background: var(--wa-primary); color: #FFFFFF; }
+.wa-btn-primary:hover:not(:disabled) { background: var(--wa-primary-600); }
+html.dark .wa-btn-primary { color: var(--wa-primary-foreground); }
+.wa-btn-secondary { background: transparent; color: var(--wa-foreground); border: 1px solid var(--wa-border); }
+.wa-btn-secondary:hover:not(:disabled) { background: var(--wa-muted); }
+.wa-btn-danger { background: var(--state-error); color: #FFFFFF; }
+.wa-btn-danger:hover:not(:disabled) { opacity: 0.9; }
+.wa-btn-ghost { background: transparent; color: var(--wa-muted-foreground); }
+.wa-btn-ghost:hover:not(:disabled) { background: var(--wa-muted); color: var(--wa-foreground); }
+
+.wa-icon-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 38px; height: 38px;
+  border: none; border-radius: var(--wa-radius-small);
+  background: transparent; color: var(--wa-muted-foreground);
+  transition: background-color 150ms ease, color 150ms ease;
+}
+.wa-icon-btn:hover { background: var(--wa-muted); color: var(--wa-foreground); }
+
+/* ============================================================
+   Inputs
+   ============================================================ */
+.wa-input,
+.wa-select,
+.wa-textarea {
+  width: 100%; height: 36px; padding: 8px 12px;
+  background: var(--wa-card-solid);
+  border: 1px solid var(--wa-border);
+  border-radius: var(--wa-radius-small);
+  color: var(--wa-foreground); font-size: 14px; font-family: inherit;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.wa-textarea { height: auto; min-height: 40px; max-height: 120px; resize: none; line-height: 1.6; }
+.wa-input::placeholder, .wa-textarea::placeholder { color: var(--wa-neutral-400); }
+.wa-input:focus, .wa-select:focus, .wa-textarea:focus {
+  outline: none; border-color: var(--wa-primary);
+  box-shadow: 0 0 0 3px rgba(59, 130, 252, 0.15);
+}
+
+/* ============================================================
+   Pills / tags / chips
+   ============================================================ */
+.wa-pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  height: 28px; padding: 0 12px;
+  border-radius: var(--wa-radius-full);
+  font-size: 12px; font-weight: 500;
+  background: var(--wa-primary-50);
+  border: 1px solid var(--wa-primary-200);
+  color: var(--wa-primary-700);
+  transition: background-color 150ms ease;
+}
+html.dark .wa-pill {
+  background: rgba(91,163,252,0.14);
+  border-color: rgba(91,163,252,0.3);
+  color: var(--wa-primary-300);
+}
+.wa-pill:hover { background: var(--wa-primary-100); }
+
+.wa-tag { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: var(--wa-radius-full); }
+
+/* ============================================================
+   Scrollbars
+   ============================================================ */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--wa-border-strong); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--wa-neutral-400); }
+
+/* ============================================================
+   Utility animations
+   ============================================================ */
+@keyframes wa-fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes wa-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes wa-blink { 0%, 80%, 100% { opacity: 0.25; } 40% { opacity: 1; } }
+.wa-anim-fade-up { animation: wa-fade-up 200ms ease-out both; }
+.wa-anim-fade-in { animation: wa-fade-in 200ms ease-out both; }
+.wa-typing-dot { display: inline-block; width: 6px; height: 6px; margin: 0 2px; border-radius: 50%; background: var(--wa-muted-foreground); animation: wa-blink 1.2s infinite ease-in-out; }
+.wa-typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.wa-typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+/* Layout primitives */
+.wa-flex { display: flex; }
+.wa-flex-col { display: flex; flex-direction: column; }
+.wa-flex-1 { flex: 1 1 0%; }
+.wa-items-center { align-items: center; }
+.wa-justify-center { justify-content: center; }
+.wa-justify-between { justify-content: space-between; }
+.wa-gap-2 { gap: 8px; }
+.wa-gap-3 { gap: 12px; }
+.wa-gap-4 { gap: 16px; }
+.wa-hidden { display: none; }
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-background: var(--wa-background);
+    --color-foreground: var(--wa-foreground);
+    --color-card: var(--wa-card);
+    --color-card-foreground: var(--wa-card-foreground);
+    --color-popover: var(--wa-popover);
+    --color-popover-foreground: var(--wa-popover-foreground);
+    --color-primary: var(--wa-primary);
+    --color-primary-foreground: var(--wa-primary-foreground);
+    --color-muted: var(--wa-muted);
+    --color-muted-foreground: var(--wa-muted-foreground);
+    --color-border: var(--wa-border);
+    --color-input: var(--wa-input);
+    --color-ring: var(--wa-ring);
+    --radius-sm: var(--wa-radius-small);
+    --radius-md: var(--wa-radius-medium);
+    --radius-lg: var(--wa-radius-large);
+  }
+  @layer base {
+    body { background: var(--wa-background); color: var(--wa-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style id="semantic-token-fallback">
+      .bg-background { background-color: var(--wa-background); }
+      .text-background { color: var(--wa-background); }
+      .border-background { border-color: var(--wa-background); }
+      .ring-background { --tw-ring-color: var(--wa-background); }
+      .bg-foreground { background-color: var(--wa-foreground); }
+      .text-foreground { color: var(--wa-foreground); }
+      .border-foreground { border-color: var(--wa-foreground); }
+      .ring-foreground { --tw-ring-color: var(--wa-foreground); }
+      .bg-card { background-color: var(--wa-card); }
+      .text-card { color: var(--wa-card); }
+      .border-card { border-color: var(--wa-card); }
+      .ring-card { --tw-ring-color: var(--wa-card); }
+      .bg-card-foreground { background-color: var(--wa-card-foreground); }
+      .text-card-foreground { color: var(--wa-card-foreground); }
+      .border-card-foreground { border-color: var(--wa-card-foreground); }
+      .ring-card-foreground { --tw-ring-color: var(--wa-card-foreground); }
+      .bg-popover { background-color: var(--wa-popover); }
+      .text-popover { color: var(--wa-popover); }
+      .border-popover { border-color: var(--wa-popover); }
+      .ring-popover { --tw-ring-color: var(--wa-popover); }
+      .bg-popover-foreground { background-color: var(--wa-popover-foreground); }
+      .text-popover-foreground { color: var(--wa-popover-foreground); }
+      .border-popover-foreground { border-color: var(--wa-popover-foreground); }
+      .ring-popover-foreground { --tw-ring-color: var(--wa-popover-foreground); }
+      .bg-primary { background-color: var(--wa-primary); }
+      .text-primary { color: var(--wa-primary); }
+      .border-primary { border-color: var(--wa-primary); }
+      .ring-primary { --tw-ring-color: var(--wa-primary); }
+      .bg-primary-foreground { background-color: var(--wa-primary-foreground); }
+      .text-primary-foreground { color: var(--wa-primary-foreground); }
+      .border-primary-foreground { border-color: var(--wa-primary-foreground); }
+      .ring-primary-foreground { --tw-ring-color: var(--wa-primary-foreground); }
+      .bg-muted { background-color: var(--wa-muted); }
+      .text-muted { color: var(--wa-muted); }
+      .border-muted { border-color: var(--wa-muted); }
+      .ring-muted { --tw-ring-color: var(--wa-muted); }
+      .bg-muted-foreground { background-color: var(--wa-muted-foreground); }
+      .text-muted-foreground { color: var(--wa-muted-foreground); }
+      .border-muted-foreground { border-color: var(--wa-muted-foreground); }
+      .ring-muted-foreground { --tw-ring-color: var(--wa-muted-foreground); }
+      .bg-border { background-color: var(--wa-border); }
+      .text-border { color: var(--wa-border); }
+      .border-border { border-color: var(--wa-border); }
+      .ring-border { --tw-ring-color: var(--wa-border); }
+      .bg-input { background-color: var(--wa-input); }
+      .text-input { color: var(--wa-input); }
+      .border-input { border-color: var(--wa-input); }
+      .ring-input { --tw-ring-color: var(--wa-input); }
+      .bg-ring { background-color: var(--wa-ring); }
+      .text-ring { color: var(--wa-ring); }
+      .border-ring { border-color: var(--wa-ring); }
+      .ring-ring { --tw-ring-color: var(--wa-ring); }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased">
+    <main>
+      <div class="settings-page">
+        <!-- Top bar -->
+        <header class="settings-topbar">
+          <div class="topbar-left wa-flex wa-items-center wa-gap-3">
+            <nav>
+              <button class="wa-btn wa-btn-ghost" type="button" data-dom-id="settings-back-btn" onclick="window.history.back()">
+                <i data-lucide="arrow-left" style="width:16px;height:16px"></i>
+                返回
+              </button>
+            </nav>
+            <h1 class="wa-text-xl" style="font-weight:700;">设置</h1>
+          </div>
+          <button class="wa-icon-btn" id="theme-toggle" aria-label="切换主题">
+            <i data-lucide="sun" style="width:18px;height:18px" class="icon-sun"></i>
+            <i data-lucide="moon" style="display:none;width:18px;height:18px" class="icon-moon"></i>
+          </button>
+        </header>
+
+        <!-- Centered single column -->
+        <div class="settings-container">
+
+          <!-- Section 1: API 配置 -->
+          <section class="wa-card-elevated settings-card wa-anim-fade-up">
+            <h2 class="settings-card-title">
+              <i data-lucide="plug"></i>
+              API 配置
+            </h2>
+
+            <!-- LLM 大模型 API (required) -->
+            <div class="settings-subsection">
+              <div class="settings-subsection-head">
+                <span class="settings-subsection-title">LLM 大模型 API</span>
+                <span class="wa-pill wa-text-xs">必填</span>
+              </div>
+
+              <div class="settings-field">
+                <label class="settings-label" for="llm-provider">服务商</label>
+                <select class="wa-select" id="llm-provider" data-dom-id="llm-provider">
+                  <option value="deepseek">DeepSeek</option>
+                  <option value="openai">OpenAI</option>
+                  <option value="claude">Claude</option>
+                  <option value="qwen">通义千问</option>
+                  <option value="moonshot">Moonshot</option>
+                  <option value="custom">自定义</option>
+                </select>
+              </div>
+
+              <div class="settings-field">
+                <label class="settings-label" for="llm-url">API 地址</label>
+                <input class="wa-input" id="llm-url" data-dom-id="llm-url" type="text" placeholder="https://api.deepseek.com" autocomplete="off" />
+              </div>
+
+              <div class="settings-field">
+                <label class="settings-label" for="llm-key">API Key</label>
+                <div class="key-input-wrap">
+                  <input class="wa-input" id="llm-key" data-dom-id="llm-key" type="password" placeholder="sk-..." autocomplete="off" />
+                  <button class="key-toggle-btn" data-dom-id="llm-key-toggle" type="button" aria-label="显示/隐藏 API Key">
+                    <i data-lucide="eye" style="width:16px;height:16px"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="settings-field">
+                <label class="settings-label" for="llm-model">模型名</label>
+                <input class="wa-input" id="llm-model" data-dom-id="llm-model" type="text" placeholder="deepseek-chat" autocomplete="off" />
+              </div>
+
+              <div class="btn-row">
+                <button class="wa-btn wa-btn-secondary" data-dom-id="llm-test-btn" type="button">测试连通性</button>
+                <button class="wa-btn wa-btn-primary" data-dom-id="llm-save-btn" type="button">
+                  <i data-lucide="check" style="width:16px;height:16px"></i>
+                  保存
+                </button>
+              </div>
+            </div>
+
+            <!-- 搜索引擎 API (collapsed) -->
+            <div class="settings-collapsible">
+              <div class="collapsible-header">
+                <span class="settings-subsection-title">搜索引擎 API（可选）</span>
+                <button class="wa-btn wa-btn-ghost" data-dom-id="search-expand-btn" type="button">
+                  <i data-lucide="chevron-down" style="width:16px;height:16px"></i>
+                  展开配置
+                </button>
+              </div>
+              <div class="collapsible-content" style="display:none;">
+                <div class="settings-field">
+                  <label class="settings-label">API 地址</label>
+                  <input class="wa-input" type="text" placeholder="https://api.search.example.com" autocomplete="off" />
+                </div>
+                <div class="settings-field" style="margin-bottom:0;">
+                  <label class="settings-label">API Key</label>
+                  <div class="key-input-wrap">
+                    <input class="wa-input" type="password" placeholder="sk-..." autocomplete="off" />
+                    <button class="key-toggle-btn" data-dom-id="search-key-toggle" type="button" aria-label="显示/隐藏 API Key">
+                      <i data-lucide="eye" style="width:16px;height:16px"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 图片创作 API (collapsed) -->
+            <div class="settings-collapsible">
+              <div class="collapsible-header">
+                <span class="settings-subsection-title">图片创作 API（可选）</span>
+                <button class="wa-btn wa-btn-ghost" data-dom-id="image-expand-btn" type="button">
+                  <i data-lucide="chevron-down" style="width:16px;height:16px"></i>
+                  展开配置
+                </button>
+              </div>
+              <div class="collapsible-content" style="display:none;">
+                <div class="settings-field">
+                  <label class="settings-label">API 地址</label>
+                  <input class="wa-input" type="text" placeholder="https://api.image.example.com" autocomplete="off" />
+                </div>
+                <div class="settings-field" style="margin-bottom:0;">
+                  <label class="settings-label">API Key</label>
+                  <div class="key-input-wrap">
+                    <input class="wa-input" type="password" placeholder="sk-..." autocomplete="off" />
+                    <button class="key-toggle-btn" data-dom-id="image-key-toggle" type="button" aria-label="显示/隐藏 API Key">
+                      <i data-lucide="eye" style="width:16px;height:16px"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 2: 外观 -->
+          <section class="wa-card-elevated settings-card wa-anim-fade-up">
+            <h2 class="settings-card-title">
+              <i data-lucide="palette"></i>
+              外观
+            </h2>
+            <div class="settings-field" style="margin-bottom:0;">
+              <label class="settings-label">主题</label>
+              <div class="theme-options">
+                <button class="wa-btn wa-btn-secondary theme-option active" data-dom-id="theme-light" type="button">
+                  <i data-lucide="sun" style="width:16px;height:16px"></i>
+                  浅色
+                </button>
+                <button class="wa-btn wa-btn-secondary theme-option" data-dom-id="theme-dark" type="button">
+                  <i data-lucide="moon" style="width:16px;height:16px"></i>
+                  深色
+                </button>
+                <button class="wa-btn wa-btn-secondary theme-option" data-dom-id="theme-system" type="button">
+                  <i data-lucide="settings" style="width:16px;height:16px"></i>
+                  跟随系统
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 3: 数据管理 -->
+          <section class="wa-card-elevated settings-card wa-anim-fade-up">
+            <h2 class="settings-card-title">
+              <i data-lucide="download"></i>
+              数据管理
+            </h2>
+            <div class="settings-field">
+              <button class="wa-btn wa-btn-secondary btn-full" data-dom-id="download-json-btn" type="button">
+                <i data-lucide="file-text" style="width:16px;height:16px"></i>
+                下载数据备份 (JSON)
+              </button>
+            </div>
+            <div class="settings-field">
+              <button class="wa-btn wa-btn-secondary btn-full" data-dom-id="download-md-btn" type="button">
+                <i data-lucide="file-text" style="width:16px;height:16px"></i>
+                下载可读版本 (Markdown)
+              </button>
+            </div>
+            <div class="settings-field" style="margin-bottom:0;">
+              <button class="wa-btn wa-btn-danger btn-full" data-dom-id="delete-account-btn" type="button">
+                <i data-lucide="trash-2" style="width:16px;height:16px"></i>
+                删除当前账户
+              </button>
+            </div>
+          </section>
+
+          <!-- Section 4: 法律 -->
+          <section class="wa-card-elevated settings-card wa-anim-fade-up">
+            <h2 class="settings-card-title">
+              <i data-lucide="shield"></i>
+              法律
+            </h2>
+            <div class="settings-field">
+              <button class="wa-btn wa-btn-secondary btn-full" data-dom-id="view-terms-btn" type="button">
+                <i data-lucide="file-text" style="width:16px;height:16px"></i>
+                查看使用条款
+              </button>
+            </div>
+            <div class="settings-field" style="margin-bottom:0;">
+              <button class="wa-btn wa-btn-secondary btn-full" data-dom-id="view-privacy-btn" type="button">
+                <i data-lucide="shield" style="width:16px;height:16px"></i>
+                查看隐私政策
+              </button>
+            </div>
+          </section>
+
+        </div>
+      </div>
+
+      <!-- Delete Account Confirmation Modal -->
+      <div class="delete-modal" data-dom-id="delete-confirm-modal" style="display:none;">
+        <div class="modal-card wa-glass" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+          <div class="modal-icon-wrap">
+            <i data-lucide="alert-triangle"></i>
+          </div>
+          <h3 id="delete-modal-title" class="modal-title">确认删除账户？</h3>
+          <p class="modal-body">此操作将永久删除您的账户及所有本地数据（世界观、人物、对话等），且无法恢复。请确认您已备份重要数据。</p>
+          <div class="modal-actions">
+            <button class="wa-btn wa-btn-secondary" data-dom-id="delete-cancel-btn" type="button">取消</button>
+            <button class="wa-btn wa-btn-danger" data-dom-id="delete-confirm-btn" type="button">
+              <i data-lucide="trash-2" style="width:16px;height:16px"></i>
+              确认删除
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+    <style>
+      .settings-page { min-height: 100vh; background: var(--wa-background); }
+
+      .settings-topbar {
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 14px 24px;
+        border-bottom: 1px solid var(--wa-border);
+        background: var(--wa-glass-bg);
+        backdrop-filter: blur(12px) saturate(150%);
+        -webkit-backdrop-filter: blur(12px) saturate(150%);
+      }
+      .topbar-left { min-width: 0; }
+
+      .settings-container {
+        max-width: 720px; margin: 0 auto;
+        padding: 32px 24px 64px;
+        display: flex; flex-direction: column; gap: 24px;
+      }
+
+      .settings-card {
+        padding: 24px;
+        box-shadow: 0 1px 2px color-mix(in srgb, var(--wa-foreground) 5%, transparent);
+      }
+      .settings-card-title {
+        display: flex; align-items: center; gap: 10px;
+        font-size: 18px; font-weight: 700; margin: 0 0 20px 0;
+        color: var(--wa-foreground);
+      }
+      .settings-card-title svg { color: var(--wa-primary); width: 20px; height: 20px; flex-shrink: 0; }
+
+      .settings-subsection-head { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
+      .settings-subsection-title { font-size: 14px; font-weight: 600; color: var(--wa-foreground); }
+
+      .settings-field { display: flex; flex-direction: column; margin-bottom: 16px; }
+      .settings-field:last-child { margin-bottom: 0; }
+      .settings-label {
+        font-size: 12px; font-weight: 500;
+        color: var(--wa-muted-foreground);
+        margin-bottom: 6px;
+      }
+
+      .key-input-wrap { position: relative; }
+      .key-input-wrap .wa-input { padding-right: 40px; }
+      .key-toggle-btn {
+        position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+        width: 30px; height: 30px;
+        display: inline-flex; align-items: center; justify-content: center;
+        border: none; background: transparent; color: var(--wa-muted-foreground);
+        border-radius: var(--wa-radius-small); cursor: pointer;
+        transition: background-color 150ms ease, color 150ms ease;
+      }
+      .key-toggle-btn:hover { background: var(--wa-muted); color: var(--wa-foreground); }
+
+      .btn-row { display: flex; gap: 12px; margin-top: 4px; }
+      .btn-full { width: 100%; justify-content: flex-start; }
+
+      .settings-collapsible { border-top: 1px solid var(--wa-border); margin-top: 20px; padding-top: 20px; }
+      .collapsible-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+      .collapsible-content { padding-top: 16px; }
+
+      .theme-options { display: flex; gap: 8px; }
+      .theme-option { flex: 1 1 0; }
+      .theme-option.active {
+        background: var(--wa-primary);
+        color: var(--wa-primary-foreground);
+        border-color: var(--wa-primary);
+      }
+      .theme-option:not(.active):hover { background: var(--wa-muted); }
+
+      /* Theme-toggle icon visibility (driven by html.dark, robust to icon rendering) */
+      #theme-toggle .icon-sun  { display: inline-flex !important; }
+      #theme-toggle .icon-moon { display: none !important; }
+      html.dark #theme-toggle .icon-sun  { display: none !important; }
+      html.dark #theme-toggle .icon-moon { display: inline-flex !important; }
+
+      /* Delete account modal */
+      .delete-modal {
+        position: fixed; inset: 0; z-index: 50;
+        background: var(--wa-scrim);
+        display: none; align-items: center; justify-content: center;
+        padding: 16px;
+        animation: wa-fade-in 150ms ease-out;
+      }
+      .modal-card {
+        max-width: 480px; width: 100%;
+        border-radius: var(--wa-radius-large);
+        padding: 28px;
+        border: 1px solid var(--wa-border);
+        box-shadow: 0 20px 50px color-mix(in srgb, var(--wa-foreground) 22%, transparent);
+        animation: wa-fade-up 200ms ease-out;
+      }
+      .modal-icon-wrap {
+        width: 48px; height: 48px;
+        display: inline-flex; align-items: center; justify-content: center;
+        border-radius: var(--wa-radius-full);
+        background: color-mix(in srgb, var(--state-error) 14%, transparent);
+        color: var(--state-error);
+        margin-bottom: 16px;
+      }
+      .modal-icon-wrap svg { width: 24px; height: 24px; }
+      .modal-title { font-size: 18px; font-weight: 700; margin-bottom: 10px; color: var(--wa-foreground); }
+      .modal-body { font-size: 14px; line-height: 1.6; color: var(--wa-muted-foreground); margin-bottom: 22px; }
+      .modal-actions { display: flex; gap: 12px; justify-content: flex-end; }
+
+      @media (max-width: 640px) {
+        .settings-topbar { padding: 12px 16px; }
+        .settings-container { padding: 20px 16px 48px; gap: 16px; }
+        .settings-card { padding: 16px; }
+        .settings-card-title { margin-bottom: 16px; }
+        .btn-row { flex-direction: column; align-items: stretch; }
+        .btn-row .wa-btn { width: 100%; }
+        .modal-actions { flex-direction: column-reverse; }
+        .modal-actions .wa-btn { width: 100%; }
+      }
+    </style>
+    <script>
+    (function(){
+      var root = document.documentElement;
+
+      function applyTheme(mode){
+        if (mode === 'dark') {
+          root.classList.remove('light'); root.classList.add('dark');
+        } else if (mode === 'system') {
+          var prefersDark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          root.classList.toggle('dark', prefersDark);
+          root.classList.toggle('light', !prefersDark);
+        } else {
+          root.classList.remove('dark'); root.classList.add('light');
+        }
+      }
+
+      var saved = localStorage.getItem('wa-theme') || 'light';
+      applyTheme(saved);
+
+      function syncAppearanceActive(key){
+        document.querySelectorAll('[data-dom-id^="theme-"]').forEach(function(b){
+          b.classList.toggle('active', b.getAttribute('data-dom-id') === key);
+        });
+      }
+      syncAppearanceActive(saved === 'dark' ? 'theme-dark' : (saved === 'system' ? 'theme-system' : 'theme-light'));
+
+      function syncToggleIcons(){
+        var tt = document.getElementById('theme-toggle');
+        if (!tt) return;
+        var isDark = root.classList.contains('dark');
+        var sun = tt.querySelector('.icon-sun'), moon = tt.querySelector('.icon-moon');
+        if (sun && moon){
+          sun.style.display = isDark ? 'none' : 'inline-flex';
+          moon.style.display = isDark ? 'inline-flex' : 'none';
+        }
+      }
+
+      // Theme toggle (top bar)
+      var tBtn = document.getElementById('theme-toggle');
+      if (tBtn) tBtn.addEventListener('click', function(){
+        var isDark = !root.classList.contains('dark');
+        var mode = isDark ? 'dark' : 'light';
+        applyTheme(mode);
+        localStorage.setItem('wa-theme', mode);
+        syncAppearanceActive(mode === 'dark' ? 'theme-dark' : 'theme-light');
+        syncToggleIcons();
+      });
+
+      // Appearance theme buttons
+      document.querySelectorAll('[data-dom-id^="theme-"]').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          var key = btn.getAttribute('data-dom-id');
+          var mode = key === 'theme-dark' ? 'dark' : (key === 'theme-system' ? 'system' : 'light');
+          applyTheme(mode);
+          localStorage.setItem('wa-theme', mode);
+          syncAppearanceActive(key);
+          syncToggleIcons();
+        });
+      });
+
+      // API Key show/hide
+      document.querySelectorAll('[data-dom-id$="-key-toggle"]').forEach(function(t){
+        t.addEventListener('click', function(){
+          var input = t.parentElement.querySelector('input');
+          if (input) { input.type = input.type === 'password' ? 'text' : 'password'; }
+        });
+      });
+
+      // Collapsible sections
+      document.querySelectorAll('[data-dom-id$="-expand-btn"]').forEach(function(b){
+        b.addEventListener('click', function(){
+          var content = b.closest('.settings-collapsible').querySelector('.collapsible-content');
+          if (content) content.style.display = content.style.display === 'none' ? '' : 'none';
+        });
+      });
+
+      // Test connectivity simulation
+      var testBtn = document.querySelector('[data-dom-id="llm-test-btn"]');
+      if (testBtn) testBtn.addEventListener('click', function(){
+        testBtn.disabled = true;
+        testBtn.textContent = '测试中...';
+        setTimeout(function(){
+          testBtn.disabled = false;
+          testBtn.textContent = '✓ 连接成功';
+          testBtn.style.color = 'var(--state-success)';
+          setTimeout(function(){ testBtn.textContent = '测试连通性'; testBtn.style.color = ''; }, 2000);
+        }, 1500);
+      });
+
+      // Delete account modal
+      var delBtn = document.querySelector('[data-dom-id="delete-account-btn"]');
+      var delModal = document.querySelector('[data-dom-id="delete-confirm-modal"]');
+      if (delBtn && delModal) {
+        delBtn.addEventListener('click', function(){ delModal.style.display = 'flex'; });
+        var cancelBtn = delModal.querySelector('[data-dom-id="delete-cancel-btn"]');
+        if (cancelBtn) cancelBtn.addEventListener('click', function(){ delModal.style.display = 'none'; });
+        var confirmBtn = delModal.querySelector('[data-dom-id="delete-confirm-btn"]');
+        if (confirmBtn) confirmBtn.addEventListener('click', function(){ delModal.style.display = 'none'; });
+        delModal.addEventListener('click', function(e){ if (e.target === delModal) delModal.style.display = 'none'; });
+      }
+    })();
+    </script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

@@ -1,0 +1,1308 @@
+{
+  "schemaVersion": "2026.07.11.0",
+  "skillProvenance": {
+    "name": "solo-design",
+    "version": "2026.07.22.00.00.00",
+    "version_source": "skill-release-manifest.json",
+    "read_status": "loaded"
+  },
+  "project": {
+    "operation": "create",
+    "resolvedLane": "complex_html_page",
+    "intentProfile": {
+      "caseFamily": "free_exploration",
+      "sourceType": "long-requirement",
+      "graphicStrategy": "layout-static",
+      "operatingMode": "free-explore"
+    },
+    "selectedIntentWorkflowRead": true,
+    "contextRequirementsLoaded": [
+      {
+        "path": "shared-runtime/runtime-boundaries/lane-runtime-contracts.md",
+        "readStatus": "loaded",
+        "bodyRead": true,
+        "recordedAt": "2026-07-28T00:00:00Z"
+      },
+      {
+        "path": "shared-runtime/agent-dispatch-runtime/lane-dispatch-index.md",
+        "readStatus": "loaded",
+        "bodyRead": true,
+        "recordedAt": "2026-07-28T00:00:00Z"
+      },
+      {
+        "path": "shared-runtime/agent-dispatch-runtime/shared-page-rendering-kernel.md",
+        "readStatus": "loaded",
+        "bodyRead": true,
+        "recordedAt": "2026-07-28T00:00:00Z"
+      },
+      {
+        "path": "delivery-quality/page-rendering-quality-gate.md",
+        "readStatus": "loaded",
+        "bodyRead": true,
+        "recordedAt": "2026-07-28T00:00:00Z"
+      },
+      {
+        "path": "delivery-quality/design-artifact-validation.md",
+        "readStatus": "loaded",
+        "bodyRead": true,
+        "recordedAt": "2026-07-28T00:00:00Z"
+      },
+      {
+        "path": "delivery-quality/delivery-evidence-contract.md",
+        "readStatus": "loaded",
+        "bodyRead": true,
+        "recordedAt": "2026-07-28T00:00:00Z"
+      },
+      {
+        "path": "visual-experience/visual-experience-guidelines.md",
+        "readStatus": "loaded",
+        "bodyRead": true,
+        "recordedAt": "2026-07-28T00:00:00Z"
+      },
+      {
+        "path": "visual-experience/visual-checkpoint-protocol.md",
+        "readStatus": "loaded",
+        "bodyRead": true,
+        "recordedAt": "2026-07-28T00:00:00Z"
+      }
+    ],
+    "contextReadScope": "complex_html_page lane only; no cross-lane runbooks loaded",
+    "deviceType": "desktop",
+    "projectName": "WorldviewAssistance 小说辅助",
+    "designProjectPath": "/workspace/worldview-assistance",
+    "styleDefinitionBrief": "AI 小说创作辅助工具，浅蓝主色 + 黑/灰/白中性，玻璃拟态卡片，克制的圆角与阴影，编辑级信息密度与清晰层级。",
+    "designRead": "task-driven SaaS workbench / 小说创作者 / 专业克制 / 中高密度 / 避免花哨渐变与过度留白",
+    "designDials": {
+      "layoutVariance": 3,
+      "motionIntensity": 2,
+      "visualDensity": 4
+    },
+    "styleContinuityAnchors": {
+      "colorSystem": "单一浅蓝品牌色 + 中性黑灰白；状态色仅 success/warning/error/info",
+      "typographySystem": "PingFang SC / Noto Sans SC 无衬线正文；标题加粗但不使用衬线",
+      "shapeSystem": "圆角 4/8/12px，不超过 16px",
+      "surfaceDepth": "静态卡片用 border + 玻璃拟态；阴影 alpha ≤ 0.05；浮层可用更深阴影",
+      "ctaTreatment": "主按钮实心浅蓝 primary-500 + 白字；次按钮 ghost/border"
+    },
+    "sharedProjectShellContract": {
+      "radiusScale": {
+        "sm": 4,
+        "md": 8,
+        "lg": 12,
+        "full": 9999
+      },
+      "surfaceDepthModel": "static surfaces border/glass-led; floating layers may use deeper elevation",
+      "navigationShell": "app sidebar + top bar shell for workspace pages; onboarding/login/settings use centered single-column"
+    },
+    "cssPreflightEvidence": {
+      "command": "node apply-html-head-contract.mjs colors_and_type.css .preflight/preflight.html --title=Preflight --lang=zh-CN --prefix=wa",
+      "exitCode": 0,
+      "generatedArtifacts": [
+        "id=theme-vars",
+        "id=semantic-token-fallback",
+        "@theme inline",
+        "Tailwind CDN",
+        "html class=light"
+      ],
+      "preflightPassed": true,
+      "recordedAt": "2026-07-28T00:00:00Z"
+    },
+    "generationTree": {
+      "root": {
+        "nodeId": "gen-project-shell",
+        "kind": "project-shell",
+        "output": "partials/project-shell.html",
+        "status": "planned",
+        "children": [
+          {
+            "nodeId": "gen-page-onboarding",
+            "kind": "page-leaf",
+            "output": "pages/onboarding.html",
+            "status": "planned",
+            "children": []
+          },
+          {
+            "nodeId": "gen-page-login",
+            "kind": "page-leaf",
+            "output": "pages/login.html",
+            "status": "planned",
+            "children": []
+          },
+          {
+            "nodeId": "gen-page-settings",
+            "kind": "page-leaf",
+            "output": "pages/settings.html",
+            "status": "planned",
+            "children": []
+          },
+          {
+            "nodeId": "gen-workspace-common",
+            "kind": "shared-branch",
+            "output": "partials/workspace-common.html",
+            "status": "planned",
+            "children": [
+              {
+                "nodeId": "gen-page-workspace-chat",
+                "kind": "page-leaf",
+                "output": "pages/workspace-chat.html",
+                "status": "planned",
+                "children": []
+              },
+              {
+                "nodeId": "gen-page-workspace-draft",
+                "kind": "page-leaf",
+                "output": "pages/workspace-draft.html",
+                "status": "planned",
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "dispatchPreflightManifest": [
+      {
+        "recorded_at": "2026-07-28T14:16:27.897Z",
+        "generatedBy": "build-page-dispatch-manifest.mjs",
+        "packetType": "ComplexPagePacket",
+        "laneContract": {
+          "resolvedLane": "complex_html_page",
+          "packetType": "ComplexPagePacket",
+          "pageRuntimeGuide": "intent-workflows/intent-project-complex-build/complex-page-runtime.md",
+          "dispatchContract": "intent-workflows/intent-project-complex-build/complex-page-dispatch-contract.md"
+        },
+        "taskLinePresent": true,
+        "outputPathPresent": true,
+        "sharedTemplate": "intent-workflows/intent-project-complex-build/complex-page-runtime.md",
+        "nodeId": "page-onboarding",
+        "htmlSrc": "pages/onboarding.html",
+        "supplementaryReads": [],
+        "allowedWritePaths": [
+          "pages/onboarding.html",
+          "assets/"
+        ],
+        "forbiddenWriteRoots": [
+          "*.design",
+          "runtime-orchestration-summary.json",
+          "validation-report.json",
+          "finish-readiness-report.json",
+          "restore-contract-report.json",
+          "page-generation-summary.json"
+        ],
+        "toolPolicy": {
+          "todoWriteAllowed": false,
+          "validationScriptsAllowed": false,
+          "previewAllowed": false,
+          "helperScriptsAllowed": false,
+          "designFileWriteAllowed": false,
+          "allowedWritePaths": [
+            "pages/onboarding.html",
+            "assets/"
+          ]
+        },
+        "skillRuntime": {
+          "skillDir": "/data/user/builtin/design/default/skills/solo-design",
+          "deterministicToolDir": "/data/user/builtin/design/default/skills/solo-design/shared-runtime/deterministic-tooling",
+          "toolPaths": {
+            "applyHtmlHeadContract": "/data/user/builtin/design/default/skills/solo-design/shared-runtime/deterministic-tooling/apply-html-head-contract.mjs",
+            "recordDispatchCompletion": "/data/user/builtin/design/default/skills/solo-design/shared-runtime/deterministic-tooling/record-dispatch-completion.mjs",
+            "buildPageDispatchManifest": "/data/user/builtin/design/default/skills/solo-design/shared-runtime/deterministic-tooling/build-page-dispatch-manifest.mjs",
+            "validateDesignWorkspace": "/data/user/builtin/design/default/skills/solo-design/shared-runtime/deterministic-tooling/validate-design-workspace.mjs",
+            "validateFinishReadiness": "/data/user/builtin/design/default/skills/solo-design/shared-runtime/deterministic-tooling/validate-finish-readiness.mjs",
+            "validateRestoreContract": "/data/user/builtin/design/default/skills/solo-design/shared-runtime/deterministic-tooling/validate-restore-contract.mjs"
+          },
+          "requiredForPageSubAgent": [
+            "applyHtmlHeadContract",
+            "recordDispatchCompletion"
+          ],
+          "pathInjection": "absolute",
+          "pathContract": "Do not use {SKILL_DIR} placeholders inside Page Sub-Agent packets; use toolPaths.* absolute paths.",
+          "commandTemplates": {
+            "recordDispatchCompletion": "node '/data/user/builtin/design/default/skills/solo-design/shared-runtime/deterministic-tooling/record-dispatch-completion.mjs' '/workspace/worldview-assistance' --node-id='page-onboarding' --html-src='pages/onboarding.html' --status=completed --changed-files=<comma-separated-project-relative-files> --trace-digest=<main-agent-runtime-trace-digest> --tool-ledger-json=<tool-ledger-json-or-file>"
+          }
+        },
+        "cssFilePath": "/workspace/worldview-assistance/colors_and_type.css",
+        "htmlFilePath": "/workspace/worldview-assistance/pages/onboarding.html",
+        "brandPrefix": "wa",
+        "aestheticsMode": "free-explore",
+        "toolDisciplineBlockPresent": true,
+        "fillHtmlHeadCommand": "node '/data/user/builtin/design/default/skills/solo-design/shared-runtime/deterministic-tooling/apply-html-head-contract.mjs' '/workspace/worldview-assistance/colors_and_type.css' '/workspace/worldview-assistance/pages/onboarding.html' --title='首次进入引导' --lang='zh-CN' --prefix='wa'",
+        "headFillMode": "skeleton-first",
+        "viewportMode": "document-scroll",
+        "completionSchemaExpected": "full",
+        "restoreFields": null,
+        "restoreContractStatus": null,
+        "restoreCompactPacket": null,
+        "deterministicCommands": null,
+        "sourceAuthorityLock": null,
+        "preDispatchFileHashes": {
+          "worldview-assistance.design": "df34f15334dd40bc24e2d124d17def93d074441db92102e0cbbbfd59c3e71143"
+        },
+        "contextPreflight": {
+          "workflowPath": "intent-workflows/intent-project-complex-build/INTENT_WORKFLOW.md",
+          "requiredContextFiles": [
+            "shared-runtime/runtime-boundaries/lane-runtime-contracts.md",
+            "shared-runtime/agent-dispatch-runtime/lane-dispatch-index.md",
+            "shared-runtime/agent-dispatch-runtime/shared-page-rendering-kernel.md",
+            "delivery-quality/page-rendering-quality-gate.md",
+            "delivery-quality/design-artifact-validation.md",
+            "delivery-quality/delivery-evidence-contract.md",
+            "visual-experience/visual-experience-guidelines.md",
+            "visual-experience/visual-checkpoint-protocol.md"
+          ],
+          "optionalContextFiles": [],
+          "passed": true
+        },
+        "pageSliceOnly": true,
+        "requiredFieldsPresent": true,
+        "missingFields": [],
+        "fillHtmlHeadCommandValid": true,
+        "mobileNavigation": {
+          "required": false,
+          "appliesToThisPage": false,
+          "canonicalHtmlIncluded": false,
+          "missingFields": []
+        },
+        "persistedToSummary": true,
+        "taskQueryAudited": false,
+        "proofSource": "summary-only",
+        "largeWorkflowFilesInTaskQuery": null
+      },
+      {
+        "recorded_at": "2026-07-28T14:16:27.897Z",
+        "generatedBy": "build-page-dispatch-manifest.mjs",
+        "packetType": "ComplexPagePacket",
+        "laneContract": {
+          "resolvedLane": "complex_html_page",
+          "packetType": "ComplexPagePacket",
+          "pageRuntimeGuide": "intent-workflows/intent-project-complex-build/complex-page-runtime.md",
+          "dispatchContract": "intent-workflows/intent-project-complex-build/complex-page-dispatch-contract.md"
+        },
+        "taskLinePresent": true,
+        "outputPathPresent": true,
+        "sharedTemplate": "intent-workflows/intent-project-complex-build/complex-page-runtime.md",
+        "nodeId": "page-login",
+        "htmlSrc": "pages/login.html",
+        "supplementaryReads": [],
+        "allowedWritePaths": [
+          "pages/login.html",
+          "assets/"
+        ],
+        "forbiddenWriteRoots": [
+          "*.design",
+          "runtime-orchestration-summary.json",
+          "validation-report.json",
+          "finish-readiness-report.json",
+          "restore-contract-report.json",
+          "page-generation-summary.json"
+        ],
+        "toolPolicy": {
+          "todoWriteAllowed": false,
+          "validationScriptsAllowed": false,
+          "previewAllowed": false,
+          "helperScriptsAllowed": false,
+          "designFileWriteAllowed": false,
+          "allowedWritePaths": [
+            "pages/login.html",
+            "assets/"
+          ]
+        },
+        "skillRuntime": {
+          "skillDir": "/data/user/builtin/design/default/skills/solo-design",
+          "deterministicToolDir": "/data/user/builtin/design/default/skills/solo-design/shared-runtime/deterministic-tooling",
+          "toolPaths": {
+            "applyHtmlHeadContract": "/data/user/builtin/design/default/skills/solo-design/shared-runtime/deterministic-tooling/apply-html-head-contract.mjs",
+            "recordDispatchCompletion": "/data/user/builtin/design/default/skills/solo-design/shared-runtime/deterministic-tooling/record-dispatch-completion.mjs",
+            "buildPageDispatchManifest": "/data/user/builtin/design/default/skills/solo-design/shared-runtime/deterministic-tooling/build-page-dispatch-manifest.mjs",
+            "validateDesignWorkspace": "/data/user/builtin/design/default/skills/solo-design/shared-runtime/deterministic-tooling/validate-design-workspace.mjs",
+            "validateFinishReadiness": "/data/user/builtin/design/default/skills/solo-design/shared-runtime/deterministic-tooling/validate-finish-readiness.mjs",
+            "validateRestoreContract": "/data/user/builtin/design/default/skills/solo-design/shared-runtime/deterministic-tooling/validate-restore-contract.mjs"
+          },
+          "requiredForPageSubAgent": [
+            "applyHtmlHeadContract",
+            "recordDispatchCompletion"
+          ],
+          "pathInjection": "absolute",
+          "pathContract": "Do not use {SKILL_DIR} placeholders inside Page Sub-Agent packets; use toolPaths.* absolute paths.",
+          "commandTemplates": {
+            "recordDispatchCompletion": "node '/data/user/builtin/design/default/skills/solo-design/shared-runtime/deterministic-tooling/record-dispatch-completion.mjs' '/workspace/worldview-assistance' --node-id='page-login' --html-src='pages/login.html' --status=completed --changed-files=<comma-separated-project-relative-files> --trace-digest=<main-agent-runtime-trace-digest> --tool-ledger-json=<tool-ledger-json-or-file>"
+          }
+        },
+        "cssFilePath": "/workspace/worldview-assistance/colors_and_type.css",
+        "htmlFilePath": "/workspace/worldview-assistance/pages/login.html",
+        "brandPrefix": "wa",
+        "aestheticsMode": "free-explore",
+        "toolDisciplineBlockPresent": true,
+        "fillHtmlHeadCommand": "node '/data/user/builtin/design/default/skills/solo-design/shared-runtime/deterministic-tooling/apply-html-head-contract.mjs' '/workspace/worldview-assistance/colors_and_type.css' '/workspace/worldview-assistance/pages/login.html' --title='登录注册' --lang='zh-CN' --prefix='wa'",
+        "headFillMode": "skeleton-first",
+        "viewportMode": "document-scroll",
+        "completionSchemaExpected": "full",
+        "restoreFields": null,
+        "restoreContractStatus": null,
+        "restoreCompactPacket": null,
+        "deterministicCommands": null,
+        "sourceAuthorityLock": null,
+        "preDispatchFileHashes": {
+          "worldview-assistance.design": "df34f15334dd40bc24e2d124d17def93d074441db92102e0cbbbfd59c3e71143"
+        },
+        "contextPreflight": {
+          "workflowPath": "intent-workflows/intent-project-complex-build/INTENT_WORKFLOW.md",
+          "requiredContextFiles": [
+            "shared-runtime/runtime-boundaries/lane-runtime-contracts.md",
+            "shared-runtime/agent-dispatch-runtime/lane-dispatch-index.md",
+            "shared-runtime/agent-dispatch-runtime/shared-page-rendering-kernel.md",
+            "delivery-quality/page-rendering-quality-gate.md",
+            "delivery-quality/design-artifact-validation.md",
+            "delivery-quality/delivery-evidence-contract.md",
+            "visual-experience/visual-experience-guidelines.md",
+            "visual-experience/visual-checkpoint-protocol.md"
+          ],
+          "optionalContextFiles": [],
+          "passed": true
+        },
+        "pageSliceOnly": true,
+        "requiredFieldsPresent": true,
+        "missingFields": [],
+        "fillHtmlHeadCommandValid": true,
+        "mobileNavigation": {
+          "required": false,
+          "appliesToThisPage": false,
+          "canonicalHtmlIncluded": false,
+          "missingFields": []
+        },
+        "persistedToSummary": true,
+        "taskQueryAudited": false,
+        "proofSource": "summary-only",
+        "largeWorkflowFilesInTaskQuery": null
+      },
+      {
+        "recorded_at": "2026-07-28T14:16:27.897Z",
+        "generatedBy": "build-page-dispatch-manifest.mjs",
+        "packetType": "ComplexPagePacket",
+        "laneContract": {
+          "resolvedLane": "complex_html_page",
+          "packetType": "ComplexPagePacket",
+          "pageRuntimeGuide": "intent-workflows/intent-project-complex-build/complex-page-runtime.md",
+          "dispatchContract": "intent-workflows/intent-project-complex-build/complex-page-dispatch-contract.md"
+        },
+        "taskLinePresent": true,
+        "outputPathPresent": true,
+        "sharedTemplate": "intent-workflows/intent-project-complex-build/complex-page-runtime.md",
+        "nodeId": "page-settings",
+        "htmlSrc": "pages/settings.html",
+        "supplementaryReads": [],
+        "allowedWritePaths": [
+          "pages/settings.html",
+          "assets/"
+        ],
+        "forbiddenWriteRoots": [
+          "*.design",
+          "runtime-orchestration-summary.json",
+          "validation-report.json",
+          "finish-readiness-report.json",
+          "restore-contract-report.json",
+          "page-generation-summary.json"
+        ],
+        "toolPolicy": {
+          "todoWriteAllowed": false,
+          "validationScriptsAllowed": false,
+          "previewAllowed": false,
+          "helperScriptsAllowed": false,
+          "designFileWriteAllowed": false,
+          "allowedWritePaths": [
+            "pages/settings.html",
+            "assets/"
+          ]
+        },
+        "skillRuntime": {
+          "skillDir": "/data/user/builtin/design/default/skills/solo-design",
+          "deterministicToolDir": "/data/user/builtin/design/default/skills/solo-design/shared-runtime/deterministic-tooling",
+          "toolPaths": {
+            "applyHtmlHeadContract": "/data/user/builtin/design/default/skills/solo-design/shared-runtime/deterministic-tooling/apply-html-head-contract.mjs",
+            "recordDispatchCompletion": "/data/user/builtin/design/default/skills/solo-design/shared-runtime/deterministic-tooling/record-dispatch-completion.mjs",
+            "buildPageDispatchManifest": "/data/user/builtin/design/default/skills/solo-design/shared-runtime/deterministic-tooling/build-page-dispatch-manifest.mjs",
+            "validateDesignWorkspace": "/data/user/builtin/design/default/skills/solo-design/shared-runtime/deterministic-tooling/validate-design-workspace.mjs",
+            "validateFinishReadiness": "/data/user/builtin/design/default/skills/solo-design/shared-runtime/deterministic-tooling/validate-finish-readiness.mjs",
+            "validateRestoreContract": "/data/user/builtin/design/default/skills/solo-design/shared-runtime/deterministic-tooling/validate-restore-contract.mjs"
+          },
+          "requiredForPageSubAgent": [
+            "applyHtmlHeadContract",
+            "recordDispatchCompletion"
+          ],
+          "pathInjection": "absolute",
+          "pathContract": "Do not use {SKILL_DIR} placeholders inside Page Sub-Agent packets; use toolPaths.* absolute paths.",
+          "commandTemplates": {
+            "recordDispatchCompletion": "node '/data/user/builtin/design/default/skills/solo-design/shared-runtime/deterministic-tooling/record-dispatch-completion.mjs' '/workspace/worldview-assistance' --node-id='page-settings' --html-src='pages/settings.html' --status=completed --changed-files=<comma-separated-project-relative-files> --trace-digest=<main-agent-runtime-trace-digest> --tool-ledger-json=<tool-ledger-json-or-file>"
+          }
+        },
+        "cssFilePath": "/workspace/worldview-assistance/colors_and_type.css",
+        "htmlFilePath": "/workspace/worldview-assistance/pages/settings.html",
+        "brandPrefix": "wa",
+        "aestheticsMode": "free-explore",
+        "toolDisciplineBlockPresent": true,
+        "fillHtmlHeadCommand": "node '/data/user/builtin/design/default/skills/solo-design/shared-runtime/deterministic-tooling/apply-html-head-contract.mjs' '/workspace/worldview-assistance/colors_and_type.css' '/workspace/worldview-assistance/pages/settings.html' --title='设置页' --lang='zh-CN' --prefix='wa'",
+        "headFillMode": "skeleton-first",
+        "viewportMode": "document-scroll",
+        "completionSchemaExpected": "full",
+        "restoreFields": null,
+        "restoreContractStatus": null,
+        "restoreCompactPacket": null,
+        "deterministicCommands": null,
+        "sourceAuthorityLock": null,
+        "preDispatchFileHashes": {
+          "worldview-assistance.design": "df34f15334dd40bc24e2d124d17def93d074441db92102e0cbbbfd59c3e71143"
+        },
+        "contextPreflight": {
+          "workflowPath": "intent-workflows/intent-project-complex-build/INTENT_WORKFLOW.md",
+          "requiredContextFiles": [
+            "shared-runtime/runtime-boundaries/lane-runtime-contracts.md",
+            "shared-runtime/agent-dispatch-runtime/lane-dispatch-index.md",
+            "shared-runtime/agent-dispatch-runtime/shared-page-rendering-kernel.md",
+            "delivery-quality/page-rendering-quality-gate.md",
+            "delivery-quality/design-artifact-validation.md",
+            "delivery-quality/delivery-evidence-contract.md",
+            "visual-experience/visual-experience-guidelines.md",
+            "visual-experience/visual-checkpoint-protocol.md"
+          ],
+          "optionalContextFiles": [],
+          "passed": true
+        },
+        "pageSliceOnly": true,
+        "requiredFieldsPresent": true,
+        "missingFields": [],
+        "fillHtmlHeadCommandValid": true,
+        "mobileNavigation": {
+          "required": false,
+          "appliesToThisPage": false,
+          "canonicalHtmlIncluded": false,
+          "missingFields": []
+        },
+        "persistedToSummary": true,
+        "taskQueryAudited": false,
+        "proofSource": "summary-only",
+        "largeWorkflowFilesInTaskQuery": null
+      },
+      {
+        "recorded_at": "2026-07-28T14:16:27.897Z",
+        "generatedBy": "build-page-dispatch-manifest.mjs",
+        "packetType": "ComplexPagePacket",
+        "laneContract": {
+          "resolvedLane": "complex_html_page",
+          "packetType": "ComplexPagePacket",
+          "pageRuntimeGuide": "intent-workflows/intent-project-complex-build/complex-page-runtime.md",
+          "dispatchContract": "intent-workflows/intent-project-complex-build/complex-page-dispatch-contract.md"
+        },
+        "taskLinePresent": true,
+        "outputPathPresent": true,
+        "sharedTemplate": "intent-workflows/intent-project-complex-build/complex-page-runtime.md",
+        "nodeId": "page-workspace-chat",
+        "htmlSrc": "pages/workspace-chat.html",
+        "supplementaryReads": [],
+        "allowedWritePaths": [
+          "pages/workspace-chat.html",
+          "assets/"
+        ],
+        "forbiddenWriteRoots": [
+          "*.design",
+          "runtime-orchestration-summary.json",
+          "validation-report.json",
+          "finish-readiness-report.json",
+          "restore-contract-report.json",
+          "page-generation-summary.json"
+        ],
+        "toolPolicy": {
+          "todoWriteAllowed": false,
+          "validationScriptsAllowed": false,
+          "previewAllowed": false,
+          "helperScriptsAllowed": false,
+          "designFileWriteAllowed": false,
+          "allowedWritePaths": [
+            "pages/workspace-chat.html",
+            "assets/"
+          ]
+        },
+        "skillRuntime": {
+          "skillDir": "/data/user/builtin/design/default/skills/solo-design",
+          "deterministicToolDir": "/data/user/builtin/design/default/skills/solo-design/shared-runtime/deterministic-tooling",
+          "toolPaths": {
+            "applyHtmlHeadContract": "/data/user/builtin/design/default/skills/solo-design/shared-runtime/deterministic-tooling/apply-html-head-contract.mjs",
+            "recordDispatchCompletion": "/data/user/builtin/design/default/skills/solo-design/shared-runtime/deterministic-tooling/record-dispatch-completion.mjs",
+            "buildPageDispatchManifest": "/data/user/builtin/design/default/skills/solo-design/shared-runtime/deterministic-tooling/build-page-dispatch-manifest.mjs",
+            "validateDesignWorkspace": "/data/user/builtin/design/default/skills/solo-design/shared-runtime/deterministic-tooling/validate-design-workspace.mjs",
+            "validateFinishReadiness": "/data/user/builtin/design/default/skills/solo-design/shared-runtime/deterministic-tooling/validate-finish-readiness.mjs",
+            "validateRestoreContract": "/data/user/builtin/design/default/skills/solo-design/shared-runtime/deterministic-tooling/validate-restore-contract.mjs"
+          },
+          "requiredForPageSubAgent": [
+            "applyHtmlHeadContract",
+            "recordDispatchCompletion"
+          ],
+          "pathInjection": "absolute",
+          "pathContract": "Do not use {SKILL_DIR} placeholders inside Page Sub-Agent packets; use toolPaths.* absolute paths.",
+          "commandTemplates": {
+            "recordDispatchCompletion": "node '/data/user/builtin/design/default/skills/solo-design/shared-runtime/deterministic-tooling/record-dispatch-completion.mjs' '/workspace/worldview-assistance' --node-id='page-workspace-chat' --html-src='pages/workspace-chat.html' --status=completed --changed-files=<comma-separated-project-relative-files> --trace-digest=<main-agent-runtime-trace-digest> --tool-ledger-json=<tool-ledger-json-or-file>"
+          }
+        },
+        "cssFilePath": "/workspace/worldview-assistance/colors_and_type.css",
+        "htmlFilePath": "/workspace/worldview-assistance/pages/workspace-chat.html",
+        "brandPrefix": "wa",
+        "aestheticsMode": "free-explore",
+        "toolDisciplineBlockPresent": true,
+        "fillHtmlHeadCommand": "node '/data/user/builtin/design/default/skills/solo-design/shared-runtime/deterministic-tooling/apply-html-head-contract.mjs' '/workspace/worldview-assistance/colors_and_type.css' '/workspace/worldview-assistance/pages/workspace-chat.html' --title='主工作台 - 对话' --lang='zh-CN' --prefix='wa'",
+        "headFillMode": "skeleton-first",
+        "viewportMode": "app-shell",
+        "completionSchemaExpected": "full",
+        "restoreFields": null,
+        "restoreContractStatus": null,
+        "restoreCompactPacket": null,
+        "deterministicCommands": null,
+        "sourceAuthorityLock": null,
+        "preDispatchFileHashes": {
+          "worldview-assistance.design": "df34f15334dd40bc24e2d124d17def93d074441db92102e0cbbbfd59c3e71143"
+        },
+        "contextPreflight": {
+          "workflowPath": "intent-workflows/intent-project-complex-build/INTENT_WORKFLOW.md",
+          "requiredContextFiles": [
+            "shared-runtime/runtime-boundaries/lane-runtime-contracts.md",
+            "shared-runtime/agent-dispatch-runtime/lane-dispatch-index.md",
+            "shared-runtime/agent-dispatch-runtime/shared-page-rendering-kernel.md",
+            "delivery-quality/page-rendering-quality-gate.md",
+            "delivery-quality/design-artifact-validation.md",
+            "delivery-quality/delivery-evidence-contract.md",
+            "visual-experience/visual-experience-guidelines.md",
+            "visual-experience/visual-checkpoint-protocol.md"
+          ],
+          "optionalContextFiles": [],
+          "passed": true
+        },
+        "pageSliceOnly": true,
+        "requiredFieldsPresent": true,
+        "missingFields": [],
+        "fillHtmlHeadCommandValid": true,
+        "mobileNavigation": {
+          "required": false,
+          "appliesToThisPage": false,
+          "canonicalHtmlIncluded": false,
+          "missingFields": []
+        },
+        "persistedToSummary": true,
+        "taskQueryAudited": false,
+        "proofSource": "summary-only",
+        "largeWorkflowFilesInTaskQuery": null
+      },
+      {
+        "recorded_at": "2026-07-28T14:16:27.897Z",
+        "generatedBy": "build-page-dispatch-manifest.mjs",
+        "packetType": "ComplexPagePacket",
+        "laneContract": {
+          "resolvedLane": "complex_html_page",
+          "packetType": "ComplexPagePacket",
+          "pageRuntimeGuide": "intent-workflows/intent-project-complex-build/complex-page-runtime.md",
+          "dispatchContract": "intent-workflows/intent-project-complex-build/complex-page-dispatch-contract.md"
+        },
+        "taskLinePresent": true,
+        "outputPathPresent": true,
+        "sharedTemplate": "intent-workflows/intent-project-complex-build/complex-page-runtime.md",
+        "nodeId": "page-workspace-draft",
+        "htmlSrc": "pages/workspace-draft.html",
+        "supplementaryReads": [],
+        "allowedWritePaths": [
+          "pages/workspace-draft.html",
+          "assets/"
+        ],
+        "forbiddenWriteRoots": [
+          "*.design",
+          "runtime-orchestration-summary.json",
+          "validation-report.json",
+          "finish-readiness-report.json",
+          "restore-contract-report.json",
+          "page-generation-summary.json"
+        ],
+        "toolPolicy": {
+          "todoWriteAllowed": false,
+          "validationScriptsAllowed": false,
+          "previewAllowed": false,
+          "helperScriptsAllowed": false,
+          "designFileWriteAllowed": false,
+          "allowedWritePaths": [
+            "pages/workspace-draft.html",
+            "assets/"
+          ]
+        },
+        "skillRuntime": {
+          "skillDir": "/data/user/builtin/design/default/skills/solo-design",
+          "deterministicToolDir": "/data/user/builtin/design/default/skills/solo-design/shared-runtime/deterministic-tooling",
+          "toolPaths": {
+            "applyHtmlHeadContract": "/data/user/builtin/design/default/skills/solo-design/shared-runtime/deterministic-tooling/apply-html-head-contract.mjs",
+            "recordDispatchCompletion": "/data/user/builtin/design/default/skills/solo-design/shared-runtime/deterministic-tooling/record-dispatch-completion.mjs",
+            "buildPageDispatchManifest": "/data/user/builtin/design/default/skills/solo-design/shared-runtime/deterministic-tooling/build-page-dispatch-manifest.mjs",
+            "validateDesignWorkspace": "/data/user/builtin/design/default/skills/solo-design/shared-runtime/deterministic-tooling/validate-design-workspace.mjs",
+            "validateFinishReadiness": "/data/user/builtin/design/default/skills/solo-design/shared-runtime/deterministic-tooling/validate-finish-readiness.mjs",
+            "validateRestoreContract": "/data/user/builtin/design/default/skills/solo-design/shared-runtime/deterministic-tooling/validate-restore-contract.mjs"
+          },
+          "requiredForPageSubAgent": [
+            "applyHtmlHeadContract",
+            "recordDispatchCompletion"
+          ],
+          "pathInjection": "absolute",
+          "pathContract": "Do not use {SKILL_DIR} placeholders inside Page Sub-Agent packets; use toolPaths.* absolute paths.",
+          "commandTemplates": {
+            "recordDispatchCompletion": "node '/data/user/builtin/design/default/skills/solo-design/shared-runtime/deterministic-tooling/record-dispatch-completion.mjs' '/workspace/worldview-assistance' --node-id='page-workspace-draft' --html-src='pages/workspace-draft.html' --status=completed --changed-files=<comma-separated-project-relative-files> --trace-digest=<main-agent-runtime-trace-digest> --tool-ledger-json=<tool-ledger-json-or-file>"
+          }
+        },
+        "cssFilePath": "/workspace/worldview-assistance/colors_and_type.css",
+        "htmlFilePath": "/workspace/worldview-assistance/pages/workspace-draft.html",
+        "brandPrefix": "wa",
+        "aestheticsMode": "free-explore",
+        "toolDisciplineBlockPresent": true,
+        "fillHtmlHeadCommand": null,
+        "headFillMode": "skeleton-first",
+        "viewportMode": "app-shell",
+        "completionSchemaExpected": "full",
+        "restoreFields": null,
+        "restoreContractStatus": null,
+        "restoreCompactPacket": null,
+        "deterministicCommands": null,
+        "sourceAuthorityLock": null,
+        "preDispatchFileHashes": {
+          "worldview-assistance.design": "df34f15334dd40bc24e2d124d17def93d074441db92102e0cbbbfd59c3e71143"
+        },
+        "contextPreflight": {
+          "workflowPath": "intent-workflows/intent-project-complex-build/INTENT_WORKFLOW.md",
+          "requiredContextFiles": [
+            "shared-runtime/runtime-boundaries/lane-runtime-contracts.md",
+            "shared-runtime/agent-dispatch-runtime/lane-dispatch-index.md",
+            "shared-runtime/agent-dispatch-runtime/shared-page-rendering-kernel.md",
+            "delivery-quality/page-rendering-quality-gate.md",
+            "delivery-quality/design-artifact-validation.md",
+            "delivery-quality/delivery-evidence-contract.md",
+            "visual-experience/visual-experience-guidelines.md",
+            "visual-experience/visual-checkpoint-protocol.md"
+          ],
+          "optionalContextFiles": [],
+          "passed": true
+        },
+        "pageSliceOnly": true,
+        "requiredFieldsPresent": true,
+        "missingFields": [],
+        "fillHtmlHeadCommandValid": true,
+        "mobileNavigation": {
+          "required": false,
+          "appliesToThisPage": false,
+          "canonicalHtmlIncluded": false,
+          "missingFields": []
+        },
+        "persistedToSummary": true,
+        "taskQueryAudited": false,
+        "proofSource": "summary-only",
+        "largeWorkflowFilesInTaskQuery": null
+      }
+    ],
+    "validationRunDiscipline": {
+      "maxFullValidationRuns": 2,
+      "softWarningsTriggerRepair": false,
+      "blockingRepairMode": "targeted-once",
+      "forbiddenRepairTriggers": [
+        "soft-warning-only",
+        "provenance-warning-only",
+        "style-warning-only"
+      ]
+    },
+    "expectedDispatches": [
+      {
+        "nodeId": "page-onboarding",
+        "packetType": "ComplexPagePacket",
+        "status": "completed",
+        "changedFiles": [
+          "pages/onboarding.html"
+        ],
+        "toolCallLedger": {
+          "source": "main-agent-runtime-trace",
+          "traceDigest": "wa-trace-onboarding-001",
+          "todoWriteCalls": 0,
+          "previewCalls": 0,
+          "validationScriptCalls": 0,
+          "helperScriptWrites": 0
+        }
+      },
+      {
+        "nodeId": "page-login",
+        "packetType": "ComplexPagePacket",
+        "status": "completed",
+        "changedFiles": [
+          "pages/login.html"
+        ],
+        "toolCallLedger": {
+          "source": "main-agent-runtime-trace",
+          "traceDigest": "wa-trace-login-002",
+          "todoWriteCalls": 0,
+          "previewCalls": 0,
+          "validationScriptCalls": 0,
+          "helperScriptWrites": 0
+        }
+      },
+      {
+        "nodeId": "page-settings",
+        "packetType": "ComplexPagePacket",
+        "status": "completed",
+        "changedFiles": [
+          "pages/settings.html"
+        ],
+        "toolCallLedger": {
+          "source": "main-agent-runtime-trace",
+          "traceDigest": "wa-trace-settings-003",
+          "todoWriteCalls": 0,
+          "previewCalls": 0,
+          "validationScriptCalls": 0,
+          "helperScriptWrites": 0
+        }
+      },
+      {
+        "nodeId": "page-workspace-chat",
+        "pageId": "page-workspace-chat",
+        "targetPageId": "page-workspace-chat",
+        "htmlSrc": "pages/workspace-chat.html",
+        "packetType": "ComplexPagePacket",
+        "status": "completed",
+        "changedFiles": [
+          "pages/workspace-chat.html"
+        ],
+        "toolCallLedger": {
+          "source": "main-agent-runtime-trace",
+          "traceDigest": "wa-trace-workspace-chat-004-repanel",
+          "todoWriteCalls": 0,
+          "previewCalls": 0,
+          "validationScriptCalls": 0,
+          "helperScriptWrites": 0
+        },
+        "recordedAt": "2026-07-28T14:37:11.918Z",
+        "source": "record-dispatch-completion.mjs"
+      },
+      {
+        "nodeId": "page-workspace-draft",
+        "pageId": "page-workspace-draft",
+        "targetPageId": "page-workspace-draft",
+        "htmlSrc": "pages/workspace-draft.html",
+        "packetType": "ComplexPagePacket",
+        "status": "completed",
+        "changedFiles": [
+          "pages/workspace-draft.html"
+        ],
+        "toolCallLedger": {
+          "source": "main-agent-runtime-trace",
+          "traceDigest": "wa-trace-workspace-draft-005-repanel",
+          "todoWriteCalls": 0,
+          "previewCalls": 0,
+          "validationScriptCalls": 0,
+          "helperScriptWrites": 0
+        },
+        "recordedAt": "2026-07-28T14:37:17.777Z",
+        "source": "record-dispatch-completion.mjs"
+      }
+    ],
+    "mainAgentPostDispatchMutations": [
+      {
+        "path": "worldview-assistance.design",
+        "owner": "main-agent",
+        "reason": "Main Agent registered interactions in .design after all Sub-Agents completed HTML generation, per Step 3.5 wiring protocol",
+        "mutationType": "interaction-wiring-registration",
+        "recordedAt": "2026-07-28T14:30:00Z"
+      },
+      {
+        "path": "[{\"path\"",
+        "reason": "\"pages/workspace-chat.html\",\"reason\":\"Main Agent redesigned right panel (panel2) with visual timeline axis, outline progress bar, and insight add-entry; added tablet/mobile responsive breakpoints\"}]",
+        "owner": "main-agent",
+        "recordedAt": "2026-07-28T14:37:11.918Z",
+        "source": "record-dispatch-completion.mjs"
+      },
+      {
+        "path": "[{\"path\"",
+        "reason": "\"pages/workspace-draft.html\",\"reason\":\"Main Agent redesigned right panel (panel2) with visual timeline axis, outline progress bar, and insight add-entry; added tablet/mobile responsive breakpoints\"}]",
+        "owner": "main-agent",
+        "recordedAt": "2026-07-28T14:37:17.777Z",
+        "source": "record-dispatch-completion.mjs"
+      }
+    ],
+    "validationHistory": [
+      {
+        "reportPath": "validation-report.json",
+        "reportHash": "d8e78d2ccc081ffddc507a845d23e84aebc4a7eb8781bc67c1850da729026411",
+        "checkedAt": "2026-07-28T14:23:57.278Z",
+        "success": false,
+        "exitCode": 1,
+        "renderBlockingErrorCount": 5,
+        "repairPlanHints": [],
+        "errorSignatures": [
+          {
+            "errorClass": "app-shell-viewport",
+            "normalized": "[app-shell-viewport] pages/workspace-chat.html: viewportMode is app-shell but data-viewport-mode=\"app-shell\" is missing on the shell container.",
+            "signature": "8db2ae805ddcfae97760b3f02f14732e980286e1093a73138d913bce785ec91c"
+          },
+          {
+            "errorClass": "app-shell-viewport",
+            "normalized": "[app-shell-viewport] pages/workspace-chat.html: app-shell pages must declare data-scroll-region=\"primary\" on a class list containing overflow-y-auto.",
+            "signature": "b9fab97bfaa39bd1a3a2e35a837841084ef5482cdf8ad8bfb12c9d933c64a366"
+          },
+          {
+            "errorClass": "app-shell-viewport",
+            "normalized": "[app-shell-viewport] pages/workspace-draft.html: viewportMode is app-shell but data-viewport-mode=\"app-shell\" is missing on the shell container.",
+            "signature": "ac4420abd4428200ba540c5c3ce5ede45047efb4633499a07bb50ae6d71a926d"
+          },
+          {
+            "errorClass": "app-shell-viewport",
+            "normalized": "[app-shell-viewport] pages/workspace-draft.html: app-shell pages must declare data-scroll-region=\"primary\" on a class list containing overflow-y-auto.",
+            "signature": "dbc3708403b7643d73e939cd4b58d8ccdbe40850263f5244b541462efaf11977"
+          },
+          {
+            "errorClass": "dispatch-preflight-or-ownership",
+            "normalized": "[dispatch-changed-files] project.expectedDispatches[] is required when dispatchPreflightManifest[] exists",
+            "signature": "1863095a5236c379a633d22a8424261bfcde770ff9ab246147a2326cba87f6fd"
+          }
+        ],
+        "terminalState": null
+      },
+      {
+        "reportPath": "validation-report.json",
+        "reportHash": "312970c8449821fe4b30e5b6c3db515a7009d2209bef68e60ef80b688ef862c0",
+        "checkedAt": "2026-07-28T14:28:10.099Z",
+        "success": true,
+        "exitCode": 0,
+        "renderBlockingErrorCount": 0,
+        "repairPlanHints": [],
+        "errorSignatures": [],
+        "terminalState": null
+      }
+    ],
+    "validationRepairLedger": [
+      {
+        "failedReportPath": "validation-report.json",
+        "failedReportHash": "d8e78d2ccc081ffddc507a845d23e84aebc4a7eb8781bc67c1850da729026411",
+        "repairWorkflowReadPath": "intent-workflows/intent-project-mutation/main-agent-repair-workflow.md",
+        "repairStartedAt": "2026-07-28T14:24:48.069Z",
+        "repairEntryStatus": "revalidated-success",
+        "ownerTriage": [
+          {
+            "owner": "main-agent",
+            "errorClass": "unknown-blocking",
+            "affectedFiles": [],
+            "repairScope": "read validation report, classify owner, then use the narrowest targeted repair",
+            "strategy": "no validator source read; targeted affected-file excerpt only"
+          },
+          {
+            "owner": "main-agent",
+            "errorClass": "unknown-blocking",
+            "affectedFiles": [],
+            "repairScope": "read validation report, classify owner, then use the narrowest targeted repair",
+            "strategy": "no validator source read; targeted affected-file excerpt only"
+          },
+          {
+            "owner": "main-agent",
+            "errorClass": "unknown-blocking",
+            "affectedFiles": [],
+            "repairScope": "read validation report, classify owner, then use the narrowest targeted repair",
+            "strategy": "no validator source read; targeted affected-file excerpt only"
+          },
+          {
+            "owner": "main-agent",
+            "errorClass": "unknown-blocking",
+            "affectedFiles": [],
+            "repairScope": "read validation report, classify owner, then use the narrowest targeted repair",
+            "strategy": "no validator source read; targeted affected-file excerpt only"
+          },
+          {
+            "owner": "main-agent",
+            "errorClass": "dispatch-preflight-or-ownership",
+            "affectedFiles": [],
+            "repairScope": "return_to_dispatch_preflight_gate",
+            "strategy": "read summary and dispatch contract only"
+          }
+        ],
+        "repairPlanHints": [],
+        "repairActions": [
+          {
+            "owner": "main-agent",
+            "errorClass": "artifact-readiness",
+            "affectedFiles": [
+              "worldview-assistance.design"
+            ],
+            "action": "repair_design_registration_or_file_reference_only",
+            "observedFileHashes": [
+              {
+                "path": "worldview-assistance.design",
+                "hash": "0fe358a1a61f8dd198f694a05140ee1c48ccc153d3856569a5cee406b9be71ad"
+              }
+            ],
+            "preEditFileHashes": [],
+            "postEditFileHashes": [],
+            "repairOwnedFields": [
+              "project.mainAgentPostDispatchMutations"
+            ],
+            "recordedAt": "2026-07-28T14:28:06.636Z",
+            "repairActionTableRequired": true
+          }
+        ],
+        "revalidationReportPath": "validation-report.json",
+        "revalidationReportHash": "312970c8449821fe4b30e5b6c3db515a7009d2209bef68e60ef80b688ef862c0",
+        "revalidationSuccess": true,
+        "blockedReason": null,
+        "revalidationRecordedAt": "2026-07-28T14:28:16.193Z"
+      }
+    ],
+    "lowValueCallWatchdog": {
+      "applies": true,
+      "noProgressSignals": [
+        "no_tool_call",
+        "no_artifact_diff",
+        "no_structured_decision"
+      ],
+      "noProgressNextAction": "enter_readiness_or_blocked_summary",
+      "recordedAt": "2026-07-28T00:00:00Z"
+    },
+    "visualQualityCheckpoints": [
+      {
+        "checkpointId": "vq-anchor",
+        "dimension": "visual-anchor",
+        "expected": "每个页面有明确的视觉锚点：onboarding 警告卡、login 表单卡、settings 分区表单、workspace 三栏布局",
+        "evidenceTarget": "pages/*.html#primary-region"
+      },
+      {
+        "checkpointId": "vq-hierarchy",
+        "dimension": "information-hierarchy",
+        "expected": "标题/正文/辅助文字层级清晰，primary CTA 视觉权重最高",
+        "evidenceTarget": "pages/*.html#content"
+      },
+      {
+        "checkpointId": "vq-structure",
+        "dimension": "composition-structure",
+        "expected": "居中单列（onboarding/login/settings）或四栏工作台（workspace），留白克制不空旷",
+        "evidenceTarget": "pages/*.html#layout"
+      },
+      {
+        "checkpointId": "vq-implementation",
+        "dimension": "implementation-strategy",
+        "expected": "玻璃拟态卡片 + Tailwind 工具类 + 品牌变量；图标用 Lucide；无大图依赖",
+        "evidenceTarget": "pages/*.html#implementation"
+      }
+    ],
+    "deliverableCompletenessChecklist": {
+      "requiredPages": [
+        "onboarding",
+        "login",
+        "settings",
+        "workspace-chat",
+        "workspace-draft"
+      ],
+      "expectedPageCount": 5,
+      "actualPageCount": 0,
+      "missingRequiredItems": [],
+      "blocking": false
+    },
+    "readScopeLedger": [
+      {
+        "actor": "page-sub-agent",
+        "lane": "complex_html_page",
+        "path": "intent-workflows/intent-project-complex-build/complex-page-runtime.md",
+        "reason": "page runtime guide",
+        "scopeClass": "page-runtime",
+        "declaredBeforeRead": true,
+        "recordedAt": "2026-07-28T14:16:27.897Z",
+        "nodeId": "page-onboarding",
+        "htmlSrc": "pages/onboarding.html"
+      },
+      {
+        "actor": "page-sub-agent",
+        "lane": "complex_html_page",
+        "path": "intent-workflows/intent-project-complex-build/complex-page-dispatch-contract.md",
+        "reason": "dispatch contract",
+        "scopeClass": "dispatch-contract",
+        "declaredBeforeRead": true,
+        "recordedAt": "2026-07-28T14:16:27.897Z",
+        "nodeId": "page-onboarding",
+        "htmlSrc": "pages/onboarding.html"
+      }
+    ],
+    "repairEntryEvidence": [
+      {
+        "failedReportPath": "validation-report.json",
+        "failedReportHash": "d8e78d2ccc081ffddc507a845d23e84aebc4a7eb8781bc67c1850da729026411",
+        "repairWorkflowReadPath": "intent-workflows/intent-project-mutation/main-agent-repair-workflow.md",
+        "repairStartedAt": "2026-07-28T14:24:48.069Z",
+        "ledgerIndex": 0,
+        "ownerTriageCount": 5,
+        "repairActionCount": 1,
+        "revalidationReportPath": "validation-report.json",
+        "revalidationReportHash": "312970c8449821fe4b30e5b6c3db515a7009d2209bef68e60ef80b688ef862c0",
+        "revalidationSuccess": true
+      }
+    ]
+  },
+  "designSource": {
+    "operatingMode": "free-explore",
+    "styleConstraints": {
+      "radiusMax": 16,
+      "staticShadowAlphaMax": 0.05
+    },
+    "cssFilePath": "colors_and_type.css",
+    "brandPrefix": "wa",
+    "libraryIdentity": null
+  },
+  "pages": [
+    {
+      "nodeId": "page-onboarding",
+      "htmlSrc": "pages/onboarding.html",
+      "title": "首次进入引导",
+      "pageIndex": 1,
+      "pageType": "task-driven",
+      "viewportMode": "document-scroll",
+      "visualNorthStar": "居中警告卡片，浅蓝渐变背景，明确的数据安全告知与确认按钮",
+      "compositionPattern": "centered-single-column",
+      "continuityAnchors": [
+        "app-bg 渐变背景",
+        "glass-card 玻璃卡片",
+        "primary 实心按钮"
+      ],
+      "componentPlan": [
+        "warning-icon",
+        "warning-title",
+        "warning-body-list",
+        "acknowledge-checkbox",
+        "continue-cta"
+      ],
+      "imagePlan": [],
+      "chartsRequired": false,
+      "wiring": {
+        "visible": [
+          {
+            "domId": "cta-continue",
+            "target": "page-login",
+            "label": "我已了解，继续"
+          }
+        ]
+      },
+      "hiddenInteractions": []
+    },
+    {
+      "nodeId": "page-login",
+      "htmlSrc": "pages/login.html",
+      "title": "登录注册",
+      "pageIndex": 2,
+      "pageType": "task-driven",
+      "viewportMode": "document-scroll",
+      "visualNorthStar": "居中登录卡片，Tab 切换登录/注册，密码遗忘警告醒目",
+      "compositionPattern": "centered-single-column",
+      "continuityAnchors": [
+        "app-bg 渐变背景",
+        "glass-card 玻璃卡片",
+        "primary 实心按钮",
+        "input 圆角 8px"
+      ],
+      "componentPlan": [
+        "brand-header",
+        "tab-switcher",
+        "login-form",
+        "register-form",
+        "password-warning",
+        "submit-cta"
+      ],
+      "imagePlan": [],
+      "chartsRequired": false,
+      "wiring": {
+        "visible": [
+          {
+            "domId": "cta-login",
+            "target": "page-settings",
+            "label": "登录成功"
+          }
+        ],
+        "hidden": [
+          {
+            "domId": "back-onboarding",
+            "target": "page-onboarding",
+            "label": "返回引导",
+            "reason": "back"
+          }
+        ]
+      },
+      "hiddenInteractions": [
+        {
+          "domId": "back-onboarding",
+          "targetPageId": "page-onboarding",
+          "hideEdge": true,
+          "reason": "返回引导页"
+        }
+      ]
+    },
+    {
+      "nodeId": "page-settings",
+      "htmlSrc": "pages/settings.html",
+      "title": "设置页",
+      "pageIndex": 3,
+      "pageType": "information-dense",
+      "viewportMode": "document-scroll",
+      "visualNorthStar": "分区表单页：LLM API / 搜索 API / 图片 API / 数据下载，连通性测试按钮醒目",
+      "compositionPattern": "centered-single-column-dense",
+      "continuityAnchors": [
+        "app-bg 渐变背景",
+        "glass-card 玻璃卡片",
+        "section-heading 分区标题",
+        "primary 实心按钮"
+      ],
+      "componentPlan": [
+        "section-llm-api",
+        "section-search-api",
+        "section-image-api",
+        "connectivity-test-button",
+        "section-data-download",
+        "save-bar"
+      ],
+      "imagePlan": [],
+      "chartsRequired": false,
+      "wiring": {
+        "visible": [
+          {
+            "domId": "cta-enter-workspace",
+            "target": "page-workspace-chat",
+            "label": "进入工作台"
+          }
+        ],
+        "hidden": [
+          {
+            "domId": "back-login",
+            "target": "page-login",
+            "label": "返回登录",
+            "reason": "back"
+          }
+        ]
+      },
+      "hiddenInteractions": [
+        {
+          "domId": "back-login",
+          "targetPageId": "page-login",
+          "hideEdge": true,
+          "reason": "返回登录页"
+        }
+      ]
+    },
+    {
+      "nodeId": "page-workspace-chat",
+      "htmlSrc": "pages/workspace-chat.html",
+      "title": "主工作台 - 对话",
+      "pageIndex": 4,
+      "pageType": "task-driven",
+      "viewportMode": "app-shell",
+      "visualNorthStar": "四栏工作台：项目栏(5-8%) | 对话区(60%) | 世界观+人物+摘录(25%) | 时间线+大纲(15%)",
+      "compositionPattern": "multi-column-workbench",
+      "continuityAnchors": [
+        "glass-card 玻璃卡片",
+        "primary 按钮",
+        "resize-handle 分隔条",
+        "section-heading"
+      ],
+      "componentPlan": [
+        "project-sidebar",
+        "chat-region",
+        "mode-switcher",
+        "message-list",
+        "chat-input",
+        "worldview-panel",
+        "character-panel",
+        "excerpt-panel",
+        "timeline-panel",
+        "outline-panel",
+        "resize-handles"
+      ],
+      "imagePlan": [],
+      "chartsRequired": false,
+      "wiring": {
+        "visible": [
+          {
+            "domId": "cta-start-draft",
+            "target": "page-workspace-draft",
+            "label": "开启试写作"
+          }
+        ],
+        "hidden": [
+          {
+            "domId": "nav-settings",
+            "target": "page-settings",
+            "label": "设置",
+            "reason": "global nav"
+          }
+        ]
+      },
+      "hiddenInteractions": [
+        {
+          "domId": "nav-settings",
+          "targetPageId": "page-settings",
+          "hideEdge": true,
+          "reason": "全局导航到设置"
+        }
+      ]
+    },
+    {
+      "nodeId": "page-workspace-draft",
+      "htmlSrc": "pages/workspace-draft.html",
+      "title": "主工作台 - 试写作",
+      "pageIndex": 5,
+      "pageType": "task-driven",
+      "viewportMode": "app-shell",
+      "visualNorthStar": "五栏工作台：项目栏 | 试写作编辑器(30%) | 对话区(30%) | 世界观+人物+摘录(25%) | 时间线+大纲(15%)",
+      "compositionPattern": "multi-column-workbench-draft",
+      "continuityAnchors": [
+        "glass-card 玻璃卡片",
+        "primary 按钮",
+        "resize-handle 分隔条",
+        "section-heading",
+        "与 workspace-chat 共享外壳"
+      ],
+      "componentPlan": [
+        "project-sidebar",
+        "draft-editor",
+        "chat-region-compact",
+        "worldview-panel",
+        "character-panel",
+        "excerpt-panel",
+        "timeline-panel",
+        "outline-panel",
+        "resize-handles"
+      ],
+      "imagePlan": [],
+      "chartsRequired": false,
+      "wiring": {
+        "visible": [],
+        "hidden": [
+          {
+            "domId": "back-workspace-chat",
+            "target": "page-workspace-chat",
+            "label": "返回对话",
+            "reason": "back"
+          },
+          {
+            "domId": "nav-settings",
+            "target": "page-settings",
+            "label": "设置",
+            "reason": "global nav"
+          }
+        ]
+      },
+      "hiddenInteractions": [
+        {
+          "domId": "back-workspace-chat",
+          "targetPageId": "page-workspace-chat",
+          "hideEdge": true,
+          "reason": "返回对话模式"
+        },
+        {
+          "domId": "nav-settings",
+          "targetPageId": "page-settings",
+          "hideEdge": true,
+          "reason": "全局导航到设置"
+        }
+      ],
+      "stateGroupId": "workspace",
+      "stateRole": "derived",
+      "baseStatePageId": "page-workspace-chat",
+      "sharedShellContract": "与 page-workspace-chat 共享项目栏、右侧三栏、顶部栏；仅中间区域从 60% 对话变为 30% 编辑器 + 30% 对话"
+    }
+  ],
+  "assets": []
+}

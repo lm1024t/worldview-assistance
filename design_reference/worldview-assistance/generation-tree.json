@@ -1,0 +1,81 @@
+{
+  "root": {
+    "nodeId": "gen-project-shell",
+    "kind": "project-shell",
+    "pageIds": ["page-onboarding", "page-login", "page-settings", "page-workspace-chat", "page-workspace-draft"],
+    "output": "partials/project-shell.html",
+    "sharedRegions": ["app-bg", "brand-logotype", "primary-button", "glass-card-base", "input-base", "form-label", "section-heading", "footer-note"],
+    "privateRegions": [],
+    "mutableSlots": [],
+    "status": "generated",
+    "children": [
+      {
+        "nodeId": "gen-page-onboarding",
+        "kind": "page-leaf",
+        "pageIds": ["page-onboarding"],
+        "output": "pages/onboarding.html",
+        "sharedRegions": [],
+        "privateRegions": ["warning-card", "data-safety-points", "acknowledge-checkbox", "continue-cta"],
+        "mutableSlots": [],
+        "status": "planned",
+        "children": []
+      },
+      {
+        "nodeId": "gen-page-login",
+        "kind": "page-leaf",
+        "pageIds": ["page-login"],
+        "output": "pages/login.html",
+        "sharedRegions": [],
+        "privateRegions": ["login-card", "register-card", "tab-switcher", "password-warning"],
+        "mutableSlots": [],
+        "status": "planned",
+        "children": []
+      },
+      {
+        "nodeId": "gen-page-settings",
+        "kind": "page-leaf",
+        "pageIds": ["page-settings"],
+        "output": "pages/settings.html",
+        "sharedRegions": [],
+        "privateRegions": ["llm-api-form", "search-api-form", "image-api-form", "connectivity-test", "data-download", "model-list"],
+        "mutableSlots": [],
+        "status": "planned",
+        "children": []
+      },
+      {
+        "nodeId": "gen-workspace-common",
+        "kind": "shared-branch",
+        "pageIds": ["page-workspace-chat", "page-workspace-draft"],
+        "output": "partials/workspace-common.html",
+        "sharedRegions": ["project-sidebar", "worldview-panel", "character-panel", "excerpt-panel", "timeline-panel", "outline-panel", "top-bar", "resize-handles"],
+        "privateRegions": [],
+        "mutableSlots": ["center-region"],
+        "status": "generated",
+        "children": [
+          {
+            "nodeId": "gen-page-workspace-chat",
+            "kind": "page-leaf",
+            "pageIds": ["page-workspace-chat"],
+            "output": "pages/workspace-chat.html",
+            "sharedRegions": [],
+            "privateRegions": ["chat-region-60"],
+            "mutableSlots": ["center-region"],
+            "status": "planned",
+            "children": []
+          },
+          {
+            "nodeId": "gen-page-workspace-draft",
+            "kind": "page-leaf",
+            "pageIds": ["page-workspace-draft"],
+            "output": "pages/workspace-draft.html",
+            "sharedRegions": [],
+            "privateRegions": ["draft-editor-30", "chat-region-30"],
+            "mutableSlots": ["center-region"],
+            "status": "planned",
+            "children": []
+          }
+        ]
+      }
+    ]
+  }
+}

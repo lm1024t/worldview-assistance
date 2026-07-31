@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>工作台 · 对话 - WorldviewAssistance</title>
+  <link rel="stylesheet" href="../assets/wa-theme.css">
+  <script>
+    (function() {
+      var t = localStorage.getItem('wa-theme') || 'light';
+      if (t === 'dark') document.documentElement.classList.add('dark');
+    })();
+  </script>
+  <style>
+    /* ===== workspace-chat 页面特有样式 ===== */
+
+    /* 工作台顶栏 */
+    .wa-workspace-topbar {
+      height: 44px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 16px;
+      border-bottom: 1px solid var(--wa-border);
+      background: var(--wa-glass-bg-strong);
+      backdrop-filter: blur(calc(var(--wa-glass-blur) + 4px)) saturate(160%);
+      -webkit-backdrop-filter: blur(calc(var(--wa-glass-blur) + 4px)) saturate(160%);
+    }
+    .wa-workspace-topbar .project-name {
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--wa-foreground);
+      flex-shrink: 0;
+    }
+    .wa-workspace-topbar .topbar-divider {
+      width: 1px;
+      height: 16px;
+      background: var(--wa-border);
+    }
+
+    /* AI 上下文检索提示 */
+    .wa-ai-retrieval-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      color: var(--wa-muted-foreground);
+    }
+
+    /* AI 建议气泡 */
+    .wa-chat-suggestion {
+      align-self: flex-start;
+      max-width: 88%;
+      display: flex;
+      gap: 8px;
+      padding: 10px 12px;
+      background: var(--wa-primary-50);
+      border: 1px solid var(--wa-primary-100);
+      border-radius: var(--wa-radius-large);
+      border-bottom-left-radius: 4px;
+      font-size: 12px;
+      color: var(--wa-primary-700);
+      line-height: 1.5;
+    }
+    .dark .wa-chat-suggestion {
+      background: rgba(59,142,252,0.1);
+      border-color: rgba(59,142,252,0.2);
+      color: var(--wa-primary-300);
+    }
+
+    /* 建议按钮 */
+    .wa-suggestion-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: var(--wa-radius-full);
+      background: var(--wa-neutral-0);
+      border: 1px solid var(--wa-primary-200);
+      color: var(--wa-primary-700);
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--wa-duration-fast);
+    }
+    .wa-suggestion-btn:hover {
+      background: var(--wa-primary-500);
+      color: var(--wa-neutral-0);
+      border-color: var(--wa-primary-500);
+    }
+
+    /* 消息操作按钮 */
+    .wa-msg-actions {
+      display: flex;
+      gap: 2px;
+      margin-top: 4px;
+      padding: 0 4px;
+      opacity: 0;
+      transition: opacity var(--wa-duration-fast);
+    }
+    .wa-msg-ai:hover .wa-msg-actions { opacity: 1; }
+    .wa-msg-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 8px;
+      border-radius: var(--wa-radius-small);
+      border: none;
+      background: transparent;
+      color: var(--wa-muted-foreground);
+      font-size: 11px;
+      cursor: pointer;
+      transition: all var(--wa-duration-fast);
+    }
+    .wa-msg-action-btn:hover {
+      background: var(--wa-muted);
+      color: var(--wa-foreground);
+    }
+    .wa-msg-action-btn svg { width: 11px; height: 11px; }
+
+    /* 右侧面板 */
+    .wa-col-panel {
+      width: 340px;
+      min-width: 280px;
+      max-width: 440px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border-left: 1px solid var(--wa-border);
+      background: var(--wa-glass-bg);
+      backdrop-filter: blur(var(--wa-glass-blur)) saturate(150%);
+      -webkit-backdrop-filter: blur(var(--wa-glass-blur)) saturate(150%);
+    }
+    .dark .wa-col-panel { background: rgba(15, 23, 42, 0.5); }
+
+    /* 人物详情展开区 */
+    .wa-char-detail {
+      display: none;
+      padding: 8px 12px;
+      margin-top: 6px;
+      background: var(--wa-muted);
+      border-radius: var(--wa-radius-medium);
+      font-size: 11.5px;
+      color: var(--wa-muted-foreground);
+      line-height: 1.6;
+    }
+    .wa-char-card.expanded .wa-char-detail { display: block; }
+
+    /* 时间线/大纲添加按钮 */
+    .wa-tl-add-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: var(--wa-radius-medium);
+      border: 1px dashed var(--wa-border-strong);
+      background: transparent;
+      color: var(--wa-muted-foreground);
+      font-size: 11px;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: all var(--wa-duration-fast);
+    }
+    .wa-tl-add-btn:hover {
+      border-color: var(--wa-primary-300);
+      color: var(--wa-primary-600);
+    }
+
+    /* Tab 空状态 */
+    .wa-tab-empty {
+      padding: 32px 16px;
+      text-align: center;
+      color: var(--wa-muted-foreground);
+    }
+    .wa-tab-empty-icon {
+      width: 40px;
+      height: 40px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      background: var(--wa-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--wa-neutral-400);
+    }
+    .wa-tab-empty-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--wa-foreground);
+      margin-bottom: 4px;
+    }
+    .wa-tab-empty-desc {
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    /* 移动端抽屉适配 */
+    @media (max-width: 768px) {
+      .wa-drawer .wa-panel-tabs { height: 100%; }
+      .wa-drawer.show { display: flex; }
+    }
+  </style>
+</head>
+<body class="app-bg">
+
+<main class="wa-workbench" data-viewport-mode="app-shell">
+
+  <!-- ============================================================
+       (1) 左侧项目栏
+       ============================================================ -->
+  <aside class="wa-col-sidebar wa-sidebar">
+    <div class="wa-sidebar-header">
+      <span class="wa-sidebar-title">项目</span>
+      <button class="icon-btn" title="新建项目" style="width:24px;height:24px;">
+        <svg width="14" height="14" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-plus"/></svg>
+      </button>
+    </div>
+    <div class="wa-sidebar-list scrollable">
+      <div class="wa-sidebar-item active" title="破晓纪元">
+        <svg width="14" height="14" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-folder"/></svg>
+        <span class="wa-sidebar-item-name">破晓纪元</span>
+      </div>
+      <div class="wa-sidebar-item" title="星尘编年">
+        <svg width="14" height="14" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-folder"/></svg>
+        <span class="wa-sidebar-item-name">星尘编年</span>
+      </div>
+      <div class="wa-sidebar-item" title="深蓝孤舟">
+        <svg width="14" height="14" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-folder"/></svg>
+        <span class="wa-sidebar-item-name">深蓝孤舟</span>
+      </div>
+    </div>
+    <div class="wa-sidebar-footer">
+      <a href="settings.html" class="wa-sidebar-item" style="text-decoration:none;">
+        <svg width="14" height="14" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-settings"/></svg>
+        <span class="wa-sidebar-item-name">设置</span>
+      </a>
+    </div>
+  </aside>
+
+  <div class="resize-handle" data-resize-target="prev,prev"></div>
+
+  <!-- ============================================================
+       (2) 中间对话区
+       ============================================================ -->
+  <div class="wa-col-chat wa-chat">
+
+    <!-- 顶栏：项目名 + AI状态 + 操作 -->
+    <div class="wa-workspace-topbar">
+      <span class="project-name">
+        <svg width="14" height="14" aria-hidden="true" style="color:var(--wa-primary-500)"><use href="../assets/wa-icons.svg#icon-message-square"/></svg>
+        破晓纪元
+      </span>
+      <span class="topbar-divider"></span>
+      <div class="wa-ai-retrieval-hint" title="AI 会自动检索之前的对话作为上下文">
+        <svg width="12" height="12" aria-hidden="true" style="color:var(--state-success)"><use href="../assets/wa-icons.svg#icon-check-circle"/></svg>
+        <span>AI 已开启上下文检索</span>
+      </div>
+      <div style="flex:1;"></div>
+      <button class="icon-btn" data-theme-toggle title="切换主题">
+        <svg class="icon-sun" width="16" height="16" aria-hidden="true" style="display:none"><use href="../assets/wa-icons.svg#icon-sun"/></svg>
+        <svg class="icon-moon" width="16" height="16" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-moon"/></svg>
+      </button>
+      <button class="btn btn-primary btn-sm">
+        <svg width="14" height="14" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-pen-tool"/></svg>
+        开启试写作
+      </button>
+    </div>
+
+    <!-- 消息列表 -->
+    <div class="wa-chat-messages scrollable">
+
+      <!-- 用户消息 1：记忆碎片设定 -->
+      <div class="wa-msg wa-msg-user">
+        <div class="wa-msg-bubble">我想在这个故事里加入一种"记忆碎片"的概念。当角色触碰特定遗迹时，会触发前世的残影记忆。这个设定需要和世界观的魔法体系协调好。</div>
+      </div>
+
+      <!-- AI 旁白回复 1：协调建议 + 引用卡片 -->
+      <div class="wa-msg wa-msg-ai" data-topic="worldview">
+        <div class="wa-msg-label">
+          <svg width="12" height="12" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-bot"/></svg>
+          旁白
+        </div>
+        <div class="wa-msg-bubble">这是一个很有潜力的设定。让我帮你梳理一下与现有世界观的协调点：目前你的魔法体系基于"源力"（以太能量），而"记忆碎片"可以作为源力的一种特殊凝聚形态——当强烈的情感或意志在源力场中留下印记，就会形成结晶化的记忆碎片。这样它自然融入了底层设定，而不是一个凭空添加的机制。</div>
+        <div class="wa-msg-citations">
+          <div class="wa-citation-label">
+            <svg aria-hidden="true"><use href="../assets/wa-icons.svg#icon-link"/></svg>
+            参考了 2 条历史对话
+          </div>
+          <div class="wa-citation-item" title="跳转到来源">
+            <div class="wa-citation-item-icon">1</div>
+            <span class="wa-citation-item-text">"源力：弥漫于天地间的以太能量..."</span>
+          </div>
+          <div class="wa-citation-item" title="跳转到来源">
+            <div class="wa-citation-item-icon">2</div>
+            <span class="wa-citation-item-text">"当前世界观的核心冲突是..."</span>
+          </div>
+        </div>
+        <div class="wa-msg-actions">
+          <button class="wa-msg-action-btn" title="添加到摘录"><svg width="11" height="11" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-bookmark"/></svg> 摘录</button>
+          <button class="wa-msg-action-btn" title="复制"><svg width="11" height="11" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-copy"/></svg> 复制</button>
+          <button class="wa-msg-action-btn" title="重新生成"><svg width="11" height="11" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-refresh-cw"/></svg> 重写</button>
+        </div>
+      </div>
+
+      <!-- 用户消息 2：触发条件 -->
+      <div class="wa-msg wa-msg-user">
+        <div class="wa-msg-bubble">很有意思。那触发条件怎么设定？我倾向于不要太随意，要有仪式感。</div>
+      </div>
+
+      <!-- AI 旁白回复 2：三层触发条件 -->
+      <div class="wa-msg wa-msg-ai" data-topic="worldview">
+        <div class="wa-msg-label">
+          <svg width="12" height="12" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-bot"/></svg>
+          旁白
+        </div>
+        <div class="wa-msg-bubble">建议将触发条件分为三层：<br><br><strong>1. 物理条件：</strong>角色必须在遗迹核心区域（源力浓度最高的位置）停留超过一定时间。<br><strong>2. 精神条件：</strong>角色当下的情绪状态需要与碎片蕴含的情感产生"共鸣频率"。<br><strong>3. 契约条件：</strong>角色需要主动释放源力作为"钥匙"。<br><br>三层条件缺一不可，既保证了仪式感，也给了你在剧情中灵活操控触发时机的空间。</div>
+        <div class="wa-msg-actions">
+          <button class="wa-msg-action-btn" title="添加到摘录"><svg width="11" height="11" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-bookmark"/></svg> 摘录</button>
+          <button class="wa-msg-action-btn" title="复制"><svg width="11" height="11" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-copy"/></svg> 复制</button>
+          <button class="wa-msg-action-btn" title="重新生成"><svg width="11" height="11" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-refresh-cw"/></svg> 重写</button>
+        </div>
+      </div>
+
+      <!-- AI 建议气泡 -->
+      <div class="wa-chat-suggestion">
+        <svg width="14" height="14" aria-hidden="true" style="flex-shrink:0;margin-top:1px;"><use href="../assets/wa-icons.svg#icon-sparkles"/></svg>
+        <div class="flex-1">
+          <div style="margin-bottom:6px;">你可以继续追问：</div>
+          <div class="flex gap-2" style="flex-wrap:wrap;">
+            <button class="wa-suggestion-btn">详细说说精神条件</button>
+            <button class="wa-suggestion-btn">问问沈墨白第一次触发的感受</button>
+            <button class="wa-suggestion-btn">这设定有哪些反例风险？</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 用户消息 3：向角色提问 -->
+      <div class="wa-msg wa-msg-user">
+        <div class="wa-msg-bubble">沈墨白，你在第一次接触到记忆碎片时是什么感受？</div>
+      </div>
+
+      <!-- AI 角色回复（沈墨白） -->
+      <div class="wa-msg wa-msg-ai wa-msg-character" data-topic="characters">
+        <div class="wa-msg-label">
+          <svg width="12" height="12" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-users"/></svg>
+          沈墨白
+        </div>
+        <div class="wa-msg-bubble">那种感觉……像是有人在你的脑海里翻开了一本被水浸泡过的旧书。字迹模糊，画面破碎，但情感却异常清晰。我看到了——不，应该说我<strong>感受到了</strong>——一个不属于我的绝望。那种绝望是冰冷的，像是站在万丈悬崖边缘，身后是无尽的黑暗。我花了整整三天才分清哪些记忆是我的，哪些是……它的。</div>
+        <div class="wa-msg-actions">
+          <button class="wa-msg-action-btn" title="标记为人物台词摘录"><svg width="11" height="11" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-bookmark"/></svg> 收录</button>
+          <button class="wa-msg-action-btn" title="复制"><svg width="11" height="11" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-copy"/></svg> 复制</button>
+          <button class="wa-msg-action-btn" title="重新生成"><svg width="11" height="11" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-refresh-cw"/></svg> 重写</button>
+        </div>
+      </div>
+
+      <!-- 正在输入指示器 -->
+      <div class="wa-msg wa-msg-ai">
+        <div class="wa-msg-label">
+          <svg width="12" height="12" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-bot"/></svg>
+          旁白 · 输入中...
+        </div>
+        <div class="wa-typing-dots"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+
+    <!-- 输入区 -->
+    <div class="wa-chat-input-area">
+      <div class="wa-chat-input-wrap">
+        <textarea rows="1" placeholder="有什么想聊的？你可以直接问世界观问题，也可以 @角色 让它以人物身份回应..."></textarea>
+        <button class="icon-btn" aria-label="发送" style="background:var(--wa-primary-500);color:var(--wa-neutral-0);width:32px;height:32px;">
+          <svg width="16" height="16" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-send"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="resize-handle" data-resize-target="prev,prev"></div>
+
+  <!-- ============================================================
+       (3) 右侧面板（Tab 切换：世界观 / 人物 / 时间线 / 大纲 / 摘录 / 提示词）
+       ============================================================ -->
+  <aside class="wa-col-panel" id="right-panel">
+    <div class="wa-panel-tabs" id="panel-tabs">
+
+      <!-- 图标侧栏（默认布局） -->
+      <div class="wa-smart-sidebar" id="smart-sidebar">
+        <button class="wa-smart-icon-btn active" data-smart-tab="worldview" data-tip="世界观"><svg aria-hidden="true"><use href="../assets/wa-icons.svg#icon-globe"/></svg></button>
+        <button class="wa-smart-icon-btn" data-smart-tab="characters" data-tip="人物"><svg aria-hidden="true"><use href="../assets/wa-icons.svg#icon-users"/></svg></button>
+        <button class="wa-smart-icon-btn" data-smart-tab="timeline" data-tip="时间线"><svg aria-hidden="true"><use href="../assets/wa-icons.svg#icon-clock"/></svg></button>
+        <button class="wa-smart-icon-btn" data-smart-tab="outline" data-tip="大纲"><svg aria-hidden="true"><use href="../assets/wa-icons.svg#icon-list-checks"/></svg></button>
+        <button class="wa-smart-icon-btn" data-smart-tab="excerpts" data-tip="摘录"><svg aria-hidden="true"><use href="../assets/wa-icons.svg#icon-bookmark"/></svg></button>
+        <button class="wa-smart-icon-btn" data-smart-tab="prompts" data-tip="提示词"><svg aria-hidden="true"><use href="../assets/wa-icons.svg#icon-sparkles"/></svg></button>
+        <div style="flex:1;"></div>
+        <button class="wa-smart-icon-btn" id="smart-toggle" data-tip="AI 自动切换（开/关）"><svg aria-hidden="true"><use href="../assets/wa-icons.svg#icon-sparkles"/></svg></button>
+      </div>
+
+      <!-- Tab 内容：世界观 -->
+      <div class="wa-panel-tabcontent active" data-tabcontent="worldview">
+        <div class="wa-tab-section-header">
+          <span class="wa-tab-section-title"><svg width="13" height="13" aria-hidden="true" style="color:var(--wa-primary-500)"><use href="../assets/wa-icons.svg#icon-globe"/></svg> 世界观概要</span>
+          <button class="icon-btn" title="编辑" style="width:24px;height:24px;"><svg width="11" height="11" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-edit"/></svg></button>
+        </div>
+        <div class="wa-tab-section-body">
+          <textarea class="wa-worldview-area" style="min-height:160px;">【破晓纪元】世界观概要
+
+时代背景：第三纪元末期，"源力潮汐"正在衰退，文明面临"大沉寂"的威胁。
+核心设定：
+- 源力：弥漫于天地间的以太能量，是魔法与科技的基础
+- 记忆碎片：强烈意志在源力场中凝结的结晶，蕴含前世的情感与片段
+- 遗迹：远古文明留下的源力汇聚节点，散布大陆各处
+核心冲突：源力衰退导致旧秩序崩塌，各方势力在争夺最后的高浓度源力区域。</textarea>
+        </div>
+      </div>
+
+      <!-- Tab 内容：人物 -->
+      <div class="wa-panel-tabcontent" data-tabcontent="characters">
+        <div class="wa-tab-section-header">
+          <span class="wa-tab-section-title"><svg width="13" height="13" aria-hidden="true" style="color:var(--wa-primary-500)"><use href="../assets/wa-icons.svg#icon-users"/></svg> 核心人物</span>
+          <button class="icon-btn" title="添加人物" style="width:24px;height:24px;"><svg width="11" height="11" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-plus"/></svg></button>
+        </div>
+        <div class="wa-tab-section-body">
+          <!-- 沈墨白（展开状态） -->
+          <div class="wa-char-card expanded">
+            <div style="display:flex;align-items:flex-start;gap:10px;width:100%;">
+              <div class="wa-char-avatar">沈</div>
+              <div style="flex:1;min-width:0;">
+                <div class="wa-char-name">沈墨白</div>
+                <div class="wa-char-desc">遗迹考古学者，冷静理性的外表下藏着对真相的执念。因一次意外触碰记忆碎片，获得前世的战斗本能。</div>
+              </div>
+              <button class="icon-btn" title="编辑" style="width:20px;height:20px;flex-shrink:0;"><svg width="10" height="10" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-edit-2"/></svg></button>
+            </div>
+            <div class="wa-char-detail">
+              <div style="margin-bottom:6px;"><strong style="color:var(--wa-foreground);">身份：</strong>遗迹考古学者</div>
+              <div style="margin-bottom:6px;"><strong style="color:var(--wa-foreground);">年龄：</strong>27 岁</div>
+              <div style="margin-bottom:6px;"><strong style="color:var(--wa-foreground);">外貌：</strong>身形偏瘦，常穿深灰色风衣，左手中指有一枚旧铜戒。</div>
+              <div style="margin-bottom:6px;"><strong style="color:var(--wa-foreground);">性格：</strong>冷静理性，话不多但句句精准，内心藏着对真相的执念。</div>
+              <div><strong style="color:var(--wa-foreground);">能力：</strong>源力感知（中等）、记忆碎片共鸣、前世战斗本能（觉醒中）</div>
+            </div>
+          </div>
+          <!-- 林晚棠 -->
+          <div class="wa-char-card">
+            <div style="display:flex;align-items:flex-start;gap:10px;width:100%;">
+              <div class="wa-char-avatar" style="background:var(--wa-primary-50);color:var(--wa-primary-500);">林</div>
+              <div style="flex:1;min-width:0;">
+                <div class="wa-char-name">林晚棠</div>
+                <div class="wa-char-desc">源力学院的天才研究员，擅长源力场解析。性格温和但原则性极强，是团队的理论核心。</div>
+              </div>
+              <button class="icon-btn" title="编辑" style="width:20px;height:20px;flex-shrink:0;"><svg width="10" height="10" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-edit-2"/></svg></button>
+            </div>
+          </div>
+          <!-- 陆长风 -->
+          <div class="wa-char-card">
+            <div style="display:flex;align-items:flex-start;gap:10px;width:100%;">
+              <div class="wa-char-avatar" style="background:var(--wa-neutral-100);color:var(--wa-neutral-600);">陆</div>
+              <div style="flex:1;min-width:0;">
+                <div class="wa-char-name">陆长风</div>
+                <div class="wa-char-desc">前佣兵团长，身经百战的实战派。沉默寡言，对遗迹有着本能的警惕。</div>
+              </div>
+              <button class="icon-btn" title="编辑" style="width:20px;height:20px;flex-shrink:0;"><svg width="10" height="10" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-edit-2"/></svg></button>
+            </div>
+          </div>
+          <button class="wa-tl-add-btn" style="width:100%;justify-content:center;margin-top:12px;"><svg width="11" height="11" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-plus"/></svg> 添加新人物</button>
+        </div>
+      </div>
+
+      <!-- Tab 内容：时间线 -->
+      <div class="wa-panel-tabcontent" data-tabcontent="timeline">
+        <div class="wa-tab-section-header">
+          <span class="wa-tab-section-title"><svg width="13" height="13" aria-hidden="true" style="color:var(--wa-primary-500)"><use href="../assets/wa-icons.svg#icon-clock"/></svg> 故事时间线</span>
+          <button class="icon-btn" title="添加事件" style="width:24px;height:24px;"><svg width="11" height="11" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-plus"/></svg></button>
+        </div>
+        <div class="wa-tab-section-body">
+          <div class="wa-tl-item">
+            <div class="wa-tl-time">第三纪元 -1200 年</div>
+            <div class="wa-tl-text">远古文明建造核心遗迹群，奠定"源力锚点网络"。</div>
+          </div>
+          <div class="wa-tl-item">
+            <div class="wa-tl-time">第三纪元 -300 年</div>
+            <div class="wa-tl-text">"第一次衰退"：源力潮汐首次减弱，出现异常现象。</div>
+          </div>
+          <div class="wa-tl-item">
+            <div class="wa-tl-time">第三纪元 现在</div>
+            <div class="wa-tl-text">沈墨白在"残阳塔"首次触碰记忆碎片，主线开始。</div>
+          </div>
+          <div class="wa-tl-item">
+            <div class="wa-tl-time">主线 第 7 天</div>
+            <div class="wa-tl-text">林晚棠解析出共鸣频率理论，团队获得系统性方法。</div>
+          </div>
+          <button class="wa-tl-add-btn"><svg width="11" height="11" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-plus"/></svg> 添加事件</button>
+        </div>
+      </div>
+
+      <!-- Tab 内容：大纲 -->
+      <div class="wa-panel-tabcontent" data-tabcontent="outline">
+        <div class="wa-tab-section-header">
+          <span class="wa-tab-section-title"><svg width="13" height="13" aria-hidden="true" style="color:var(--wa-primary-500)"><use href="../assets/wa-icons.svg#icon-list-checks"/></svg> 创作大纲</span>
+          <span class="text-xs text-muted">3/5</span>
+        </div>
+        <div class="wa-outline-progress" style="padding:0 14px 10px;">
+          <div class="wa-outline-bar"><div class="wa-outline-bar-fill" style="width:60%;"></div></div>
+        </div>
+        <div class="wa-tab-section-body">
+          <div class="wa-outline-item">
+            <div class="wa-outline-check done"><svg width="11" height="11" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-check"/></svg></div>
+            <span class="wa-outline-item-text">确立世界观基础框架</span>
+          </div>
+          <div class="wa-outline-item">
+            <div class="wa-outline-check done"><svg width="11" height="11" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-check"/></svg></div>
+            <span class="wa-outline-item-text">设计核心人物档案</span>
+          </div>
+          <div class="wa-outline-item">
+            <div class="wa-outline-check done"><svg width="11" height="11" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-check"/></svg></div>
+            <span class="wa-outline-item-text">构建时间线与历史背景</span>
+          </div>
+          <div class="wa-outline-item">
+            <div class="wa-outline-check"></div>
+            <span class="wa-outline-item-text">细化记忆碎片触发机制</span>
+          </div>
+          <div class="wa-outline-item">
+            <div class="wa-outline-check"></div>
+            <span class="wa-outline-item-text">撰写第一章：残阳塔</span>
+          </div>
+          <button class="wa-tl-add-btn" style="width:100%;justify-content:center;margin-top:12px;"><svg width="11" height="11" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-plus"/></svg> 添加新条目</button>
+        </div>
+      </div>
+
+      <!-- Tab 内容：摘录 -->
+      <div class="wa-panel-tabcontent" data-tabcontent="excerpts">
+        <div class="wa-tab-section-header">
+          <span class="wa-tab-section-title"><svg width="13" height="13" aria-hidden="true" style="color:var(--wa-primary-500)"><use href="../assets/wa-icons.svg#icon-bookmark"/></svg> 我的摘录 <span style="margin-left:4px;padding:1px 6px;border-radius:9999px;background:var(--wa-primary-100);color:var(--wa-primary-700);font-size:10px;font-weight:600;">5</span></span>
+          <button class="icon-btn" title="新建摘录" style="width:24px;height:24px;"><svg width="11" height="11" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-plus"/></svg></button>
+        </div>
+        <div class="wa-tab-section-body" style="padding-top:0;">
+          <!-- 标签筛选 -->
+          <div class="wa-excerpt-filter">
+            <button class="active">全部</button><button>世界观设定</button><button>人物台词</button><button>金句</button><button>提示词</button>
+          </div>
+          <!-- 摘录 1：世界观设定 -->
+          <div class="wa-excerpt">
+            <div class="wa-excerpt-header">
+              <div class="wa-excerpt-tags"><span class="wa-excerpt-tag setting"><svg width="9" height="9" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-globe"/></svg> 世界观设定</span></div>
+              <div class="wa-excerpt-actions"><button class="wa-excerpt-action-btn" title="编辑"><svg aria-hidden="true"><use href="../assets/wa-icons.svg#icon-edit-2"/></svg></button><button class="wa-excerpt-action-btn" title="删除" style="color:var(--state-error);"><svg aria-hidden="true"><use href="../assets/wa-icons.svg#icon-trash-2"/></svg></button></div>
+            </div>
+            <div class="wa-excerpt-text">"记忆碎片不是回忆。回忆属于你，而碎片属于某个你不认识的人。"</div>
+            <div class="wa-excerpt-source"><svg width="10" height="10" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-message-square"/></svg> 来源：对话 - 旁白</div>
+          </div>
+          <!-- 摘录 2：人物台词 -->
+          <div class="wa-excerpt">
+            <div class="wa-excerpt-header">
+              <div class="wa-excerpt-tags"><span class="wa-excerpt-tag line"><svg width="9" height="9" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-users"/></svg> 人物台词</span></div>
+              <div class="wa-excerpt-actions"><button class="wa-excerpt-action-btn" title="编辑"><svg aria-hidden="true"><use href="../assets/wa-icons.svg#icon-edit-2"/></svg></button><button class="wa-excerpt-action-btn" title="删除" style="color:var(--state-error);"><svg aria-hidden="true"><use href="../assets/wa-icons.svg#icon-trash-2"/></svg></button></div>
+            </div>
+            <div class="wa-excerpt-text">"那种感觉……像是有人在你的脑海里翻开了一本被水浸泡过的旧书。"</div>
+            <div class="wa-excerpt-source"><svg width="10" height="10" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-users"/></svg> 沈墨白 - 第 12 轮对话</div>
+          </div>
+          <!-- 摘录 3：金句 -->
+          <div class="wa-excerpt">
+            <div class="wa-excerpt-header">
+              <div class="wa-excerpt-tags"><span class="wa-excerpt-tag quote"><svg width="9" height="9" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-star"/></svg> 金句</span></div>
+              <div class="wa-excerpt-actions"><button class="wa-excerpt-action-btn" title="编辑"><svg aria-hidden="true"><use href="../assets/wa-icons.svg#icon-edit-2"/></svg></button><button class="wa-excerpt-action-btn" title="删除" style="color:var(--state-error);"><svg aria-hidden="true"><use href="../assets/wa-icons.svg#icon-trash-2"/></svg></button></div>
+            </div>
+            <div class="wa-excerpt-text">"大沉寂"不是突然降临的灾难，而是一场漫长的退潮。</div>
+            <div class="wa-excerpt-source"><svg width="10" height="10" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-edit-3"/></svg> 手动添加</div>
+          </div>
+          <!-- 摘录 4：提示词 -->
+          <div class="wa-excerpt">
+            <div class="wa-excerpt-header">
+              <div class="wa-excerpt-tags"><span class="wa-excerpt-tag prompt"><svg width="9" height="9" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-sparkles"/></svg> 提示词</span></div>
+              <div class="wa-excerpt-actions"><button class="wa-excerpt-action-btn" title="编辑"><svg aria-hidden="true"><use href="../assets/wa-icons.svg#icon-edit-2"/></svg></button><button class="wa-excerpt-action-btn" title="删除" style="color:var(--state-error);"><svg aria-hidden="true"><use href="../assets/wa-icons.svg#icon-trash-2"/></svg></button></div>
+            </div>
+            <div class="wa-excerpt-text">当用户直接提及角色名字并提问时，以该角色身份第一人称回复；否则以旁白视角分析回答。</div>
+            <div class="wa-excerpt-source"><svg width="10" height="10" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-sparkles"/></svg> 提示词模板 - 身份判断</div>
+          </div>
+          <!-- 摘录 5：AI 建议 -->
+          <div class="wa-excerpt">
+            <div class="wa-excerpt-header">
+              <div class="wa-excerpt-tags"><span class="wa-excerpt-tag custom">AI 建议</span></div>
+              <div class="wa-excerpt-actions"><button class="wa-excerpt-action-btn" title="编辑"><svg aria-hidden="true"><use href="../assets/wa-icons.svg#icon-edit-2"/></svg></button><button class="wa-excerpt-action-btn" title="删除" style="color:var(--state-error);"><svg aria-hidden="true"><use href="../assets/wa-icons.svg#icon-trash-2"/></svg></button></div>
+            </div>
+            <div class="wa-excerpt-text">三层触发条件的设计既赋予了仪式感，也为叙事留出了弹性空间。</div>
+            <div class="wa-excerpt-source"><svg width="10" height="10" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-bot"/></svg> 来源：对话 - 旁白建议</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 内容：提示词 -->
+      <div class="wa-panel-tabcontent" data-tabcontent="prompts">
+        <div class="wa-tab-section-header">
+          <span class="wa-tab-section-title"><svg width="13" height="13" aria-hidden="true" style="color:var(--wa-primary-500)"><use href="../assets/wa-icons.svg#icon-sparkles"/></svg> 系统提示词</span>
+          <button class="icon-btn" title="添加提示词" style="width:24px;height:24px;"><svg width="11" height="11" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-plus"/></svg></button>
+        </div>
+        <div class="wa-tab-section-body">
+          <!-- 提示词 1：世界观注入（展开状态） -->
+          <div class="wa-prompt-card">
+            <div class="wa-prompt-card-header">
+              <span class="wa-prompt-card-title"><svg width="12" height="12" aria-hidden="true" style="color:var(--wa-primary-500)"><use href="../assets/wa-icons.svg#icon-globe"/></svg> 世界观注入</span>
+              <span class="wa-prompt-card-badge">启用</span>
+            </div>
+            <div class="wa-prompt-card-text expanded">你是一个小说创作助手。用户正在创作一部名为"破晓纪元"的奇幻小说。每一轮对话，你都需要结合以下世界观设定进行回答。【世界观】第三纪元末期，源力潮汐衰退，文明面临大沉寂...【核心人物】沈墨白、林晚棠、陆长风...请严格遵循以上设定，不要引入冲突设定。</div>
+            <div style="display:flex;gap:6px;margin-top:8px;">
+              <button class="wa-excerpt-action-btn" style="opacity:1;"><svg width="11" height="11" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-edit-2"/></svg> 编辑</button>
+              <button class="wa-excerpt-action-btn" style="opacity:1;"><svg width="11" height="11" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-bookmark"/></svg> 存为摘录</button>
+            </div>
+          </div>
+          <!-- 提示词 2：身份自动判断 -->
+          <div class="wa-prompt-card">
+            <div class="wa-prompt-card-header">
+              <span class="wa-prompt-card-title"><svg width="12" height="12" aria-hidden="true" style="color:#9d174d"><use href="../assets/wa-icons.svg#icon-users"/></svg> 身份自动判断</span>
+              <span class="wa-prompt-card-badge">启用</span>
+            </div>
+            <div class="wa-prompt-card-text">回复前，先判断用户消息类型：1. 如果用户直接提及某个角色名字并以第二人称提问（如"沈墨白，你觉得..."），你应该以该角色的第一人称身份回复，语气符合角色性格。2. 如果用户问的是世界观、剧情走向、设定分析等问题，你以"旁白"身份第三人回答，保持客观分析的语气。3. 每次回复开头用一行标明你的身份：「旁白」或「角色名」。</div>
+            <div style="display:flex;gap:6px;margin-top:8px;">
+              <button class="wa-excerpt-action-btn" style="opacity:1;"><svg width="11" height="11" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-edit-2"/></svg> 编辑</button>
+              <button class="wa-excerpt-action-btn" style="opacity:1;"><svg width="11" height="11" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-bookmark"/></svg> 存为摘录</button>
+            </div>
+          </div>
+          <!-- 提示词 3：写作风格偏好（未启用） -->
+          <div class="wa-prompt-card">
+            <div class="wa-prompt-card-header">
+              <span class="wa-prompt-card-title"><svg width="12" height="12" aria-hidden="true" style="color:#92400e"><use href="../assets/wa-icons.svg#icon-palette"/></svg> 写作风格偏好</span>
+              <span class="wa-prompt-card-badge" style="background:var(--wa-neutral-200);color:var(--wa-neutral-600);">未启用</span>
+            </div>
+            <div class="wa-prompt-card-text">偏好偏严肃的奇幻叙事风格，避免现代网络用语。角色对话应有各自的语言特点：沈墨白简洁理性、林晚棠温文尔雅、陆长风沉默寡言。</div>
+            <div style="display:flex;gap:6px;margin-top:8px;">
+              <button class="wa-excerpt-action-btn" style="opacity:1;"><svg width="11" height="11" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-edit-2"/></svg> 编辑</button>
+              <button class="wa-excerpt-action-btn" style="opacity:1;"><svg width="11" height="11" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-play"/></svg> 启用</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </aside>
+
+  <!-- ============================================================
+       (4) 移动端底部导航
+       ============================================================ -->
+  <nav class="wa-bottom-nav">
+    <button class="wa-bottom-nav-item active" data-bottom-nav="chat"><svg aria-hidden="true"><use href="../assets/wa-icons.svg#icon-message-square"/></svg> 对话</button>
+    <button class="wa-bottom-nav-item" data-bottom-nav="worldview" onclick="openDrawer('worldview')"><svg aria-hidden="true"><use href="../assets/wa-icons.svg#icon-globe"/></svg> 世界观</button>
+    <button class="wa-bottom-nav-item" data-bottom-nav="characters" onclick="openDrawer('characters')"><svg aria-hidden="true"><use href="../assets/wa-icons.svg#icon-users"/></svg> 人物</button>
+    <button class="wa-bottom-nav-item" data-bottom-nav="timeline" onclick="openDrawer('timeline')"><svg aria-hidden="true"><use href="../assets/wa-icons.svg#icon-clock"/></svg> 时间线</button>
+    <button class="wa-bottom-nav-item" data-bottom-nav="excerpts" onclick="openDrawer('excerpts')"><svg aria-hidden="true"><use href="../assets/wa-icons.svg#icon-bookmark"/></svg> 摘录</button>
+  </nav>
+
+  <!-- ============================================================
+       (5) 移动端抽屉面板
+       ============================================================ -->
+  <div class="wa-drawer" id="mobile-drawer">
+    <div class="wa-drawer-handle"></div>
+    <div class="wa-panel-tabs" style="height:100%;">
+      <div class="wa-panel-tabbar" role="tablist">
+        <button class="wa-panel-tab" data-drawer-tab="worldview" role="tab"><svg aria-hidden="true"><use href="../assets/wa-icons.svg#icon-globe"/></svg> 世界观</button>
+        <button class="wa-panel-tab" data-drawer-tab="characters" role="tab"><svg aria-hidden="true"><use href="../assets/wa-icons.svg#icon-users"/></svg> 人物</button>
+        <button class="wa-panel-tab" data-drawer-tab="timeline" role="tab"><svg aria-hidden="true"><use href="../assets/wa-icons.svg#icon-clock"/></svg> 时间线</button>
+        <button class="wa-panel-tab" data-drawer-tab="outline" role="tab"><svg aria-hidden="true"><use href="../assets/wa-icons.svg#icon-list-checks"/></svg> 大纲</button>
+        <button class="wa-panel-tab" data-drawer-tab="excerpts" role="tab"><svg aria-hidden="true"><use href="../assets/wa-icons.svg#icon-bookmark"/></svg> 摘录</button>
+        <button class="wa-panel-tab" data-drawer-tab="prompts" role="tab"><svg aria-hidden="true"><use href="../assets/wa-icons.svg#icon-sparkles"/></svg> 提示词</button>
+      </div>
+      <div class="wa-panel-tabcontent" data-drawer-tabcontent="worldview"><div class="wa-tab-section-body"><div class="wa-tab-empty"><div class="wa-tab-empty-icon"><svg width="18" height="18" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-globe"/></svg></div><div class="wa-tab-empty-title">世界观</div><div class="wa-tab-empty-desc">与桌面端 Tab 内容一致</div></div></div></div>
+      <div class="wa-panel-tabcontent" data-drawer-tabcontent="characters"><div class="wa-tab-section-body"><div class="wa-tab-empty"><div class="wa-tab-empty-icon"><svg width="18" height="18" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-users"/></svg></div><div class="wa-tab-empty-title">人物</div><div class="wa-tab-empty-desc">与桌面端 Tab 内容一致</div></div></div></div>
+      <div class="wa-panel-tabcontent" data-drawer-tabcontent="timeline"><div class="wa-tab-section-body"><div class="wa-tab-empty"><div class="wa-tab-empty-icon"><svg width="18" height="18" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-clock"/></svg></div><div class="wa-tab-empty-title">时间线</div><div class="wa-tab-empty-desc">与桌面端 Tab 内容一致</div></div></div></div>
+      <div class="wa-panel-tabcontent" data-drawer-tabcontent="outline"><div class="wa-tab-section-body"><div class="wa-tab-empty"><div class="wa-tab-empty-icon"><svg width="18" height="18" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-list-checks"/></svg></div><div class="wa-tab-empty-title">创作大纲</div><div class="wa-tab-empty-desc">与桌面端 Tab 内容一致</div></div></div></div>
+      <div class="wa-panel-tabcontent" data-drawer-tabcontent="excerpts"><div class="wa-tab-section-body"><div class="wa-tab-empty"><div class="wa-tab-empty-icon"><svg width="18" height="18" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-bookmark"/></svg></div><div class="wa-tab-empty-title">我的摘录</div><div class="wa-tab-empty-desc">与桌面端 Tab 内容一致</div></div></div></div>
+      <div class="wa-panel-tabcontent" data-drawer-tabcontent="prompts"><div class="wa-tab-section-body"><div class="wa-tab-empty"><div class="wa-tab-empty-icon"><svg width="18" height="18" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-sparkles"/></svg></div><div class="wa-tab-empty-title">系统提示词</div><div class="wa-tab-empty-desc">与桌面端 Tab 内容一致</div></div></div></div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       (6) 搜索模态框
+       ============================================================ -->
+  <div class="wa-search-overlay" id="search-overlay">
+    <div class="wa-search-modal" onclick="event.stopPropagation()">
+      <div class="wa-search-input-row">
+        <svg width="16" height="16" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-search"/></svg>
+        <input type="text" class="wa-search-input" placeholder="搜索对话、世界观、人物、时间线、摘录..." />
+        <button class="icon-btn" style="width:24px;height:24px;" onclick="document.getElementById('search-overlay').classList.remove('show')"><svg width="14" height="14" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-x"/></svg></button>
+      </div>
+      <div class="wa-search-scope">
+        <button class="active">全部</button><button>对话</button><button>世界观</button><button>人物</button><button>时间线</button><button>摘录</button><button>提示词</button>
+      </div>
+      <div class="wa-search-results">
+        <div class="wa-search-group-title">世界观 - 2 条</div>
+        <div class="wa-search-item">
+          <div class="wa-search-item-icon"><svg width="11" height="11" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-globe"/></svg></div>
+          <div class="wa-search-item-content">
+            <div class="wa-search-item-title">记忆碎片</div>
+            <div class="wa-search-item-preview">强烈意志在源力场中凝结的结晶，蕴含<mark>前世</mark>的情感与片段...</div>
+          </div>
+        </div>
+        <div class="wa-search-item">
+          <div class="wa-search-item-icon"><svg width="11" height="11" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-globe"/></svg></div>
+          <div class="wa-search-item-content">
+            <div class="wa-search-item-title">源力潮汐</div>
+            <div class="wa-search-item-preview">第三纪元末期，<mark>源力潮汐</mark>正在衰退...</div>
+          </div>
+        </div>
+        <div class="wa-search-group-title">人物 - 1 条</div>
+        <div class="wa-search-item">
+          <div class="wa-search-item-icon"><svg width="11" height="11" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-users"/></svg></div>
+          <div class="wa-search-item-content">
+            <div class="wa-search-item-title">沈墨白</div>
+            <div class="wa-search-item-preview">遗迹考古学者，因一次意外触碰<mark>记忆碎片</mark>...</div>
+          </div>
+        </div>
+        <div class="wa-search-group-title">对话 - 1 条</div>
+        <div class="wa-search-item">
+          <div class="wa-search-item-icon"><svg width="11" height="11" aria-hidden="true"><use href="../assets/wa-icons.svg#icon-message-square"/></svg></div>
+          <div class="wa-search-item-content">
+            <div class="wa-search-item-title">旁白 - 记忆碎片设定</div>
+            <div class="wa-search-item-preview">"记忆碎片"可以作为源力的一种特殊凝聚形态...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- 公共脚本 -->
+<script src="../assets/wa-app.js"></script>
+
+<!-- workspace-chat 页面特有逻辑 -->
+<script>
+  // ===== Tab 切换核心函数 =====
+  function switchTab(tabsEl, target, trigger) {
+    var tabbar = tabsEl.querySelector('.wa-panel-tabbar');
+    if (tabbar) {
+      var isDrawer = !!tabbar.querySelector('[data-drawer-tab]');
+      var tabAttr = isDrawer ? 'data-drawer-tab' : 'data-tab';
+      tabbar.querySelectorAll('[' + tabAttr + ']').forEach(function(t) {
+        t.classList.toggle('active', t.getAttribute(tabAttr) === target);
+      });
+    }
+    var sb = tabsEl.querySelector('.wa-smart-sidebar');
+    if (sb) {
+      sb.querySelectorAll('.wa-smart-icon-btn').forEach(function(btn) {
+        btn.classList.toggle('active', btn.dataset.smartTab === target);
+      });
+    }
+    var isDrawer2 = !!tabsEl.querySelector('[data-drawer-tabcontent]');
+    var contentAttr = isDrawer2 ? 'data-drawer-tabcontent' : 'data-tabcontent';
+    tabsEl.querySelectorAll('[' + contentAttr + ']').forEach(function(c) {
+      c.classList.toggle('active', c.getAttribute(contentAttr) === target);
+    });
+    // 智能模式自动切换时高亮动画
+    if (trigger === 'auto') {
+      var smartBtn = sb ? sb.querySelector('[data-smart-tab="' + target + '"]') : null;
+      if (smartBtn) {
+        smartBtn.classList.add('highlighted');
+        setTimeout(function() { smartBtn.classList.remove('highlighted'); }, 800);
+      }
+    }
+    localStorage.setItem('wa-panel-tab', target);
+  }
+
+  // ===== 桌面端 Tab 点击切换 =====
+  document.querySelectorAll('.wa-panel-tab').forEach(function(tab) {
+    tab.addEventListener('click', function() {
+      var target = tab.dataset.tab;
+      if (!target) return;
+      var tabsEl = tab.closest('.wa-panel-tabs');
+      switchTab(tabsEl, target, 'manual');
+      tabsEl.dataset.manualTab = target;
+    });
+  });
+
+  // ===== 智能模式图标点击切换 =====
+  document.querySelectorAll('.wa-smart-icon-btn[data-smart-tab]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var target = btn.dataset.smartTab;
+      if (!target) return;
+      var tabsEl = btn.closest('.wa-panel-tabs');
+      switchTab(tabsEl, target, 'manual');
+      tabsEl.dataset.manualTab = target;
+    });
+  });
+
+  // ===== 恢复上次 Tab =====
+  var savedTab = localStorage.getItem('wa-panel-tab');
+  var mainPanelTabs = document.getElementById('panel-tabs');
+  if (savedTab && mainPanelTabs) switchTab(mainPanelTabs, savedTab, 'manual');
+
+  // ===== 智能模式开关（仅控制 AI 自动切换行为） =====
+  var smartToggle = document.getElementById('smart-toggle');
+  var rightPanelTabs = document.getElementById('panel-tabs');
+  var smartMode = localStorage.getItem('wa-smart-mode') === '1';
+
+  function applySmartMode() {
+    if (!smartToggle) return;
+    if (smartMode) {
+      smartToggle.classList.add('active');
+      smartToggle.title = 'AI 自动切换：开';
+    } else {
+      smartToggle.classList.remove('active');
+      smartToggle.title = 'AI 自动切换：关';
+    }
+  }
+
+  if (smartToggle) smartToggle.addEventListener('click', function() {
+    smartMode = !smartMode;
+    localStorage.setItem('wa-smart-mode', smartMode ? '1' : '0');
+    applySmartMode();
+  });
+  applySmartMode();
+
+  // ===== AI 回复自动切换 Tab（智能模式开启时） =====
+  function autoSwitchByTopic(topic) {
+    if (!smartMode || !topic || !rightPanelTabs) return;
+    if (rightPanelTabs.dataset.manualTab) {
+      clearTimeout(rightPanelTabs._manualTimer);
+      rightPanelTabs._manualTimer = setTimeout(function() { delete rightPanelTabs.dataset.manualTab; }, 5000);
+      return;
+    }
+    var valid = ['worldview','characters','timeline','outline','excerpts','prompts'];
+    if (valid.indexOf(topic) === -1) return;
+    switchTab(rightPanelTabs, topic, 'auto');
+  }
+
+  // 页面加载后，根据最后一条 AI 消息的 topic 自动切换
+  window.addEventListener('load', function() {
+    var msgs = document.querySelectorAll('.wa-msg-ai[data-topic]');
+    if (msgs.length > 0) setTimeout(function() { autoSwitchByTopic(msgs[msgs.length - 1].dataset.topic); }, 600);
+  });
+
+  // ===== 移动端抽屉 =====
+  function openDrawer(tabName) {
+    var drawer = document.getElementById('mobile-drawer');
+    if (!drawer) return;
+    drawer.classList.add('show');
+    var tabBtn = drawer.querySelector('[data-drawer-tab="' + tabName + '"]');
+    if (tabBtn) tabBtn.click();
+    document.querySelectorAll('.wa-bottom-nav-item').forEach(function(item) {
+      item.classList.toggle('active', item.dataset.bottomNav === tabName);
+    });
+  }
+
+  var md = document.getElementById('mobile-drawer');
+  if (md) md.addEventListener('click', function(e) {
+    if (e.target.id === 'mobile-drawer') {
+      md.classList.remove('show');
+      var chatNav = document.querySelector('[data-bottom-nav="chat"]');
+      if (chatNav) chatNav.classList.add('active');
+      document.querySelectorAll('.wa-bottom-nav-item').forEach(function(i) { i.classList.remove('active'); });
+      if (chatNav) chatNav.classList.add('active');
+    }
+  });
+
+  // 抽屉内 Tab 切换
+  document.querySelectorAll('[data-drawer-tab]').forEach(function(tab) {
+    tab.addEventListener('click', function() {
+      switchTab(tab.closest('.wa-panel-tabs'), tab.dataset.drawerTab, 'manual');
+    });
+  });
+
+  // ===== 搜索模态框 =====
+  var searchOverlay = document.getElementById('search-overlay');
+  if (searchOverlay) searchOverlay.addEventListener('click', function(e) {
+    if (e.target === searchOverlay) searchOverlay.classList.remove('show');
+  });
+  document.addEventListener('keydown', function(e) {
+    // Escape 关闭搜索
+    if (e.key === 'Escape' && searchOverlay && searchOverlay.classList.contains('show')) {
+      searchOverlay.classList.remove('show');
+    }
+    // Ctrl/Cmd + K 打开搜索
+    if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+      e.preventDefault();
+      if (searchOverlay) {
+        searchOverlay.classList.toggle('show');
+        if (searchOverlay.classList.contains('show')) {
+          setTimeout(function() {
+            var i = searchOverlay.querySelector('.wa-search-input');
+            if (i) i.focus();
+          }, 50);
+        }
+      }
+    }
+  });
+
+  // ===== 人物卡片展开/收起 =====
+  document.querySelectorAll('.wa-char-card').forEach(function(card) {
+    card.addEventListener('click', function(e) {
+      if (!e.target.closest('.icon-btn')) card.classList.toggle('expanded');
+    });
+  });
+
+  // ===== 消息操作按钮阻止冒泡 =====
+  document.querySelectorAll('.wa-msg-action-btn').forEach(function(btn) {
+    btn.addEventListener('click', function(e) { e.stopPropagation(); });
+  });
+
+  // ===== 引用卡片点击（占位） =====
+  document.querySelectorAll('.wa-citation-item').forEach(function(item) {
+    item.addEventListener('click', function() { /* 跳转到来源对话 */ });
+  });
+</script>
+</body>
+</html>

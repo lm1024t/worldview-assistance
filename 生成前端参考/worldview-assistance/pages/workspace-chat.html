@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="zh" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>主工作台 · 对话模式 · WorldviewAssistance</title>
+    <style id="theme-vars">
+/* ============================================================
+   WorldviewAssistance · Brand CSS
+   Prefix: wa
+   Theme: 浅蓝 / 黑 / 浅灰 / 白 · 玻璃拟态卡片
+   Modes: light / dark
+   ============================================================ */
+
+/* ---------- Design Tokens + Light Semantic Aliases ---------- */
+:root {
+  /* Primary scale (single brand hue: blue) */
+  --wa-primary-50:  #EFF6FF;
+  --wa-primary-100: #DBEAFE;
+  --wa-primary-200: #BFDBFE;
+  --wa-primary-300: #93C5FD;
+  --wa-primary-400: #60A5FA;
+  --wa-primary-500: #3B82FC;
+  --wa-primary-600: #2563EB;
+  --wa-primary-700: #1E40AF;
+  --wa-primary-800: #1E3A8A;
+  --wa-primary-900: #172554;
+
+  /* Neutral scale */
+  --wa-neutral-0:   #FFFFFF;
+  --wa-neutral-50:  #F9FAFB;
+  --wa-neutral-100: #F3F4F6;
+  --wa-neutral-200: #E5E7EB;
+  --wa-neutral-300: #D1D5DB;
+  --wa-neutral-400: #9CA3AF;
+  --wa-neutral-500: #6B7280;
+  --wa-neutral-600: #4B5563;
+  --wa-neutral-700: #374151;
+  --wa-neutral-800: #1F2937;
+  --wa-neutral-900: #1A1A2E;
+
+  /* Semantic state colors (status only) */
+  --state-success: #10B981;
+  --state-warning: #F59E0B;
+  --state-error:   #EF4444;
+  --state-info:    #3B82FC;
+
+  /* Radius scale (restrained) */
+  --wa-radius-small: 8px;
+  --wa-radius-medium: 12px;
+  --wa-radius-large: 16px;
+  --wa-radius-full: 9999px;
+
+  /* Typography */
+  --wa-font-sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    sans-serif;
+  --wa-font-mono: "JetBrains Mono", "SFMono-Regular", "Consolas", monospace;
+
+  /* ---- Light-mode semantic aliases (defaults) ---- */
+  --wa-background: #FFFFFF;
+  --wa-foreground: #1A1A2E;
+
+  --wa-card: rgba(255, 255, 255, 0.72);
+  --wa-card-solid: #FFFFFF;
+  --wa-card-foreground: #1A1A2E;
+
+  --wa-popover: #FFFFFF;
+  --wa-popover-foreground: #1A1A2E;
+
+  --wa-primary: #3B82FC;
+  --wa-primary-foreground: #FFFFFF;
+
+  --wa-muted: #F3F4F6;
+  --wa-muted-foreground: #6B7280;
+
+  --wa-border: #E5E7EB;
+  --wa-border-strong: #D1D5DB;
+  --wa-input: #E5E7EB;
+  --wa-ring: #3B82FC;
+
+  --wa-glass-bg: rgba(255, 255, 255, 0.7);
+  --wa-glass-border: rgba(255, 255, 255, 0.45);
+  --wa-scrim: rgba(0, 0, 0, 0.4);
+
+  --wa-sidebar-bg: rgba(249, 250, 251, 0.85);
+  --wa-user-bubble: #EFF6FF;
+
+  /* Excerpt tag category colors (spec-mandated) — light */
+  --wa-tag-setting-bg: #DBEAFE;  --wa-tag-setting-fg: #1E40AF;
+  --wa-tag-quote-bg:   #E9D5FF;  --wa-tag-quote-fg:   #6B21A8;
+  --wa-tag-gold-bg:    #FEF3C7;  --wa-tag-gold-fg:    #92400E;
+  --wa-tag-prompt-bg:  #FCE7F3;  --wa-tag-prompt-fg:  #9D174D;
+  --wa-tag-custom-bg:  #F3F4F6;  --wa-tag-custom-fg:  #4B5563;
+}
+
+/* explicit light class keeps parity if html.light is applied */
+html.light {
+  --wa-background: #FFFFFF;
+  --wa-foreground: #1A1A2E;
+  --wa-card: rgba(255, 255, 255, 0.72);
+  --wa-card-solid: #FFFFFF;
+  --wa-card-foreground: #1A1A2E;
+  --wa-popover: #FFFFFF;
+  --wa-popover-foreground: #1A1A2E;
+  --wa-primary: #3B82FC;
+  --wa-primary-foreground: #FFFFFF;
+  --wa-muted: #F3F4F6;
+  --wa-muted-foreground: #6B7280;
+  --wa-border: #E5E7EB;
+  --wa-border-strong: #D1D5DB;
+  --wa-input: #E5E7EB;
+  --wa-ring: #3B82FC;
+  --wa-glass-bg: rgba(255, 255, 255, 0.7);
+  --wa-glass-border: rgba(255, 255, 255, 0.45);
+  --wa-scrim: rgba(0, 0, 0, 0.4);
+  --wa-sidebar-bg: rgba(249, 250, 251, 0.85);
+  --wa-user-bubble: #EFF6FF;
+  --wa-neutral-0: #FFFFFF;
+}
+
+/* ---------- Dark Mode Semantic Aliases ---------- */
+html.dark {
+  --wa-background: #1A1A2E;
+  --wa-foreground: #E4E4EF;
+
+  --wa-card: rgba(30, 30, 50, 0.72);
+  --wa-card-solid: #1F1F35;
+  --wa-card-foreground: #E4E4EF;
+
+  --wa-popover: #232347;
+  --wa-popover-foreground: #E4E4EF;
+
+  --wa-primary: #5BA3FC;
+  --wa-primary-foreground: #0B1220;
+
+  --wa-muted: #2D2D44;
+  --wa-muted-foreground: #9CA3AF;
+
+  --wa-border: #2D2D44;
+  --wa-border-strong: #3D3D5C;
+  --wa-input: #2D2D44;
+  --wa-ring: #5BA3FC;
+
+  --wa-glass-bg: rgba(30, 30, 50, 0.7);
+  --wa-glass-border: rgba(255, 255, 255, 0.08);
+  --wa-scrim: rgba(0, 0, 0, 0.55);
+
+  --wa-sidebar-bg: rgba(26, 26, 46, 0.9);
+  --wa-user-bubble: rgba(91, 163, 252, 0.16);
+
+  --wa-neutral-0: #1F1F35;
+
+  --wa-tag-setting-bg: rgba(59,142,252,0.20);  --wa-tag-setting-fg: #93C5FD;
+  --wa-tag-quote-bg:   rgba(168,85,247,0.20);  --wa-tag-quote-fg:   #C4B5FD;
+  --wa-tag-gold-bg:    rgba(245,158,11,0.20);  --wa-tag-gold-fg:    #FCD34D;
+  --wa-tag-prompt-bg:  rgba(236,72,153,0.20);  --wa-tag-prompt-fg:  #F9A8D4;
+  --wa-tag-custom-bg:  rgba(107,114,128,0.20); --wa-tag-custom-fg:  #D1D5DB;
+}
+
+/* ============================================================
+   Base reset & typography
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--wa-font-sans);
+  background: var(--wa-background);
+  color: var(--wa-foreground);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+h1, h2, h3, h4, h5, h6 { margin: 0; font-weight: 700; line-height: 1.3; color: var(--wa-foreground); }
+p { margin: 0; }
+a { color: var(--wa-primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button { font-family: inherit; cursor: pointer; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+
+/* ---------- Typographic helpers ---------- */
+.wa-text-xs   { font-size: 10px; line-height: 1.5; }
+.wa-text-sm   { font-size: 12px; line-height: 1.5; }
+.wa-text-base { font-size: 14px; line-height: 1.6; }
+.wa-text-lg   { font-size: 16px; line-height: 1.5; }
+.wa-text-xl   { font-size: 18px; line-height: 1.4; }
+.wa-text-2xl  { font-size: 22px; line-height: 1.3; }
+.wa-text-3xl  { font-size: 28px; line-height: 1.25; }
+
+.wa-muted { color: var(--wa-muted-foreground); }
+.wa-mono  { font-family: var(--wa-font-mono); }
+
+/* ============================================================
+   Surfaces — glass & solid cards
+   ============================================================ */
+.wa-glass {
+  background: var(--wa-glass-bg);
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  border: 1px solid var(--wa-glass-border);
+  border-radius: var(--wa-radius-medium);
+}
+.wa-card {
+  background: var(--wa-card-solid);
+  border: 1px solid var(--wa-border);
+  border-radius: var(--wa-radius-small);
+}
+.wa-card-elevated {
+  background: var(--wa-card-solid);
+  border: 1px solid var(--wa-border);
+  border-radius: var(--wa-radius-medium);
+}
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+.wa-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 36px; padding: 0 16px;
+  border: none; border-radius: var(--wa-radius-small);
+  font-size: 14px; font-weight: 600; line-height: 1;
+  transition: background-color 150ms ease, color 150ms ease, opacity 150ms ease;
+  white-space: nowrap; user-select: none;
+}
+.wa-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.wa-btn-primary { background: var(--wa-primary); color: #FFFFFF; }
+.wa-btn-primary:hover:not(:disabled) { background: var(--wa-primary-600); }
+html.dark .wa-btn-primary { color: var(--wa-primary-foreground); }
+.wa-btn-secondary { background: transparent; color: var(--wa-foreground); border: 1px solid var(--wa-border); }
+.wa-btn-secondary:hover:not(:disabled) { background: var(--wa-muted); }
+.wa-btn-danger { background: var(--state-error); color: #FFFFFF; }
+.wa-btn-danger:hover:not(:disabled) { opacity: 0.9; }
+.wa-btn-ghost { background: transparent; color: var(--wa-muted-foreground); }
+.wa-btn-ghost:hover:not(:disabled) { background: var(--wa-muted); color: var(--wa-foreground); }
+
+.wa-icon-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 38px; height: 38px;
+  border: none; border-radius: var(--wa-radius-small);
+  background: transparent; color: var(--wa-muted-foreground);
+  transition: background-color 150ms ease, color 150ms ease;
+}
+.wa-icon-btn:hover { background: var(--wa-muted); color: var(--wa-foreground); }
+
+/* ============================================================
+   Inputs
+   ============================================================ */
+.wa-input,
+.wa-select,
+.wa-textarea {
+  width: 100%; height: 36px; padding: 8px 12px;
+  background: var(--wa-card-solid);
+  border: 1px solid var(--wa-border);
+  border-radius: var(--wa-radius-small);
+  color: var(--wa-foreground); font-size: 14px; font-family: inherit;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.wa-textarea { height: auto; min-height: 40px; max-height: 120px; resize: none; line-height: 1.6; }
+.wa-input::placeholder, .wa-textarea::placeholder { color: var(--wa-neutral-400); }
+.wa-input:focus, .wa-select:focus, .wa-textarea:focus {
+  outline: none; border-color: var(--wa-primary);
+  box-shadow: 0 0 0 3px rgba(59, 130, 252, 0.15);
+}
+
+/* ============================================================
+   Pills / tags / chips
+   ============================================================ */
+.wa-pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  height: 28px; padding: 0 12px;
+  border-radius: var(--wa-radius-full);
+  font-size: 12px; font-weight: 500;
+  background: var(--wa-primary-50);
+  border: 1px solid var(--wa-primary-200);
+  color: var(--wa-primary-700);
+  transition: background-color 150ms ease;
+}
+html.dark .wa-pill {
+  background: rgba(91,163,252,0.14);
+  border-color: rgba(91,163,252,0.3);
+  color: var(--wa-primary-300);
+}
+.wa-pill:hover { background: var(--wa-primary-100); }
+
+.wa-tag { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: var(--wa-radius-full); }
+
+/* ============================================================
+   Scrollbars
+   ============================================================ */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--wa-border-strong); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--wa-neutral-400); }
+
+/* ============================================================
+   Utility animations
+   ============================================================ */
+@keyframes wa-fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes wa-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes wa-blink { 0%, 80%, 100% { opacity: 0.25; } 40% { opacity: 1; } }
+.wa-anim-fade-up { animation: wa-fade-up 200ms ease-out both; }
+.wa-anim-fade-in { animation: wa-fade-in 200ms ease-out both; }
+.wa-typing-dot { display: inline-block; width: 6px; height: 6px; margin: 0 2px; border-radius: 50%; background: var(--wa-muted-foreground); animation: wa-blink 1.2s infinite ease-in-out; }
+.wa-typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.wa-typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+/* Layout primitives */
+.wa-flex { display: flex; }
+.wa-flex-col { display: flex; flex-direction: column; }
+.wa-flex-1 { flex: 1 1 0%; }
+.wa-items-center { align-items: center; }
+.wa-justify-center { justify-content: center; }
+.wa-justify-between { justify-content: space-between; }
+.wa-gap-2 { gap: 8px; }
+.wa-gap-3 { gap: 12px; }
+.wa-gap-4 { gap: 16px; }
+.wa-hidden { display: none; }
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-background: var(--wa-background);
+    --color-foreground: var(--wa-foreground);
+    --color-card: var(--wa-card);
+    --color-card-foreground: var(--wa-card-foreground);
+    --color-popover: var(--wa-popover);
+    --color-popover-foreground: var(--wa-popover-foreground);
+    --color-primary: var(--wa-primary);
+    --color-primary-foreground: var(--wa-primary-foreground);
+    --color-muted: var(--wa-muted);
+    --color-muted-foreground: var(--wa-muted-foreground);
+    --color-border: var(--wa-border);
+    --color-input: var(--wa-input);
+    --color-ring: var(--wa-ring);
+    --radius-sm: var(--wa-radius-small);
+    --radius-md: var(--wa-radius-medium);
+    --radius-lg: var(--wa-radius-large);
+  }
+  @layer base {
+    body { background: var(--wa-background); color: var(--wa-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style id="semantic-token-fallback">
+      .bg-background { background-color: var(--wa-background); }
+      .text-background { color: var(--wa-background); }
+      .border-background { border-color: var(--wa-background); }
+      .ring-background { --tw-ring-color: var(--wa-background); }
+      .bg-foreground { background-color: var(--wa-foreground); }
+      .text-foreground { color: var(--wa-foreground); }
+      .border-foreground { border-color: var(--wa-foreground); }
+      .ring-foreground { --tw-ring-color: var(--wa-foreground); }
+      .bg-card { background-color: var(--wa-card); }
+      .text-card { color: var(--wa-card); }
+      .border-card { border-color: var(--wa-card); }
+      .ring-card { --tw-ring-color: var(--wa-card); }
+      .bg-card-foreground { background-color: var(--wa-card-foreground); }
+      .text-card-foreground { color: var(--wa-card-foreground); }
+      .border-card-foreground { border-color: var(--wa-card-foreground); }
+      .ring-card-foreground { --tw-ring-color: var(--wa-card-foreground); }
+      .bg-popover { background-color: var(--wa-popover); }
+      .text-popover { color: var(--wa-popover); }
+      .border-popover { border-color: var(--wa-popover); }
+      .ring-popover { --tw-ring-color: var(--wa-popover); }
+      .bg-popover-foreground { background-color: var(--wa-popover-foreground); }
+      .text-popover-foreground { color: var(--wa-popover-foreground); }
+      .border-popover-foreground { border-color: var(--wa-popover-foreground); }
+      .ring-popover-foreground { --tw-ring-color: var(--wa-popover-foreground); }
+      .bg-primary { background-color: var(--wa-primary); }
+      .text-primary { color: var(--wa-primary); }
+      .border-primary { border-color: var(--wa-primary); }
+      .ring-primary { --tw-ring-color: var(--wa-primary); }
+      .bg-primary-foreground { background-color: var(--wa-primary-foreground); }
+      .text-primary-foreground { color: var(--wa-primary-foreground); }
+      .border-primary-foreground { border-color: var(--wa-primary-foreground); }
+      .ring-primary-foreground { --tw-ring-color: var(--wa-primary-foreground); }
+      .bg-muted { background-color: var(--wa-muted); }
+      .text-muted { color: var(--wa-muted); }
+      .border-muted { border-color: var(--wa-muted); }
+      .ring-muted { --tw-ring-color: var(--wa-muted); }
+      .bg-muted-foreground { background-color: var(--wa-muted-foreground); }
+      .text-muted-foreground { color: var(--wa-muted-foreground); }
+      .border-muted-foreground { border-color: var(--wa-muted-foreground); }
+      .ring-muted-foreground { --tw-ring-color: var(--wa-muted-foreground); }
+      .bg-border { background-color: var(--wa-border); }
+      .text-border { color: var(--wa-border); }
+      .border-border { border-color: var(--wa-border); }
+      .ring-border { --tw-ring-color: var(--wa-border); }
+      .bg-input { background-color: var(--wa-input); }
+      .text-input { color: var(--wa-input); }
+      .border-input { border-color: var(--wa-input); }
+      .ring-input { --tw-ring-color: var(--wa-input); }
+      .bg-ring { background-color: var(--wa-ring); }
+      .text-ring { color: var(--wa-ring); }
+      .border-ring { border-color: var(--wa-ring); }
+      .ring-ring { --tw-ring-color: var(--wa-ring); }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased">
+    <main>
+      <div class="workspace">
+        <!-- ===================== Column 1: 项目栏 ===================== -->
+        <aside class="project-sidebar" data-dom-id="project-sidebar">
+          <div class="sidebar-top">
+            <button class="wa-btn wa-btn-secondary new-project-btn" type="button">
+              <i data-lucide="plus"></i>
+              <span>新建项目</span>
+            </button>
+          </div>
+          <div class="project-list">
+            <div class="project-item active">
+              <div class="project-name">破晓纪元</div>
+              <div class="project-meta wa-text-xs wa-muted">更新于2h前</div>
+            </div>
+            <div class="project-item">
+              <div class="project-name">星尘编年</div>
+              <div class="project-meta wa-text-xs wa-muted">更新于昨天</div>
+            </div>
+            <div class="project-item">
+              <div class="project-name">深蓝孤舟</div>
+              <div class="project-meta wa-text-xs wa-muted">3天前</div>
+            </div>
+          </div>
+          <div class="sidebar-bottom">
+            <button class="wa-btn wa-btn-ghost settings-btn" type="button" data-dom-id="settings-link-btn">
+              <i data-lucide="settings"></i>
+              <span>设置</span>
+            </button>
+          </div>
+        </aside>
+
+        <!-- ===================== Column 2: 对话区 ===================== -->
+        <section class="chat-area">
+          <!-- A. Top bar -->
+          <header class="chat-topbar" data-dom-id="chat-topbar">
+            <div class="topbar-left">
+              <button class="wa-icon-btn mobile-menu-btn" type="button" aria-label="菜单">
+                <i data-lucide="menu"></i>
+              </button>
+              <div class="topbar-title-group">
+                <h1 class="topbar-title">破晓纪元</h1>
+                <i data-lucide="chevron-down" class="title-caret"></i>
+              </div>
+            </div>
+            <div class="topbar-right">
+              <button class="wa-icon-btn" id="search-btn" data-dom-id="search-btn" type="button" aria-label="搜索">
+                <i data-lucide="search"></i>
+              </button>
+              <button class="wa-icon-btn" id="theme-toggle" type="button" aria-label="切换主题">
+                <i data-lucide="sun" class="theme-icon icon-sun"></i>
+                <i data-lucide="moon" class="theme-icon icon-moon"></i>
+              </button>
+              <button class="wa-btn wa-btn-secondary draft-mode-btn" data-dom-id="draft-mode-btn" type="button">
+                <i data-lucide="file-text"></i>
+                <span>试写作</span>
+              </button>
+            </div>
+          </header>
+
+          <!-- B. Message list -->
+          <div class="message-list" data-dom-id="message-list">
+            <!-- 1. User message -->
+            <div class="user-msg wa-anim-fade-up">
+              <div class="msg-header wa-text-xs wa-muted">用户 · 2分钟前</div>
+              <div class="msg-body wa-text-base">我想加入"记忆碎片"的概念——某些角色会突然获得不属于自己记忆的片段，这些碎片指向一个被遗忘的远古文明。你觉得这个设定和现有的源力体系怎么融合？</div>
+            </div>
+
+            <!-- 2. AI Narrator message -->
+            <div class="ai-msg wa-anim-fade-up" data-dom-id="ai-msg-narrator">
+              <div class="msg-header wa-text-xs wa-muted">
+                <i data-lucide="bot"></i>
+                <span>旁白 · 1分钟前</span>
+              </div>
+              <div class="msg-body wa-text-base">这是一个很有潜力的设定。让我帮你梳理一下与现有世界观的协调点——记忆碎片可以作为源力衰退的副产品：当源力潮汐减弱，某些敏感的个体会接收到沉积在源力场中的远古记忆。这既解释了碎片的来源，又和你设定的"第一次衰退"时间线呼应。</div>
+
+              <!-- Reference card -->
+              <div class="ref-card">
+                <div class="ref-card-title">
+                  <i data-lucide="link-2"></i>
+                  <span>参考了 2 条历史对话</span>
+                </div>
+                <div class="ref-item">
+                  <span class="ref-index">1.</span>
+                  <span>源力：弥漫于天地间的以太能量，第三纪元后逐渐衰减…</span>
+                </div>
+                <div class="ref-item">
+                  <span class="ref-index">2.</span>
+                  <span>核心冲突：衰退时代各方势力争夺残余源力…</span>
+                </div>
+              </div>
+
+              <!-- Suggestion bubbles -->
+              <div class="suggestion-row">
+                <button class="wa-pill" type="button">详细说说精神条件</button>
+                <button class="wa-pill" type="button">问问沈墨白的感受</button>
+                <button class="wa-pill" type="button">反例风险？</button>
+              </div>
+
+              <!-- Hover actions -->
+              <div class="hover-actions">
+                <button class="wa-icon-btn" type="button" aria-label="收藏"><i data-lucide="bookmark"></i></button>
+                <button class="wa-icon-btn" type="button" aria-label="复制"><i data-lucide="copy"></i></button>
+                <button class="wa-icon-btn" type="button" aria-label="重新生成"><i data-lucide="refresh-cw"></i></button>
+              </div>
+
+              <!-- AI disclaimer -->
+              <div class="ai-disclaimer">AI 生成内容仅供参考</div>
+            </div>
+
+            <!-- 3. AI Character message -->
+            <div class="ai-msg character wa-anim-fade-up" data-dom-id="ai-msg-character">
+              <div class="msg-header">
+                <div class="char-avatar">沈</div>
+                <span class="wa-text-xs">沈墨白 · 刚刚</span>
+              </div>
+              <div class="msg-body wa-text-base">那种感觉……像是有人在你的脑海里翻开了一本被水浸泡过的旧书。字迹模糊，但你分明认得那是你的笔迹——可你从未写过那些话。每次碎片涌来，我都会失去一小段属于自己的时间。</div>
+
+              <div class="hover-actions">
+                <button class="wa-icon-btn" type="button" aria-label="收藏"><i data-lucide="bookmark"></i></button>
+                <button class="wa-icon-btn" type="button" aria-label="复制"><i data-lucide="copy"></i></button>
+                <button class="wa-icon-btn" type="button" aria-label="重新生成"><i data-lucide="refresh-cw"></i></button>
+              </div>
+
+              <div class="ai-disclaimer">AI 生成内容仅供参考</div>
+            </div>
+
+            <!-- 4. Typing indicator -->
+            <div class="typing-indicator wa-anim-fade-in" data-dom-id="typing-indicator">
+              <div class="typing-header wa-text-xs wa-muted">
+                <i data-lucide="bot"></i>
+                <span>旁白 · 输入中</span>
+              </div>
+              <div class="typing-dots">
+                <span class="wa-typing-dot"></span>
+                <span class="wa-typing-dot"></span>
+                <span class="wa-typing-dot"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- C. Input area -->
+          <div class="chat-input-area">
+            <div class="input-wrapper">
+              <textarea
+                class="chat-input"
+                data-dom-id="chat-input"
+                placeholder="有什么想聊的？你可以直接问世界观问题，也可以 @角色 让它以人物身份回应"
+                rows="1"></textarea>
+              <button class="wa-btn wa-btn-primary chat-send-btn" data-dom-id="chat-send-btn" type="button" aria-label="发送">
+                <i data-lucide="send"></i>
+              </button>
+            </div>
+            <div class="input-hint wa-text-xs wa-muted">Enter 发送 · Shift+Enter 换行</div>
+          </div>
+        </section>
+
+        <!-- ===================== Column 3: 图标侧栏 ===================== -->
+        <nav class="icon-sidebar" data-dom-id="icon-sidebar" aria-label="内容导航">
+          <button class="icon-btn-sidebar active" data-tab="world" type="button" title="世界观" aria-label="世界观">
+            <i data-lucide="globe"></i>
+          </button>
+          <button class="icon-btn-sidebar" data-tab="characters" type="button" title="人物" aria-label="人物">
+            <i data-lucide="users"></i>
+          </button>
+          <button class="icon-btn-sidebar" data-tab="timeline" type="button" title="时间线" aria-label="时间线">
+            <i data-lucide="clock"></i>
+          </button>
+          <button class="icon-btn-sidebar" data-tab="outline" type="button" title="大纲" aria-label="大纲">
+            <i data-lucide="list-checks"></i>
+          </button>
+          <button class="icon-btn-sidebar" data-tab="excerpts" type="button" title="摘录" aria-label="摘录">
+            <i data-lucide="bookmark"></i>
+          </button>
+          <button class="icon-btn-sidebar" data-tab="prompts" type="button" title="提示词" aria-label="提示词">
+            <i data-lucide="sparkles"></i>
+          </button>
+          <div class="sidebar-divider"></div>
+          <div class="sidebar-spacer"></div>
+          <button class="icon-btn-sidebar ai-toggle active" data-dom-id="ai-toggle-btn" type="button" title="AI 助手" aria-label="AI 助手">
+            <i data-lucide="bot"></i>
+            <span class="ai-toggle-dot active"></span>
+          </button>
+        </nav>
+
+        <!-- ===================== Column 4: 内容面板 ===================== -->
+        <aside class="content-panel" data-dom-id="content-panel">
+          <header class="panel-header">
+            <div class="panel-header-left">
+              <i data-lucide="globe" class="panel-header-icon"></i>
+              <h2 class="panel-title">世界观</h2>
+            </div>
+            <button class="wa-icon-btn" type="button" aria-label="编辑">
+              <i data-lucide="pencil"></i>
+            </button>
+          </header>
+          <div class="panel-content">
+            <div class="panel-meta wa-text-xs wa-muted">最后编辑 · 2分钟前</div>
+
+            <div class="worldview-section">
+              <h3>源力体系</h3>
+              <p>源力是弥漫于天地间的以太能量，第三纪元后逐渐衰减。源力潮汐的涨落决定了文明的兴衰。</p>
+            </div>
+
+            <div class="worldview-section">
+              <h3>核心冲突</h3>
+              <p>衰退时代，各方势力争夺残余源力。记忆碎片作为源力衰退的副产品开始出现——某些敏感个体接收到沉积在源力场中的远古记忆。</p>
+            </div>
+
+            <div class="worldview-section">
+              <h3>记忆碎片</h3>
+              <p>不属于 carriers 自身记忆的片段，指向被遗忘的远古文明。触发条件与源力敏感度相关。</p>
+            </div>
+
+            <div class="panel-tags">
+              <span class="wa-tag" style="background:var(--wa-tag-setting-bg);color:var(--wa-tag-setting-fg)">设定</span>
+              <span class="wa-tag" style="background:var(--wa-tag-gold-bg);color:var(--wa-tag-gold-fg)">核心</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- ===================== Mobile bottom tab bar ===================== -->
+      <nav class="mobile-tab-bar" aria-label="底部导航">
+        <button class="active" type="button"><i data-lucide="message-square"></i><span>对话</span></button>
+        <button type="button"><i data-lucide="globe"></i><span>世界观</span></button>
+        <button type="button"><i data-lucide="users"></i><span>人物</span></button>
+        <button type="button"><i data-lucide="clock"></i><span>时间线</span></button>
+        <button type="button"><i data-lucide="bookmark"></i><span>摘录</span></button>
+      </nav>
+    </main>
+
+    <style>
+      /* ---------- Lucide icon sizing helpers ---------- */
+      .lucide { display: inline-block; vertical-align: middle; flex-shrink: 0; }
+      .wa-icon-btn .lucide { width: 18px; height: 18px; }
+      .wa-btn .lucide { width: 16px; height: 16px; }
+      .msg-header .lucide { width: 14px; height: 14px; }
+      .ref-card-title .lucide { width: 14px; height: 14px; }
+      .hover-actions .lucide { width: 14px; height: 14px; }
+      .icon-btn-sidebar .lucide { width: 18px; height: 18px; }
+      .typing-header .lucide { width: 14px; height: 14px; }
+      .mobile-tab-bar .lucide { width: 20px; height: 20px; }
+      .panel-header-icon { width: 16px; height: 16px; color: var(--wa-primary); }
+      .title-caret { width: 16px; height: 16px; color: var(--wa-muted-foreground); }
+
+      /* ---------- Layout shell ---------- */
+      main { display: flex; flex-direction: column; height: 100vh; height: 100dvh; overflow: hidden; }
+      .workspace { display: flex; flex: 1 1 0%; overflow: hidden; min-height: 0; }
+
+      /* ---------- Column 1: Project sidebar ---------- */
+      .project-sidebar {
+        width: 200px; flex-shrink: 0;
+        background: var(--wa-sidebar-bg);
+        border-right: 1px solid var(--wa-border);
+        display: flex; flex-direction: column;
+      }
+      .sidebar-top { padding: 12px; border-bottom: 1px solid var(--wa-border); }
+      .new-project-btn { width: 100%; }
+      .project-list { flex: 1; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 4px; }
+      .project-item {
+        padding: 12px; border-radius: var(--wa-radius-small);
+        cursor: pointer; transition: background 150ms ease, border-color 150ms ease;
+        border-left: 3px solid transparent;
+      }
+      .project-item:hover { background: var(--wa-muted); }
+      .project-item.active { border-left: 3px solid var(--wa-primary); background: var(--wa-primary-50); }
+      .project-name { font-size: 14px; font-weight: 600; color: var(--wa-muted-foreground); }
+      .project-item.active .project-name, .project-item:hover .project-name { color: var(--wa-foreground); font-weight: 700; }
+      .project-meta { margin-top: 2px; }
+      .sidebar-bottom { padding: 12px; border-top: 1px solid var(--wa-border); }
+      .settings-btn { width: 100%; }
+
+      /* ---------- Column 2: Chat area ---------- */
+      .chat-area { flex: 1 1 0%; min-width: 360px; display: flex; flex-direction: column; min-height: 0; }
+      .chat-topbar {
+        height: 52px; flex-shrink: 0;
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 0 16px; border-bottom: 1px solid var(--wa-border);
+        background: var(--wa-glass-bg);
+        backdrop-filter: blur(12px) saturate(150%);
+        -webkit-backdrop-filter: blur(12px) saturate(150%);
+      }
+      .topbar-left { display: flex; align-items: center; gap: 8px; }
+      .topbar-title-group { display: flex; align-items: center; gap: 4px; }
+      .topbar-title { font-size: 16px; font-weight: 700; }
+      .topbar-right { display: flex; align-items: center; gap: 8px; }
+      .mobile-menu-btn { display: none; }
+
+      .message-list { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+      .user-msg {
+        max-width: 70%; margin-left: auto;
+        background: var(--wa-user-bubble);
+        border-radius: 12px 12px 4px 12px;
+        padding: 12px 16px;
+      }
+      .ai-msg {
+        max-width: 70%;
+        background: var(--wa-card-solid);
+        border: 1px solid var(--wa-border);
+        border-radius: 12px 12px 12px 4px;
+        padding: 16px; position: relative;
+      }
+      .ai-msg.character { border-left: 3px solid var(--wa-primary); }
+      .msg-header { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+      .msg-body { color: var(--wa-foreground); word-break: break-word; }
+
+      .ref-card { background: var(--wa-muted); border-radius: var(--wa-radius-small); padding: 12px; margin: 12px 0 0; }
+      .ref-card-title { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--wa-muted-foreground); margin-bottom: 6px; }
+      .ref-item { display: flex; gap: 6px; font-size: 12px; color: var(--wa-foreground); padding: 8px 0; border-bottom: 1px solid var(--wa-border); line-height: 1.5; }
+      .ref-item:last-child { border-bottom: none; padding-bottom: 0; }
+      .ref-index { color: var(--wa-primary); font-weight: 700; flex-shrink: 0; }
+
+      .suggestion-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+      .hover-actions { display: flex; gap: 4px; opacity: 0; transition: opacity 150ms ease; margin-top: 10px; }
+      .hover-actions .wa-icon-btn { width: 28px; height: 28px; }
+      .ai-msg:hover .hover-actions { opacity: 1; }
+
+      .ai-disclaimer { font-size: 10px; color: var(--wa-muted-foreground); text-align: right; margin-top: 8px; }
+
+      .char-avatar {
+        width: 32px; height: 32px; border-radius: 50%;
+        background: var(--wa-primary); color: var(--wa-primary-foreground);
+        display: flex; align-items: center; justify-content: center;
+        font-size: 14px; font-weight: 700; flex-shrink: 0;
+      }
+
+      .typing-indicator {
+        max-width: 70%; display: inline-flex; align-items: center; gap: 10px;
+        padding: 12px 16px; background: var(--wa-card-solid);
+        border: 1px solid var(--wa-border); border-radius: 12px 12px 12px 4px;
+        align-self: flex-start;
+      }
+      .typing-header { display: flex; align-items: center; gap: 6px; }
+      .typing-dots { display: flex; align-items: center; }
+
+      /* ---------- Input area ---------- */
+      .chat-input-area { flex-shrink: 0; padding: 12px 16px; border-top: 1px solid var(--wa-border); background: var(--wa-background); }
+      .input-wrapper {
+        display: flex; align-items: flex-end; gap: 8px;
+        background: var(--wa-card-solid); border: 1px solid var(--wa-border);
+        border-radius: 12px; padding: 6px 6px 6px 14px;
+        transition: border-color 150ms ease, box-shadow 150ms ease;
+      }
+      .input-wrapper:focus-within { border-color: var(--wa-primary); box-shadow: 0 0 0 3px rgba(59,130,252,0.15); }
+      .chat-input {
+        flex: 1; border: none; background: transparent; padding: 6px 0;
+        min-height: 28px; max-height: 120px; resize: none;
+        color: var(--wa-foreground); font-size: 14px; font-family: inherit; line-height: 1.6;
+      }
+      .chat-input::placeholder { color: var(--wa-neutral-400); }
+      .chat-input:focus { outline: none; box-shadow: none; border: none; }
+      .chat-send-btn { width: 36px; height: 36px; padding: 0; flex-shrink: 0; }
+      .input-hint { margin-top: 6px; text-align: right; }
+
+      /* ---------- Column 3: Icon sidebar ---------- */
+      .icon-sidebar {
+        width: 48px; flex-shrink: 0;
+        background: var(--wa-sidebar-bg);
+        border-left: 1px solid var(--wa-border);
+        display: flex; flex-direction: column; align-items: center;
+        padding: 8px 0; gap: 4px;
+      }
+      .icon-btn-sidebar {
+        width: 38px; height: 38px; border: none; border-radius: var(--wa-radius-small);
+        background: transparent; color: var(--wa-muted-foreground);
+        display: flex; align-items: center; justify-content: center;
+        cursor: pointer; transition: background 150ms ease, color 150ms ease; position: relative;
+      }
+      .icon-btn-sidebar:hover { background: var(--wa-muted); color: var(--wa-foreground); }
+      .icon-btn-sidebar.active { background: var(--wa-primary-50); color: var(--wa-primary); }
+      .sidebar-divider { width: 24px; height: 1px; background: var(--wa-border); margin: 4px 0; }
+      .sidebar-spacer { flex: 1; }
+      .ai-toggle-dot {
+        position: absolute; bottom: 5px; right: 5px;
+        width: 8px; height: 8px; border-radius: 50%;
+        background: var(--wa-border-strong);
+        border: 2px solid var(--wa-sidebar-bg);
+      }
+      .ai-toggle-dot.active { background: var(--state-success); }
+
+      /* ---------- Column 4: Content panel ---------- */
+      .content-panel {
+        width: 360px; flex-shrink: 0;
+        border-left: 1px solid var(--wa-border);
+        display: flex; flex-direction: column; overflow: hidden;
+        background: var(--wa-background);
+      }
+      .panel-header {
+        height: 52px; flex-shrink: 0;
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 0 16px; border-bottom: 1px solid var(--wa-border);
+        background: var(--wa-glass-bg);
+        backdrop-filter: blur(12px) saturate(150%);
+        -webkit-backdrop-filter: blur(12px) saturate(150%);
+      }
+      .panel-header-left { display: flex; align-items: center; gap: 8px; }
+      .panel-title { font-size: 16px; font-weight: 700; }
+      .panel-content { flex: 1; overflow-y: auto; padding: 16px; }
+      .panel-meta { margin-bottom: 16px; }
+      .worldview-section { margin-bottom: 20px; }
+      .worldview-section h3 {
+        font-size: 13px; font-weight: 700; margin-bottom: 8px;
+        color: var(--wa-primary); text-transform: uppercase; letter-spacing: 0.04em;
+      }
+      .worldview-section p { font-size: 13px; line-height: 1.7; color: var(--wa-foreground); }
+      .panel-tags { display: flex; gap: 6px; margin-top: 8px; }
+
+      /* ---------- Theme toggle icon visibility ---------- */
+      .icon-moon { display: none; }
+      html.dark .icon-sun { display: none; }
+      html.dark .icon-moon { display: inline-block; }
+
+      /* ---------- Mobile tab bar ---------- */
+      .mobile-tab-bar { display: none; }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 1279px) {
+        .project-sidebar { width: 180px; }
+        .content-panel { width: 320px; }
+      }
+      @media (max-width: 1023px) {
+        .project-sidebar { display: none; }
+        .icon-sidebar { display: none; }
+        .chat-area { min-width: 0; }
+        .mobile-menu-btn { display: inline-flex; }
+      }
+      @media (max-width: 767px) {
+        .content-panel { display: none; }
+        .chat-area { min-width: 0; }
+        .user-msg, .ai-msg, .typing-indicator { max-width: 88%; }
+        .draft-mode-btn span { display: none; }
+        .draft-mode-btn { width: 38px; height: 38px; padding: 0; }
+        .mobile-tab-bar {
+          display: flex; height: 56px; flex-shrink: 0;
+          border-top: 1px solid var(--wa-border); background: var(--wa-background);
+        }
+        .mobile-tab-bar button {
+          flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+          gap: 2px; border: none; background: transparent;
+          color: var(--wa-muted-foreground); font-size: 10px; padding: 4px 0;
+          transition: color 150ms ease;
+        }
+        .mobile-tab-bar button.active { color: var(--wa-primary); }
+      }
+    </style>
+
+    <script>
+      (function () {
+        var html = document.documentElement;
+
+        /* ---------- Theme toggle ---------- */
+        var themeToggle = document.getElementById('theme-toggle');
+        if (themeToggle) {
+          themeToggle.addEventListener('click', function () {
+            if (html.classList.contains('dark')) {
+              html.classList.remove('dark');
+              html.classList.add('light');
+            } else {
+              html.classList.remove('light');
+              html.classList.add('dark');
+            }
+          });
+        }
+
+        /* ---------- Textarea auto-grow ---------- */
+        var chatInput = document.querySelector('[data-dom-id="chat-input"]');
+        var sendBtn = document.querySelector('[data-dom-id="chat-send-btn"]');
+        var messageList = document.querySelector('.message-list');
+
+        function autoGrow(el) {
+          el.style.height = 'auto';
+          el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+        }
+        if (chatInput) {
+          chatInput.addEventListener('input', function () { autoGrow(chatInput); });
+        }
+
+        /* ---------- Send message ---------- */
+        function sendMessage() {
+          if (!chatInput || !messageList) return;
+          var text = chatInput.value.trim();
+          if (!text) return;
+          var msg = document.createElement('div');
+          msg.className = 'user-msg wa-anim-fade-up';
+          var head = document.createElement('div');
+          head.className = 'msg-header wa-text-xs wa-muted';
+          head.textContent = '用户 · 刚刚';
+          var body = document.createElement('div');
+          body.className = 'msg-body wa-text-base';
+          body.textContent = text;
+          msg.appendChild(head);
+          msg.appendChild(body);
+          messageList.appendChild(msg);
+          chatInput.value = '';
+          autoGrow(chatInput);
+          messageList.scrollTop = messageList.scrollHeight;
+        }
+        if (sendBtn) sendBtn.addEventListener('click', sendMessage);
+        if (chatInput) {
+          chatInput.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+              e.preventDefault();
+              sendMessage();
+            }
+          });
+        }
+
+        /* ---------- Icon sidebar tab switching (visual only) ---------- */
+        var tabBtns = document.querySelectorAll('.icon-btn-sidebar[data-tab]');
+        tabBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            tabBtns.forEach(function (b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+          });
+        });
+
+        /* ---------- Mobile tab bar switching ---------- */
+        var mobileTabs = document.querySelectorAll('.mobile-tab-bar button');
+        mobileTabs.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            mobileTabs.forEach(function (b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+          });
+        });
+
+        /* ---------- AI toggle ---------- */
+        var aiToggle = document.querySelector('[data-dom-id="ai-toggle-btn"]');
+        if (aiToggle) {
+          aiToggle.addEventListener('click', function () {
+            var dot = aiToggle.querySelector('.ai-toggle-dot');
+            if (dot) dot.classList.toggle('active');
+            aiToggle.classList.toggle('active');
+          });
+        }
+
+        /* ---------- Project list switching ---------- */
+        var projects = document.querySelectorAll('.project-item');
+        projects.forEach(function (p) {
+          p.addEventListener('click', function () {
+            projects.forEach(function (x) { x.classList.remove('active'); });
+            p.classList.add('active');
+          });
+        });
+      })();
+    </script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

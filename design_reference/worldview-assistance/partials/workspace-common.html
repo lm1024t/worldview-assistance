@@ -1,0 +1,38 @@
+<!-- Workspace Common Shell: shared regions for workspace-chat and workspace-draft -->
+<!-- This fragment defines the common workspace layout consumed by both workspace pages -->
+<!-- Both pages share: project sidebar, top bar, right panels (worldview/character/excerpt/timeline/outline), resize handles -->
+<!-- Only the center region differs: chat(60%) vs draft-editor(30%)+chat(30%) -->
+
+<!-- SLOT: centerRegion -->
+
+<!-- Workspace shell layout:
+<div class="flex h-screen app-bg overflow-hidden">
+  <!-- Project Sidebar (5-8%) -->
+  <aside class="w-[5%] min-w-[56px] max-w-[120px] flex flex-col border-r border-border bg-card/50">
+    ...project list...
+  </aside>
+
+  <!-- Main Content Area -->
+  <div class="flex-1 flex">
+    <!-- SLOT: centerRegion -->
+    <!-- workspace-chat: <div class="w-[60%]">chat region</div> -->
+    <!-- workspace-draft: <div class="w-[30%]">draft editor</div> + <div class="w-[30%]">compact chat</div> -->
+
+    <!-- Resize handle -->
+    <div class="w-1 resize-handle cursor-col-resize"></div>
+
+    <!-- Worldview + Character + Excerpt (25%) -->
+    <aside class="w-[25%] flex flex-col">
+      ...worldview panel, character panel, excerpt panel...
+    </aside>
+
+    <!-- Resize handle -->
+    <div class="w-1 resize-handle cursor-col-resize"></div>
+
+    <!-- Timeline + Outline (15%) -->
+    <aside class="w-[15%] flex flex-col">
+      ...timeline panel, outline panel...
+    </aside>
+  </div>
+</div>
+-->

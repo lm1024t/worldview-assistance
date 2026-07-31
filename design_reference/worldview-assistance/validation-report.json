@@ -1,0 +1,111 @@
+{
+  "success": true,
+  "outcome": "passed",
+  "repairable": true,
+  "terminalViolations": [],
+  "terminalBlockingSummary": null,
+  "skillProvenance": {
+    "name": "solo-design",
+    "version": "2026.07.22.00.00.00",
+    "version_source": "skill-release-manifest.json",
+    "runtime_skill_dir": null,
+    "recorded_at": null,
+    "expected_version": "2026.07.22.00.00.00",
+    "status": "matched",
+    "read_status": "loaded"
+  },
+  "operatingMode": "free-explore",
+  "renderBlockingErrorCount": 0,
+  "softWarningCount": 7,
+  "renderBlockingErrors": [],
+  "errorSignatures": [],
+  "softWarnings": [
+    "[repair-ledger] validationRepairLedger[0].repairActions[0].preEditFileHashes[] is missing (legacy optional evidence)",
+    "[repair-ledger] validationRepairLedger[0].repairActions[0].postEditFileHashes[] is missing (legacy optional evidence)",
+    "[html-quality] login.html: Tailwind named color utilities are forbidden (bg-neutral-50, text-neutral-50, border-neutral-50, ring-neutral-50, bg-neutral-100, text-neutral-100, border-neutral-100, ring-neutral-100). Use brand CSS variables instead.",
+    "[html-quality] onboarding.html: Tailwind named color utilities are forbidden (bg-neutral-50, text-neutral-50, border-neutral-50, ring-neutral-50, bg-neutral-100, text-neutral-100, border-neutral-100, ring-neutral-100). Use brand CSS variables instead.",
+    "[html-quality] settings.html: Tailwind named color utilities are forbidden (bg-neutral-50, text-neutral-50, border-neutral-50, ring-neutral-50, bg-neutral-100, text-neutral-100, border-neutral-100, ring-neutral-100). Use brand CSS variables instead.",
+    "[html-quality] workspace-chat.html: Tailwind named color utilities are forbidden (bg-neutral-50, text-neutral-50, border-neutral-50, ring-neutral-50, bg-neutral-100, text-neutral-100, border-neutral-100, ring-neutral-100). Use brand CSS variables instead.",
+    "[html-quality] workspace-draft.html: Tailwind named color utilities are forbidden (bg-neutral-50, text-neutral-50, border-neutral-50, ring-neutral-50, bg-neutral-100, text-neutral-100, border-neutral-100, ring-neutral-100). Use brand CSS variables instead."
+  ],
+  "repairPlanHints": [],
+  "repairActionTable": [],
+  "errorCount": 0,
+  "warningCount": 7,
+  "errors": [],
+  "warnings": [
+    "[repair-ledger] validationRepairLedger[0].repairActions[0].preEditFileHashes[] is missing (legacy optional evidence)",
+    "[repair-ledger] validationRepairLedger[0].repairActions[0].postEditFileHashes[] is missing (legacy optional evidence)",
+    "[html-quality] login.html: Tailwind named color utilities are forbidden (bg-neutral-50, text-neutral-50, border-neutral-50, ring-neutral-50, bg-neutral-100, text-neutral-100, border-neutral-100, ring-neutral-100). Use brand CSS variables instead.",
+    "[html-quality] onboarding.html: Tailwind named color utilities are forbidden (bg-neutral-50, text-neutral-50, border-neutral-50, ring-neutral-50, bg-neutral-100, text-neutral-100, border-neutral-100, ring-neutral-100). Use brand CSS variables instead.",
+    "[html-quality] settings.html: Tailwind named color utilities are forbidden (bg-neutral-50, text-neutral-50, border-neutral-50, ring-neutral-50, bg-neutral-100, text-neutral-100, border-neutral-100, ring-neutral-100). Use brand CSS variables instead.",
+    "[html-quality] workspace-chat.html: Tailwind named color utilities are forbidden (bg-neutral-50, text-neutral-50, border-neutral-50, ring-neutral-50, bg-neutral-100, text-neutral-100, border-neutral-100, ring-neutral-100). Use brand CSS variables instead.",
+    "[html-quality] workspace-draft.html: Tailwind named color utilities are forbidden (bg-neutral-50, text-neutral-50, border-neutral-50, ring-neutral-50, bg-neutral-100, text-neutral-100, border-neutral-100, ring-neutral-100). Use brand CSS variables instead."
+  ],
+  "validationRunDisciplineStatus": {
+    "declared": true,
+    "restoreMode": false,
+    "maxFullValidationRuns": 2,
+    "validationHistoryCount": 2,
+    "repairLedgerCount": 1,
+    "softWarningsTriggerRepair": false,
+    "terminalState": null,
+    "nextAction": null,
+    "violations": [],
+    "success": true
+  },
+  "terminalState": null,
+  "nextCheck": {
+    "type": "finish-readiness",
+    "command": "node '/data/user/builtin/design/default/skills/solo-design/shared-runtime/deterministic-tooling/validate-finish-readiness.mjs' '/workspace/worldview-assistance' --check=all",
+    "fullValidationAllowed": false,
+    "reason": "workspace validation passed; run complete finish readiness before final delivery"
+  },
+  "repairBatch": [],
+  "repairContextPacket": {
+    "schema_version": "1.0",
+    "purpose": "small-context repair packet; read this before full validation-report.json",
+    "success": true,
+    "terminalState": null,
+    "skillProvenance": {
+      "name": "solo-design",
+      "version": "2026.07.22.00.00.00",
+      "version_source": "skill-release-manifest.json",
+      "runtime_skill_dir": null,
+      "recorded_at": null,
+      "expected_version": "2026.07.22.00.00.00",
+      "status": "matched",
+      "read_status": "loaded"
+    },
+    "renderBlockingErrorCount": 0,
+    "softWarningCount": 7,
+    "renderBlockingErrors": [],
+    "repairActionTable": [],
+    "nextCheck": {
+      "type": "finish-readiness",
+      "command": "node '/data/user/builtin/design/default/skills/solo-design/shared-runtime/deterministic-tooling/validate-finish-readiness.mjs' '/workspace/worldview-assistance' --check=all",
+      "fullValidationAllowed": false,
+      "reason": "workspace validation passed; run complete finish readiness before final delivery"
+    },
+    "forbidden": [
+      "do not read validator source",
+      "do not rerun full validation when nextCheck.fullValidationAllowed=false",
+      "do not start preview/browser unless user explicitly asks",
+      "do not hand-edit repair ledger fields"
+    ]
+  },
+  "projectFileHashes": {
+    "worldview-assistance.design": "0fe358a1a61f8dd198f694a05140ee1c48ccc153d3856569a5cee406b9be71ad",
+    "colors_and_type.css": "127e5d52fe5b78da5a0cc90471affff34111cda630178c642018c6c57507918c",
+    "runtime-orchestration-summary.json": "b0424f9fc7ec732c5ed9be3b149b1756298d399152f1c0c8acf3eb4773ac1baa",
+    "pages/login.html": "8eab62b484b3aab265d5c16adda4d24de6c7c90165b1797fb1edde55b9687213",
+    "pages/onboarding.html": "eb249ed814cfb96cd6338d35db8c526d6fe18a457c66f70578f1161d866793ef",
+    "pages/settings.html": "04195bb2b3157e9f3aed77e13983bb0591136081d8c2e4bb9885ad56f38f8faf",
+    "pages/workspace-chat.html": "08f898fd00316a258e0ebfe939e1112c4a2fe794cdbeb9371a6888b733157926",
+    "pages/workspace-draft.html": "4623ca89e0ab1fcea51d459df099914dad54313ded4f8757ffeb0a36dcf4c50d"
+  },
+  "designDir": "/workspace/worldview-assistance",
+  "expectedPages": null,
+  "requireInteractions": null,
+  "checkedAt": "2026-07-28T14:37:22.133Z"
+}

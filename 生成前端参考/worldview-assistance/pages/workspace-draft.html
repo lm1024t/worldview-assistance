@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="zh" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>主工作台 · 试写作模式 · WorldviewAssistance</title>
+    <style id="theme-vars">
+/* ============================================================
+   WorldviewAssistance · Brand CSS
+   Prefix: wa
+   Theme: 浅蓝 / 黑 / 浅灰 / 白 · 玻璃拟态卡片
+   Modes: light / dark
+   ============================================================ */
+
+/* ---------- Design Tokens + Light Semantic Aliases ---------- */
+:root {
+  /* Primary scale (single brand hue: blue) */
+  --wa-primary-50:  #EFF6FF;
+  --wa-primary-100: #DBEAFE;
+  --wa-primary-200: #BFDBFE;
+  --wa-primary-300: #93C5FD;
+  --wa-primary-400: #60A5FA;
+  --wa-primary-500: #3B82FC;
+  --wa-primary-600: #2563EB;
+  --wa-primary-700: #1E40AF;
+  --wa-primary-800: #1E3A8A;
+  --wa-primary-900: #172554;
+
+  /* Neutral scale */
+  --wa-neutral-0:   #FFFFFF;
+  --wa-neutral-50:  #F9FAFB;
+  --wa-neutral-100: #F3F4F6;
+  --wa-neutral-200: #E5E7EB;
+  --wa-neutral-300: #D1D5DB;
+  --wa-neutral-400: #9CA3AF;
+  --wa-neutral-500: #6B7280;
+  --wa-neutral-600: #4B5563;
+  --wa-neutral-700: #374151;
+  --wa-neutral-800: #1F2937;
+  --wa-neutral-900: #1A1A2E;
+
+  /* Semantic state colors (status only) */
+  --state-success: #10B981;
+  --state-warning: #F59E0B;
+  --state-error:   #EF4444;
+  --state-info:    #3B82FC;
+
+  /* Radius scale (restrained) */
+  --wa-radius-small: 8px;
+  --wa-radius-medium: 12px;
+  --wa-radius-large: 16px;
+  --wa-radius-full: 9999px;
+
+  /* Typography */
+  --wa-font-sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    sans-serif;
+  --wa-font-mono: "JetBrains Mono", "SFMono-Regular", "Consolas", monospace;
+
+  /* ---- Light-mode semantic aliases (defaults) ---- */
+  --wa-background: #FFFFFF;
+  --wa-foreground: #1A1A2E;
+
+  --wa-card: rgba(255, 255, 255, 0.72);
+  --wa-card-solid: #FFFFFF;
+  --wa-card-foreground: #1A1A2E;
+
+  --wa-popover: #FFFFFF;
+  --wa-popover-foreground: #1A1A2E;
+
+  --wa-primary: #3B82FC;
+  --wa-primary-foreground: #FFFFFF;
+
+  --wa-muted: #F3F4F6;
+  --wa-muted-foreground: #6B7280;
+
+  --wa-border: #E5E7EB;
+  --wa-border-strong: #D1D5DB;
+  --wa-input: #E5E7EB;
+  --wa-ring: #3B82FC;
+
+  --wa-glass-bg: rgba(255, 255, 255, 0.7);
+  --wa-glass-border: rgba(255, 255, 255, 0.45);
+  --wa-scrim: rgba(0, 0, 0, 0.4);
+
+  --wa-sidebar-bg: rgba(249, 250, 251, 0.85);
+  --wa-user-bubble: #EFF6FF;
+
+  /* Excerpt tag category colors (spec-mandated) — light */
+  --wa-tag-setting-bg: #DBEAFE;  --wa-tag-setting-fg: #1E40AF;
+  --wa-tag-quote-bg:   #E9D5FF;  --wa-tag-quote-fg:   #6B21A8;
+  --wa-tag-gold-bg:    #FEF3C7;  --wa-tag-gold-fg:    #92400E;
+  --wa-tag-prompt-bg:  #FCE7F3;  --wa-tag-prompt-fg:  #9D174D;
+  --wa-tag-custom-bg:  #F3F4F6;  --wa-tag-custom-fg:  #4B5563;
+}
+
+/* explicit light class keeps parity if html.light is applied */
+html.light {
+  --wa-background: #FFFFFF;
+  --wa-foreground: #1A1A2E;
+  --wa-card: rgba(255, 255, 255, 0.72);
+  --wa-card-solid: #FFFFFF;
+  --wa-card-foreground: #1A1A2E;
+  --wa-popover: #FFFFFF;
+  --wa-popover-foreground: #1A1A2E;
+  --wa-primary: #3B82FC;
+  --wa-primary-foreground: #FFFFFF;
+  --wa-muted: #F3F4F6;
+  --wa-muted-foreground: #6B7280;
+  --wa-border: #E5E7EB;
+  --wa-border-strong: #D1D5DB;
+  --wa-input: #E5E7EB;
+  --wa-ring: #3B82FC;
+  --wa-glass-bg: rgba(255, 255, 255, 0.7);
+  --wa-glass-border: rgba(255, 255, 255, 0.45);
+  --wa-scrim: rgba(0, 0, 0, 0.4);
+  --wa-sidebar-bg: rgba(249, 250, 251, 0.85);
+  --wa-user-bubble: #EFF6FF;
+  --wa-neutral-0: #FFFFFF;
+}
+
+/* ---------- Dark Mode Semantic Aliases ---------- */
+html.dark {
+  --wa-background: #1A1A2E;
+  --wa-foreground: #E4E4EF;
+
+  --wa-card: rgba(30, 30, 50, 0.72);
+  --wa-card-solid: #1F1F35;
+  --wa-card-foreground: #E4E4EF;
+
+  --wa-popover: #232347;
+  --wa-popover-foreground: #E4E4EF;
+
+  --wa-primary: #5BA3FC;
+  --wa-primary-foreground: #0B1220;
+
+  --wa-muted: #2D2D44;
+  --wa-muted-foreground: #9CA3AF;
+
+  --wa-border: #2D2D44;
+  --wa-border-strong: #3D3D5C;
+  --wa-input: #2D2D44;
+  --wa-ring: #5BA3FC;
+
+  --wa-glass-bg: rgba(30, 30, 50, 0.7);
+  --wa-glass-border: rgba(255, 255, 255, 0.08);
+  --wa-scrim: rgba(0, 0, 0, 0.55);
+
+  --wa-sidebar-bg: rgba(26, 26, 46, 0.9);
+  --wa-user-bubble: rgba(91, 163, 252, 0.16);
+
+  --wa-neutral-0: #1F1F35;
+
+  --wa-tag-setting-bg: rgba(59,142,252,0.20);  --wa-tag-setting-fg: #93C5FD;
+  --wa-tag-quote-bg:   rgba(168,85,247,0.20);  --wa-tag-quote-fg:   #C4B5FD;
+  --wa-tag-gold-bg:    rgba(245,158,11,0.20);  --wa-tag-gold-fg:    #FCD34D;
+  --wa-tag-prompt-bg:  rgba(236,72,153,0.20);  --wa-tag-prompt-fg:  #F9A8D4;
+  --wa-tag-custom-bg:  rgba(107,114,128,0.20); --wa-tag-custom-fg:  #D1D5DB;
+}
+
+/* ============================================================
+   Base reset & typography
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--wa-font-sans);
+  background: var(--wa-background);
+  color: var(--wa-foreground);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+h1, h2, h3, h4, h5, h6 { margin: 0; font-weight: 700; line-height: 1.3; color: var(--wa-foreground); }
+p { margin: 0; }
+a { color: var(--wa-primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button { font-family: inherit; cursor: pointer; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+
+/* ---------- Typographic helpers ---------- */
+.wa-text-xs   { font-size: 10px; line-height: 1.5; }
+.wa-text-sm   { font-size: 12px; line-height: 1.5; }
+.wa-text-base { font-size: 14px; line-height: 1.6; }
+.wa-text-lg   { font-size: 16px; line-height: 1.5; }
+.wa-text-xl   { font-size: 18px; line-height: 1.4; }
+.wa-text-2xl  { font-size: 22px; line-height: 1.3; }
+.wa-text-3xl  { font-size: 28px; line-height: 1.25; }
+
+.wa-muted { color: var(--wa-muted-foreground); }
+.wa-mono  { font-family: var(--wa-font-mono); }
+
+/* ============================================================
+   Surfaces — glass & solid cards
+   ============================================================ */
+.wa-glass {
+  background: var(--wa-glass-bg);
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  border: 1px solid var(--wa-glass-border);
+  border-radius: var(--wa-radius-medium);
+}
+.wa-card {
+  background: var(--wa-card-solid);
+  border: 1px solid var(--wa-border);
+  border-radius: var(--wa-radius-small);
+}
+.wa-card-elevated {
+  background: var(--wa-card-solid);
+  border: 1px solid var(--wa-border);
+  border-radius: var(--wa-radius-medium);
+}
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+.wa-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 36px; padding: 0 16px;
+  border: none; border-radius: var(--wa-radius-small);
+  font-size: 14px; font-weight: 600; line-height: 1;
+  transition: background-color 150ms ease, color 150ms ease, opacity 150ms ease;
+  white-space: nowrap; user-select: none;
+}
+.wa-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.wa-btn-primary { background: var(--wa-primary); color: #FFFFFF; }
+.wa-btn-primary:hover:not(:disabled) { background: var(--wa-primary-600); }
+html.dark .wa-btn-primary { color: var(--wa-primary-foreground); }
+.wa-btn-secondary { background: transparent; color: var(--wa-foreground); border: 1px solid var(--wa-border); }
+.wa-btn-secondary:hover:not(:disabled) { background: var(--wa-muted); }
+.wa-btn-danger { background: var(--state-error); color: #FFFFFF; }
+.wa-btn-danger:hover:not(:disabled) { opacity: 0.9; }
+.wa-btn-ghost { background: transparent; color: var(--wa-muted-foreground); }
+.wa-btn-ghost:hover:not(:disabled) { background: var(--wa-muted); color: var(--wa-foreground); }
+
+.wa-icon-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 38px; height: 38px;
+  border: none; border-radius: var(--wa-radius-small);
+  background: transparent; color: var(--wa-muted-foreground);
+  transition: background-color 150ms ease, color 150ms ease;
+}
+.wa-icon-btn:hover { background: var(--wa-muted); color: var(--wa-foreground); }
+
+/* ============================================================
+   Inputs
+   ============================================================ */
+.wa-input,
+.wa-select,
+.wa-textarea {
+  width: 100%; height: 36px; padding: 8px 12px;
+  background: var(--wa-card-solid);
+  border: 1px solid var(--wa-border);
+  border-radius: var(--wa-radius-small);
+  color: var(--wa-foreground); font-size: 14px; font-family: inherit;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.wa-textarea { height: auto; min-height: 40px; max-height: 120px; resize: none; line-height: 1.6; }
+.wa-input::placeholder, .wa-textarea::placeholder { color: var(--wa-neutral-400); }
+.wa-input:focus, .wa-select:focus, .wa-textarea:focus {
+  outline: none; border-color: var(--wa-primary);
+  box-shadow: 0 0 0 3px rgba(59, 130, 252, 0.15);
+}
+
+/* ============================================================
+   Pills / tags / chips
+   ============================================================ */
+.wa-pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  height: 28px; padding: 0 12px;
+  border-radius: var(--wa-radius-full);
+  font-size: 12px; font-weight: 500;
+  background: var(--wa-primary-50);
+  border: 1px solid var(--wa-primary-200);
+  color: var(--wa-primary-700);
+  transition: background-color 150ms ease;
+}
+html.dark .wa-pill {
+  background: rgba(91,163,252,0.14);
+  border-color: rgba(91,163,252,0.3);
+  color: var(--wa-primary-300);
+}
+.wa-pill:hover { background: var(--wa-primary-100); }
+
+.wa-tag { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: var(--wa-radius-full); }
+
+/* ============================================================
+   Scrollbars
+   ============================================================ */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--wa-border-strong); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--wa-neutral-400); }
+
+/* ============================================================
+   Utility animations
+   ============================================================ */
+@keyframes wa-fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes wa-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes wa-blink { 0%, 80%, 100% { opacity: 0.25; } 40% { opacity: 1; } }
+.wa-anim-fade-up { animation: wa-fade-up 200ms ease-out both; }
+.wa-anim-fade-in { animation: wa-fade-in 200ms ease-out both; }
+.wa-typing-dot { display: inline-block; width: 6px; height: 6px; margin: 0 2px; border-radius: 50%; background: var(--wa-muted-foreground); animation: wa-blink 1.2s infinite ease-in-out; }
+.wa-typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.wa-typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+/* Layout primitives */
+.wa-flex { display: flex; }
+.wa-flex-col { display: flex; flex-direction: column; }
+.wa-flex-1 { flex: 1 1 0%; }
+.wa-items-center { align-items: center; }
+.wa-justify-center { justify-content: center; }
+.wa-justify-between { justify-content: space-between; }
+.wa-gap-2 { gap: 8px; }
+.wa-gap-3 { gap: 12px; }
+.wa-gap-4 { gap: 16px; }
+.wa-hidden { display: none; }
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-background: var(--wa-background);
+    --color-foreground: var(--wa-foreground);
+    --color-card: var(--wa-card);
+    --color-card-foreground: var(--wa-card-foreground);
+    --color-popover: var(--wa-popover);
+    --color-popover-foreground: var(--wa-popover-foreground);
+    --color-primary: var(--wa-primary);
+    --color-primary-foreground: var(--wa-primary-foreground);
+    --color-muted: var(--wa-muted);
+    --color-muted-foreground: var(--wa-muted-foreground);
+    --color-border: var(--wa-border);
+    --color-input: var(--wa-input);
+    --color-ring: var(--wa-ring);
+    --radius-sm: var(--wa-radius-small);
+    --radius-md: var(--wa-radius-medium);
+    --radius-lg: var(--wa-radius-large);
+  }
+  @layer base {
+    body { background: var(--wa-background); color: var(--wa-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style id="semantic-token-fallback">
+      .bg-background { background-color: var(--wa-background); }
+      .text-background { color: var(--wa-background); }
+      .border-background { border-color: var(--wa-background); }
+      .ring-background { --tw-ring-color: var(--wa-background); }
+      .bg-foreground { background-color: var(--wa-foreground); }
+      .text-foreground { color: var(--wa-foreground); }
+      .border-foreground { border-color: var(--wa-foreground); }
+      .ring-foreground { --tw-ring-color: var(--wa-foreground); }
+      .bg-card { background-color: var(--wa-card); }
+      .text-card { color: var(--wa-card); }
+      .border-card { border-color: var(--wa-card); }
+      .ring-card { --tw-ring-color: var(--wa-card); }
+      .bg-card-foreground { background-color: var(--wa-card-foreground); }
+      .text-card-foreground { color: var(--wa-card-foreground); }
+      .border-card-foreground { border-color: var(--wa-card-foreground); }
+      .ring-card-foreground { --tw-ring-color: var(--wa-card-foreground); }
+      .bg-popover { background-color: var(--wa-popover); }
+      .text-popover { color: var(--wa-popover); }
+      .border-popover { border-color: var(--wa-popover); }
+      .ring-popover { --tw-ring-color: var(--wa-popover); }
+      .bg-popover-foreground { background-color: var(--wa-popover-foreground); }
+      .text-popover-foreground { color: var(--wa-popover-foreground); }
+      .border-popover-foreground { border-color: var(--wa-popover-foreground); }
+      .ring-popover-foreground { --tw-ring-color: var(--wa-popover-foreground); }
+      .bg-primary { background-color: var(--wa-primary); }
+      .text-primary { color: var(--wa-primary); }
+      .border-primary { border-color: var(--wa-primary); }
+      .ring-primary { --tw-ring-color: var(--wa-primary); }
+      .bg-primary-foreground { background-color: var(--wa-primary-foreground); }
+      .text-primary-foreground { color: var(--wa-primary-foreground); }
+      .border-primary-foreground { border-color: var(--wa-primary-foreground); }
+      .ring-primary-foreground { --tw-ring-color: var(--wa-primary-foreground); }
+      .bg-muted { background-color: var(--wa-muted); }
+      .text-muted { color: var(--wa-muted); }
+      .border-muted { border-color: var(--wa-muted); }
+      .ring-muted { --tw-ring-color: var(--wa-muted); }
+      .bg-muted-foreground { background-color: var(--wa-muted-foreground); }
+      .text-muted-foreground { color: var(--wa-muted-foreground); }
+      .border-muted-foreground { border-color: var(--wa-muted-foreground); }
+      .ring-muted-foreground { --tw-ring-color: var(--wa-muted-foreground); }
+      .bg-border { background-color: var(--wa-border); }
+      .text-border { color: var(--wa-border); }
+      .border-border { border-color: var(--wa-border); }
+      .ring-border { --tw-ring-color: var(--wa-border); }
+      .bg-input { background-color: var(--wa-input); }
+      .text-input { color: var(--wa-input); }
+      .border-input { border-color: var(--wa-input); }
+      .ring-input { --tw-ring-color: var(--wa-input); }
+      .bg-ring { background-color: var(--wa-ring); }
+      .text-ring { color: var(--wa-ring); }
+      .border-ring { border-color: var(--wa-ring); }
+      .ring-ring { --tw-ring-color: var(--wa-ring); }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased">
+    <main>
+      <div class="workspace">
+        <!-- ===== Mobile Header (visible <=767px) ===== -->
+        <header class="mobile-header">
+          <button class="wa-icon-btn" aria-label="返回" data-dom-id="draft-back-btn">
+            <i data-lucide="arrow-left" style="width:20px;height:20px"></i>
+          </button>
+          <button class="mobile-chapter-btn">
+            <i data-lucide="file-text" style="width:16px;height:16px"></i>
+            <span>第一章：残阳塔</span>
+            <i data-lucide="chevron-down" style="width:14px;height:14px"></i>
+          </button>
+          <button class="wa-icon-btn" aria-label="更多">
+            <i data-lucide="more-horizontal" style="width:20px;height:20px"></i>
+          </button>
+        </header>
+
+        <!-- ===== Column 1: Project Sidebar (200px) ===== -->
+        <aside class="project-sidebar" data-dom-id="project-sidebar">
+          <div class="project-sidebar-top">
+            <button class="wa-btn wa-btn-secondary project-new-btn">
+              <i data-lucide="plus" style="width:16px;height:16px"></i>
+              <span>新建项目</span>
+            </button>
+          </div>
+          <nav class="project-list">
+            <div class="project-item active">
+              <i data-lucide="book-open" style="width:16px;height:16px"></i>
+              <span class="project-name">破晓纪元</span>
+              <span class="project-meta wa-text-xs wa-muted">12章</span>
+            </div>
+            <div class="project-item">
+              <i data-lucide="book-open" style="width:16px;height:16px"></i>
+              <span class="project-name">星尘编年</span>
+              <span class="project-meta wa-text-xs wa-muted">8章</span>
+            </div>
+            <div class="project-item">
+              <i data-lucide="book-open" style="width:16px;height:16px"></i>
+              <span class="project-name">深蓝孤舟</span>
+              <span class="project-meta wa-text-xs wa-muted">5章</span>
+            </div>
+          </nav>
+          <div class="project-sidebar-bottom">
+            <button class="wa-btn wa-btn-ghost project-settings-btn">
+              <i data-lucide="settings" style="width:16px;height:16px"></i>
+              <span>设置</span>
+            </button>
+          </div>
+        </aside>
+
+        <!-- ===== Column 2: Writing Area (flex:1.4) ===== -->
+        <section class="writing-area">
+          <!-- A. Chapter Selector Bar -->
+          <header class="chapter-bar" data-dom-id="chapter-selector">
+            <button class="chapter-dropdown">
+              <i data-lucide="file-text" style="width:16px;height:16px"></i>
+              <span>第一章：残阳塔</span>
+              <i data-lucide="chevron-down" style="width:14px;height:14px"></i>
+            </button>
+            <span class="word-count wa-text-sm wa-muted" data-dom-id="word-count">2547字</span>
+          </header>
+
+          <!-- B. Editor Area -->
+          <div class="editor-area">
+            <article class="editor-content" contenteditable="true" data-dom-id="editor-content" spellcheck="false">
+              <p>残阳塔矗立在荒漠的尽头，像一根被遗忘在时间缝隙里的骨头。</p>
+              <p>当沈墨白第一次看到它的时候，正是黄昏。塔身的表面覆盖着一层暗红色的纹路，在夕照下如同血管般搏动，仿佛这座建筑本身就是一个正在缓慢呼吸的活物。</p>
+              <p>他站在塔基的阴影里，感受着源力在脚下微弱地流动——比城市里要稀薄得多，却带着一种陌生的频率。那些纹路……他曾在古籍中见过类似的图案，记载于第三纪元衰退初期的碑文上。</p>
+              <p>"你来了。"一个声音从塔内传出，不高不低，却像是直接落进了他的意识里。沈墨白的手按上了腰间的源晶——那是一块经过处理的源力结晶，能在危险时释放短暂的防护屏障。</p>
+              <p>记忆碎片在那一刻毫无预兆地涌来：他看见自己站在这座塔前，但身边多了一个人。那个人的面容模糊不清，却让他感到一种刻骨的熟悉……</p>
+            </article>
+
+            <!-- AI Suggestion Floating Bar -->
+            <div class="ai-suggestion wa-anim-fade-up" data-dom-id="ai-suggestion-bar">
+              <div class="ai-suggestion-card wa-glass">
+                <div class="ai-suggestion-header">
+                  <i data-lucide="sparkles" style="width:16px;height:16px;color:var(--wa-primary)"></i>
+                  <span class="ai-suggestion-label wa-text-xs">AI 写作建议</span>
+                </div>
+                <p class="ai-suggestion-text wa-text-sm">这段描写可以加入更多感官细节——比如残阳塔在风中的声音，或者沙粒触碰纹路时的触感。</p>
+                <div class="ai-suggestion-actions">
+                  <button class="wa-btn wa-btn-primary ai-suggestion-btn" data-dom-id="suggestion-accept">
+                    <i data-lucide="check" style="width:14px;height:14px"></i>
+                    <span>采纳</span>
+                  </button>
+                  <button class="wa-btn wa-btn-ghost ai-suggestion-btn" data-dom-id="suggestion-dismiss">
+                    <span>忽略</span>
+                  </button>
+                  <button class="wa-btn wa-btn-secondary ai-suggestion-btn" data-dom-id="suggestion-regenerate">
+                    <i data-lucide="refresh-cw" style="width:14px;height:14px"></i>
+                    <span>重新生成</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- C. Toolbar -->
+          <footer class="editor-toolbar">
+            <div class="toolbar-left">
+              <button class="toolbar-toggle active" data-dom-id="identity-narrator">旁白</button>
+              <span class="toolbar-separator"></span>
+              <button class="toolbar-toggle" data-dom-id="identity-character">角色</button>
+            </div>
+            <div class="toolbar-right">
+              <button class="wa-btn wa-btn-primary toolbar-btn" data-dom-id="continue-write-btn">
+                <i data-lucide="pen" style="width:14px;height:14px"></i>
+                <span>续写</span>
+              </button>
+              <button class="wa-btn wa-btn-secondary toolbar-btn" data-dom-id="consistency-check-btn">
+                <i data-lucide="list-checks" style="width:14px;height:14px"></i>
+                <span>检查一致性</span>
+              </button>
+              <button class="wa-btn wa-btn-ghost toolbar-btn" data-dom-id="save-btn">
+                <i data-lucide="check" style="width:14px;height:14px"></i>
+                <span>保存</span>
+              </button>
+            </div>
+          </footer>
+        </section>
+
+        <!-- ===== Column 3: Chat Area (flex:1) ===== -->
+        <section class="chat-area">
+          <header class="chat-topbar">
+            <div class="chat-topbar-title">
+              <i data-lucide="message-square" style="width:18px;height:18px;color:var(--wa-primary)"></i>
+              <h2 class="wa-text-base" style="font-weight:700">写作辅助</h2>
+            </div>
+            <button class="wa-icon-btn" id="theme-toggle" aria-label="切换主题">
+              <i data-lucide="sun" class="icon-sun"></i>
+              <i data-lucide="moon" class="icon-moon"></i>
+            </button>
+          </header>
+
+          <div class="chat-messages">
+            <!-- User Message -->
+            <div class="chat-msg chat-msg-user wa-anim-fade-up">
+              <div class="chat-bubble chat-bubble-user">帮我续写沈墨白进入残阳塔后的场景，重点描写源力波动和记忆碎片的触发。</div>
+            </div>
+
+            <!-- AI Narrator Message -->
+            <div class="chat-msg chat-msg-ai wa-anim-fade-up">
+              <div class="chat-avatar">
+                <i data-lucide="bot" style="width:18px;height:18px"></i>
+              </div>
+              <div class="chat-content">
+                <div class="chat-role-label wa-text-xs wa-muted">AI · 旁白</div>
+                <div class="chat-bubble chat-bubble-ai">
+                  好的。建议在进入塔内后，通过源力频率的变化暗示记忆碎片即将触发——可以描写沈墨白感知到的源力从"稀薄"变为"紊乱"，然后碎片以闪回的形式出现。注意保持与第三章"第一次衰退"设定的呼应。
+                </div>
+                <!-- AI Reference Card -->
+                <div class="ai-ref-card wa-card">
+                  <div class="ai-ref-header">
+                    <i data-lucide="bookmark" style="width:14px;height:14px;color:var(--wa-tag-setting-fg)"></i>
+                    <span class="wa-text-xs wa-muted">参考了 1 条设定</span>
+                  </div>
+                  <div class="ai-ref-body wa-text-sm">
+                    <span class="wa-tag" style="background:var(--wa-tag-setting-bg);color:var(--wa-tag-setting-fg)">设定</span>
+                    <span>残阳塔建造于第三纪元-1200年，是核心遗迹群的一部分…</span>
+                  </div>
+                </div>
+                <!-- Suggestion Bubbles -->
+                <div class="chat-suggestions">
+                  <button class="wa-pill chat-suggestion-pill">直接续写</button>
+                  <button class="wa-pill chat-suggestion-pill">先列大纲</button>
+                  <button class="wa-pill chat-suggestion-pill">换一种开头</button>
+                </div>
+                <!-- AI Disclaimer -->
+                <p class="ai-disclaimer wa-text-xs wa-muted">内容由 AI 生成，仅供参考</p>
+              </div>
+            </div>
+
+            <!-- AI Character Message -->
+            <div class="chat-msg chat-msg-ai wa-anim-fade-up">
+              <div class="chat-avatar chat-avatar-character">
+                <i data-lucide="bot" style="width:18px;height:18px"></i>
+              </div>
+              <div class="chat-content">
+                <div class="chat-role-label wa-text-xs wa-muted">AI · 角色（沈墨白）</div>
+                <div class="chat-bubble chat-bubble-ai chat-bubble-character">
+                  我推开了塔门。里面比想象中更空旷——没有楼梯，没有楼层，只有一根从地面直通塔顶的光柱。那光柱的颜色，和我在碎片中看到的一模一样。
+                </div>
+                <p class="ai-disclaimer wa-text-xs wa-muted">内容由 AI 生成，仅供参考</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Input Area -->
+          <div class="chat-input-area">
+            <textarea class="wa-textarea chat-input" data-dom-id="draft-chat-input" placeholder="输入消息，与 AI 协作…" rows="1"></textarea>
+            <button class="wa-icon-btn chat-send-btn" data-dom-id="draft-chat-send" aria-label="发送">
+              <i data-lucide="send" style="width:18px;height:18px"></i>
+            </button>
+          </div>
+        </section>
+
+        <!-- ===== Column 4: Icon Sidebar (48px) ===== -->
+        <nav class="icon-sidebar" data-dom-id="icon-sidebar">
+          <button class="icon-btn-sidebar active" aria-label="世界观" title="世界观">
+            <i data-lucide="globe" style="width:20px;height:20px"></i>
+          </button>
+          <button class="icon-btn-sidebar" aria-label="人物" title="人物">
+            <i data-lucide="users" style="width:20px;height:20px"></i>
+          </button>
+          <button class="icon-btn-sidebar" aria-label="时间线" title="时间线">
+            <i data-lucide="clock" style="width:20px;height:20px"></i>
+          </button>
+          <button class="icon-btn-sidebar" aria-label="大纲" title="大纲">
+            <i data-lucide="list-checks" style="width:20px;height:20px"></i>
+          </button>
+          <button class="icon-btn-sidebar" aria-label="书签" title="书签">
+            <i data-lucide="bookmark" style="width:20px;height:20px"></i>
+          </button>
+          <button class="icon-btn-sidebar" aria-label="灵感" title="灵感">
+            <i data-lucide="sparkles" style="width:20px;height:20px"></i>
+          </button>
+          <div class="icon-sidebar-divider"></div>
+          <div class="icon-sidebar-spacer"></div>
+          <button class="icon-btn-sidebar" aria-label="AI 助手" title="AI 助手">
+            <i data-lucide="bot" style="width:20px;height:20px"></i>
+          </button>
+        </nav>
+
+        <!-- ===== Column 5: Content Panel (360px fixed) ===== -->
+        <aside class="content-panel" data-dom-id="content-panel">
+          <header class="content-panel-header">
+            <div class="content-panel-title">
+              <i data-lucide="globe" style="width:18px;height:18px;color:var(--wa-primary)"></i>
+              <h2 class="wa-text-base" style="font-weight:700">世界观</h2>
+            </div>
+            <button class="wa-icon-btn" aria-label="编辑">
+              <i data-lucide="pen" style="width:16px;height:16px"></i>
+            </button>
+          </header>
+          <div class="content-panel-body">
+            <!-- 世界概览 -->
+            <div class="worldview-section">
+              <h3 class="worldview-section-title">
+                <i data-lucide="globe" style="width:14px;height:14px"></i>
+                世界概览
+              </h3>
+              <p class="worldview-text">源力文明衰退后的世界。曾经辉煌的源力技术逐渐失传，遗迹遍布大陆，人类在稀薄的源力中艰难延续文明。</p>
+            </div>
+
+            <!-- 纪元划分 -->
+            <div class="worldview-section">
+              <h3 class="worldview-section-title">
+                <i data-lucide="clock" style="width:14px;height:14px"></i>
+                纪元划分
+              </h3>
+              <div class="worldview-item">
+                <span class="wa-tag" style="background:var(--wa-tag-gold-bg);color:var(--wa-tag-gold-fg)">第一纪元</span>
+                <span class="worldview-text">源力启蒙期。人类首次感知并尝试利用源力。</span>
+              </div>
+              <div class="worldview-item">
+                <span class="wa-tag" style="background:var(--wa-tag-setting-bg);color:var(--wa-tag-setting-fg)">第二纪元</span>
+                <span class="worldview-text">文明鼎盛期。源力技术达到巅峰。</span>
+              </div>
+              <div class="worldview-item">
+                <span class="wa-tag" style="background:var(--wa-tag-prompt-bg);color:var(--wa-tag-prompt-fg)">第三纪元</span>
+                <span class="worldview-text">衰退期。源力逐渐稀薄，当前所处时代。</span>
+              </div>
+            </div>
+
+            <!-- 源力系统 -->
+            <div class="worldview-section">
+              <h3 class="worldview-section-title">
+                <i data-lucide="sparkles" style="width:14px;height:14px"></i>
+                源力系统
+              </h3>
+              <p class="worldview-text">源力是弥漫于天地之间的基础能量，以特定频率振动。浓度和频率因地域而异：</p>
+              <ul class="worldview-list">
+                <li><strong>稀薄区</strong> — 城市周边，浓度低，适合日常生活。</li>
+                <li><strong>紊乱区</strong> — 遗迹附近，频率不稳定，可能触发记忆碎片。</li>
+                <li><strong>浓郁区</strong> — 极少数秘境，浓度极高，危险但力量强大。</li>
+              </ul>
+            </div>
+
+            <!-- 核心遗迹 -->
+            <div class="worldview-section">
+              <h3 class="worldview-section-title">
+                <i data-lucide="bookmark" style="width:14px;height:14px"></i>
+                核心遗迹
+              </h3>
+              <div class="worldview-card wa-card">
+                <div class="worldview-card-header">
+                  <span class="wa-tag" style="background:var(--wa-tag-setting-bg);color:var(--wa-tag-setting-fg)">设定</span>
+                  <span class="wa-text-xs wa-muted">第三纪元 · -1200年</span>
+                </div>
+                <p class="worldview-text"><strong>残阳塔</strong> — 核心遗迹群的一部分。塔身覆盖暗红色纹路，在夕照下如血管般搏动。内部存在直通塔顶的光柱，与记忆碎片的触发密切相关。</p>
+              </div>
+            </div>
+
+            <!-- 主要势力 -->
+            <div class="worldview-section">
+              <h3 class="worldview-section-title">
+                <i data-lucide="users" style="width:14px;height:14px"></i>
+                主要势力
+              </h3>
+              <div class="worldview-item">
+                <span class="wa-tag" style="background:var(--wa-tag-custom-bg);color:var(--wa-tag-custom-fg)">势力</span>
+                <span class="worldview-text"><strong>源力学院</strong> — 研究与保护源力知识的学术组织。</span>
+              </div>
+              <div class="worldview-item">
+                <span class="wa-tag" style="background:var(--wa-tag-custom-bg);color:var(--wa-tag-custom-fg)">势力</span>
+                <span class="worldview-text"><strong>遗迹猎人</strong> — 探索遗迹、搜寻源力结晶的冒险者。</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- ===== Mobile Bottom Bar (visible <=767px) ===== -->
+        <footer class="mobile-bottom-bar">
+          <span class="mobile-word-count wa-text-sm wa-muted">2547字</span>
+          <button class="wa-btn wa-btn-primary">
+            <i data-lucide="pen" style="width:14px;height:14px"></i>
+            <span>续写</span>
+          </button>
+          <button class="wa-icon-btn" aria-label="对话">
+            <i data-lucide="message-square" style="width:20px;height:20px"></i>
+          </button>
+        </footer>
+      </div>
+    </main>
+    <style>
+      /* ===== Page-specific shadow tokens ===== */
+      :root {
+        --wa-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+        --wa-shadow-md: 0 4px 24px rgba(0, 0, 0, 0.08);
+      }
+      html.dark {
+        --wa-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+        --wa-shadow-md: 0 4px 24px rgba(0, 0, 0, 0.4);
+      }
+
+      /* ===== Workspace Layout ===== */
+      .workspace {
+        display: flex;
+        height: 100vh;
+        overflow: hidden;
+      }
+
+      /* ===== Project Sidebar (Column 1) ===== */
+      .project-sidebar {
+        width: 200px;
+        flex-shrink: 0;
+        background: var(--wa-sidebar-bg);
+        border-right: 1px solid var(--wa-border);
+        display: flex;
+        flex-direction: column;
+      }
+      .project-sidebar-top {
+        padding: 12px;
+        flex-shrink: 0;
+      }
+      .project-new-btn {
+        width: 100%;
+        height: 34px;
+      }
+      .project-list {
+        flex: 1;
+        overflow-y: auto;
+        padding: 4px 8px;
+        min-height: 0;
+      }
+      .project-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 10px;
+        border-radius: var(--wa-radius-small);
+        cursor: pointer;
+        transition: background 150ms ease;
+        margin-bottom: 2px;
+        border-left: 3px solid transparent;
+      }
+      .project-item:hover {
+        background: var(--wa-muted);
+      }
+      .project-item.active {
+        background: var(--wa-primary-50);
+        border-left: 3px solid var(--wa-primary);
+      }
+      html.dark .project-item.active {
+        background: rgba(91, 163, 252, 0.12);
+      }
+      .project-name {
+        font-size: 13px;
+        font-weight: 500;
+        flex: 1;
+        min-width: 0;
+        color: var(--wa-foreground);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .project-item.active .project-name {
+        color: var(--wa-primary);
+        font-weight: 600;
+      }
+      .project-meta {
+        flex-shrink: 0;
+      }
+      .project-sidebar-bottom {
+        padding: 12px;
+        flex-shrink: 0;
+        border-top: 1px solid var(--wa-border);
+      }
+      .project-settings-btn {
+        width: 100%;
+        height: 34px;
+      }
+
+      /* ===== Writing Area (Column 2) ===== */
+      .writing-area {
+        flex: 1.4 1 0%;
+        min-width: 300px;
+        display: flex;
+        flex-direction: column;
+        background: var(--wa-background);
+        min-height: 0;
+        overflow: hidden;
+      }
+      .chapter-bar {
+        height: 48px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 20px;
+        border-bottom: 1px solid var(--wa-border);
+        background: var(--wa-background);
+      }
+      .chapter-dropdown {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: transparent;
+        border: none;
+        color: var(--wa-foreground);
+        font-size: 14px;
+        font-weight: 600;
+        padding: 6px 10px;
+        border-radius: var(--wa-radius-small);
+        transition: background 150ms ease;
+      }
+      .chapter-dropdown:hover {
+        background: var(--wa-muted);
+      }
+      .word-count {
+        font-variant-numeric: tabular-nums;
+      }
+      .editor-area {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        position: relative;
+      }
+      .editor-content {
+        flex: 1;
+        overflow-y: auto;
+        padding: 32px 40px;
+        font-size: 15px;
+        line-height: 1.9;
+        color: var(--wa-foreground);
+        outline: none;
+        caret-color: var(--wa-primary);
+        min-width: 0;
+      }
+      .editor-content p {
+        margin-bottom: 1.5em;
+        text-indent: 2em;
+      }
+      .editor-content:focus {
+        outline: none;
+      }
+
+      /* AI Suggestion Bar */
+      .ai-suggestion {
+        flex-shrink: 0;
+        padding: 0 40px 16px;
+      }
+      .ai-suggestion-card {
+        padding: 14px 16px;
+        border-radius: var(--wa-radius-medium);
+        box-shadow: var(--wa-shadow-md);
+      }
+      .ai-suggestion-header {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 6px;
+      }
+      .ai-suggestion-label {
+        color: var(--wa-primary);
+        font-weight: 600;
+      }
+      .ai-suggestion-text {
+        color: var(--wa-foreground);
+        margin-bottom: 10px;
+        line-height: 1.6;
+      }
+      .ai-suggestion-actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .ai-suggestion-btn {
+        height: 30px;
+        padding: 0 12px;
+        font-size: 13px;
+      }
+
+      /* Editor Toolbar */
+      .editor-toolbar {
+        height: 48px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 20px;
+        border-top: 1px solid var(--wa-border);
+        background: var(--wa-background);
+        gap: 12px;
+      }
+      .toolbar-left {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .toolbar-toggle {
+        background: transparent;
+        border: none;
+        color: var(--wa-muted-foreground);
+        font-size: 13px;
+        font-weight: 500;
+        padding: 6px 12px;
+        border-radius: var(--wa-radius-small);
+        transition: all 150ms ease;
+        cursor: pointer;
+      }
+      .toolbar-toggle:hover {
+        background: var(--wa-muted);
+        color: var(--wa-foreground);
+      }
+      .toolbar-toggle.active {
+        background: var(--wa-primary-50);
+        color: var(--wa-primary);
+        font-weight: 600;
+      }
+      html.dark .toolbar-toggle.active {
+        background: rgba(91, 163, 252, 0.14);
+      }
+      .toolbar-separator {
+        width: 1px;
+        height: 16px;
+        background: var(--wa-border);
+      }
+      .toolbar-right {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .toolbar-btn {
+        height: 32px;
+        font-size: 13px;
+        padding: 0 12px;
+      }
+
+      /* ===== Chat Area (Column 3) ===== */
+      .chat-area {
+        flex: 1 1 0%;
+        min-width: 280px;
+        display: flex;
+        flex-direction: column;
+        border-left: 1px solid var(--wa-border);
+        background: var(--wa-background);
+        min-height: 0;
+        overflow: hidden;
+      }
+      .chat-topbar {
+        height: 48px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 16px;
+        border-bottom: 1px solid var(--wa-border);
+      }
+      .chat-topbar-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      #theme-toggle svg {
+        width: 18px;
+        height: 18px;
+      }
+      .icon-moon { display: none; }
+      html.dark .icon-sun { display: none; }
+      html.dark .icon-moon { display: inline-flex; }
+
+      .chat-messages {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .chat-msg {
+        display: flex;
+        gap: 10px;
+        max-width: 100%;
+      }
+      .chat-msg-user {
+        justify-content: flex-end;
+      }
+      .chat-msg-ai {
+        align-items: flex-start;
+      }
+      .chat-avatar {
+        width: 32px;
+        height: 32px;
+        flex-shrink: 0;
+        border-radius: var(--wa-radius-full);
+        background: var(--wa-primary-50);
+        color: var(--wa-primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      html.dark .chat-avatar {
+        background: rgba(91, 163, 252, 0.14);
+      }
+      .chat-avatar-character {
+        background: var(--wa-tag-quote-bg);
+        color: var(--wa-tag-quote-fg);
+      }
+      .chat-content {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        min-width: 0;
+        max-width: calc(100% - 42px);
+      }
+      .chat-role-label {
+        font-weight: 500;
+      }
+      .chat-bubble {
+        padding: 10px 14px;
+        border-radius: var(--wa-radius-medium);
+        font-size: 13px;
+        line-height: 1.6;
+        word-break: break-word;
+      }
+      .chat-bubble-user {
+        background: var(--wa-user-bubble);
+        color: var(--wa-foreground);
+        border-bottom-right-radius: 4px;
+        max-width: 85%;
+      }
+      .chat-bubble-ai {
+        background: var(--wa-card-solid);
+        border: 1px solid var(--wa-border);
+        color: var(--wa-foreground);
+        border-bottom-left-radius: 4px;
+      }
+      .chat-bubble-character {
+        border-left: 3px solid var(--wa-primary);
+      }
+
+      /* AI Reference Card */
+      .ai-ref-card {
+        padding: 10px 12px;
+        border-radius: var(--wa-radius-small);
+      }
+      .ai-ref-header {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 6px;
+      }
+      .ai-ref-body {
+        display: flex;
+        align-items: flex-start;
+        gap: 6px;
+        line-height: 1.6;
+        color: var(--wa-muted-foreground);
+      }
+
+      /* Suggestion Bubbles */
+      .chat-suggestions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .chat-suggestion-pill {
+        height: 26px;
+        font-size: 12px;
+        cursor: pointer;
+      }
+
+      /* AI Disclaimer */
+      .ai-disclaimer {
+        font-size: 11px;
+        opacity: 0.7;
+      }
+
+      /* Chat Input */
+      .chat-input-area {
+        flex-shrink: 0;
+        display: flex;
+        align-items: flex-end;
+        gap: 8px;
+        padding: 12px 16px;
+        border-top: 1px solid var(--wa-border);
+      }
+      .chat-input {
+        flex: 1;
+        min-height: 38px;
+        max-height: 120px;
+      }
+      .chat-send-btn {
+        flex-shrink: 0;
+        width: 38px;
+        height: 38px;
+        background: var(--wa-primary);
+        color: var(--wa-primary-foreground);
+      }
+      .chat-send-btn:hover {
+        background: var(--wa-primary-600);
+        color: var(--wa-primary-foreground);
+      }
+
+      /* ===== Icon Sidebar (Column 4) ===== */
+      .icon-sidebar {
+        width: 48px;
+        flex-shrink: 0;
+        background: var(--wa-sidebar-bg);
+        border-left: 1px solid var(--wa-border);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 8px 0;
+        gap: 4px;
+      }
+      .icon-btn-sidebar {
+        width: 38px;
+        height: 38px;
+        border: none;
+        border-radius: var(--wa-radius-small);
+        background: transparent;
+        color: var(--wa-muted-foreground);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background 150ms ease, color 150ms ease;
+      }
+      .icon-btn-sidebar:hover {
+        background: var(--wa-muted);
+        color: var(--wa-foreground);
+      }
+      .icon-btn-sidebar.active {
+        background: var(--wa-primary-50);
+        color: var(--wa-primary);
+      }
+      html.dark .icon-btn-sidebar.active {
+        background: rgba(91, 163, 252, 0.14);
+      }
+      .icon-sidebar-divider {
+        width: 24px;
+        height: 1px;
+        background: var(--wa-border);
+        margin: 4px 0;
+      }
+      .icon-sidebar-spacer {
+        flex: 1;
+      }
+
+      /* ===== Content Panel (Column 5) ===== */
+      .content-panel {
+        width: 360px;
+        flex-shrink: 0;
+        border-left: 1px solid var(--wa-border);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        background: var(--wa-background);
+      }
+      .content-panel-header {
+        height: 48px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 16px;
+        border-bottom: 1px solid var(--wa-border);
+      }
+      .content-panel-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .content-panel-body {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        padding: 16px;
+      }
+      .worldview-section {
+        margin-bottom: 20px;
+      }
+      .worldview-section-title {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--wa-foreground);
+        margin-bottom: 8px;
+        padding-bottom: 6px;
+        border-bottom: 1px solid var(--wa-border);
+      }
+      .worldview-text {
+        font-size: 13px;
+        line-height: 1.7;
+        color: var(--wa-muted-foreground);
+      }
+      .worldview-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+      .worldview-item .worldview-text {
+        flex: 1;
+      }
+      .worldview-list {
+        list-style: disc;
+        padding-left: 18px;
+        margin-top: 6px;
+      }
+      .worldview-list li {
+        font-size: 13px;
+        line-height: 1.7;
+        color: var(--wa-muted-foreground);
+        margin-bottom: 4px;
+      }
+      .worldview-card {
+        padding: 12px;
+        margin-top: 6px;
+      }
+      .worldview-card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 6px;
+      }
+
+      /* ===== Mobile Header & Bottom Bar ===== */
+      .mobile-header {
+        display: none;
+      }
+      .mobile-bottom-bar {
+        display: none;
+      }
+
+      /* ===== Responsive Breakpoints ===== */
+      @media (max-width: 1279px) {
+        .project-sidebar {
+          width: 180px;
+        }
+        .content-panel {
+          width: 320px;
+        }
+      }
+
+      @media (max-width: 1023px) {
+        .project-sidebar,
+        .content-panel {
+          display: none;
+        }
+      }
+
+      @media (max-width: 767px) {
+        .workspace {
+          flex-direction: column;
+        }
+        .project-sidebar,
+        .icon-sidebar,
+        .content-panel,
+        .chat-area {
+          display: none;
+        }
+        .writing-area {
+          flex: 1;
+          min-width: 0;
+        }
+        .mobile-header {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          height: 48px;
+          flex-shrink: 0;
+          padding: 0 12px;
+          border-bottom: 1px solid var(--wa-border);
+          background: var(--wa-background);
+        }
+        .mobile-chapter-btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          background: transparent;
+          border: none;
+          color: var(--wa-foreground);
+          font-size: 14px;
+          font-weight: 600;
+          cursor: pointer;
+        }
+        .mobile-bottom-bar {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          height: 56px;
+          flex-shrink: 0;
+          padding: 0 16px;
+          border-top: 1px solid var(--wa-border);
+          background: var(--wa-background);
+        }
+        .editor-content {
+          padding: 16px;
+          font-size: 14px;
+        }
+        .ai-suggestion {
+          padding: 0 16px 8px;
+        }
+        .chapter-bar {
+          display: none;
+        }
+        .editor-toolbar {
+          display: none;
+        }
+      }
+    </style>
+    <script>
+      (function () {
+        /* ---- Theme Toggle ---- */
+        var themeToggle = document.getElementById('theme-toggle');
+        var htmlEl = document.documentElement;
+        if (themeToggle) {
+          themeToggle.addEventListener('click', function () {
+            htmlEl.classList.toggle('dark');
+            htmlEl.classList.toggle('light');
+          });
+        }
+
+        /* ---- Chat Input Auto-grow ---- */
+        var chatInput = document.querySelector('[data-dom-id="draft-chat-input"]');
+        if (chatInput) {
+          chatInput.addEventListener('input', function () {
+            this.style.height = 'auto';
+            this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+          });
+        }
+
+        /* ---- Identity Toggle (旁白 / 角色) ---- */
+        var narratorBtn = document.querySelector('[data-dom-id="identity-narrator"]');
+        var characterBtn = document.querySelector('[data-dom-id="identity-character"]');
+        if (narratorBtn && characterBtn) {
+          narratorBtn.addEventListener('click', function () {
+            narratorBtn.classList.add('active');
+            characterBtn.classList.remove('active');
+          });
+          characterBtn.addEventListener('click', function () {
+            characterBtn.classList.add('active');
+            narratorBtn.classList.remove('active');
+          });
+        }
+
+        /* ---- AI Suggestion: Accept / Dismiss / Regenerate ---- */
+        var suggestionBar = document.querySelector('[data-dom-id="ai-suggestion-bar"]');
+        var acceptBtn = document.querySelector('[data-dom-id="suggestion-accept"]');
+        var dismissBtn = document.querySelector('[data-dom-id="suggestion-dismiss"]');
+        var regenerateBtn = document.querySelector('[data-dom-id="suggestion-regenerate"]');
+
+        function hideSuggestionBar() {
+          if (!suggestionBar) return;
+          suggestionBar.style.transition = 'opacity 200ms ease, transform 200ms ease';
+          suggestionBar.style.opacity = '0';
+          suggestionBar.style.transform = 'translateY(8px)';
+          setTimeout(function () {
+            suggestionBar.style.display = 'none';
+          }, 200);
+        }
+
+        if (acceptBtn) acceptBtn.addEventListener('click', hideSuggestionBar);
+        if (dismissBtn) dismissBtn.addEventListener('click', hideSuggestionBar);
+
+        if (regenerateBtn) {
+          regenerateBtn.addEventListener('click', function () {
+            regenerateBtn.disabled = true;
+            var originalHTML = regenerateBtn.innerHTML;
+            regenerateBtn.innerHTML = '<i data-lucide="refresh-cw" style="width:14px;height:14px"></i><span>生成中…</span>';
+            if (window.lucide) lucide.createIcons();
+            setTimeout(function () {
+              regenerateBtn.disabled = false;
+              regenerateBtn.innerHTML = originalHTML;
+              if (window.lucide) lucide.createIcons();
+            }, 1500);
+          });
+        }
+
+        /* ---- Send Button ---- */
+        var sendBtn = document.querySelector('[data-dom-id="draft-chat-send"]');
+        if (sendBtn && chatInput) {
+          function sendMessage() {
+            var text = chatInput.value.trim();
+            if (text) {
+              chatInput.value = '';
+              chatInput.style.height = 'auto';
+            }
+          }
+          sendBtn.addEventListener('click', sendMessage);
+          chatInput.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+              e.preventDefault();
+              sendMessage();
+            }
+          });
+        }
+
+        /* ---- Word Count Update from Editor ---- */
+        var editor = document.querySelector('[data-dom-id="editor-content"]');
+        var wordCount = document.querySelector('[data-dom-id="word-count"]');
+        var mobileWordCount = document.querySelector('.mobile-word-count');
+
+        function updateWordCount() {
+          if (!editor) return;
+          var text = editor.innerText.replace(/\s/g, '');
+          var display = text.length + '字';
+          if (wordCount) wordCount.textContent = display;
+          if (mobileWordCount) mobileWordCount.textContent = display;
+        }
+
+        if (editor) {
+          editor.addEventListener('input', updateWordCount);
+        }
+      })();
+    </script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

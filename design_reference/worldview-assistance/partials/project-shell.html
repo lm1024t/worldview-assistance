@@ -1,0 +1,39 @@
+<!-- Project Shell: shared regions for all pages -->
+<!-- This fragment defines the common HTML shell consumed by leaf pages -->
+<!-- Leaf pages must preserve: app-bg wrapper, brand logotype, primary button style, glass-card base -->
+
+<!-- SLOT: pageTitle -->
+<!-- SLOT: pageContent -->
+
+<!-- Shared shell template (leaf pages wrap their content in this structure):
+<body class="app-bg min-h-screen font-sans antialiased">
+  <main class="...">
+    <!-- page-specific content -->
+  </main>
+</body>
+-->
+
+<!-- Shared brand logotype:
+<span class="inline-flex items-center gap-2">
+  <span class="w-7 h-7 rounded-md bg-primary text-primary-foreground flex items-center justify-center font-bold text-sm">W</span>
+  <span class="font-semibold text-base text-foreground">WorldviewAssistance</span>
+</span>
+-->
+
+<!-- Shared primary button:
+<button class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:opacity-90 transition-opacity">
+  <i data-lucide="icon-name" class="w-4 h-4"></i>
+  <span>按钮文字</span>
+</button>
+-->
+
+<!-- Shared input:
+<input type="text" class="w-full px-3 py-2 rounded-md bg-neutral-0 border border-input text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring" placeholder="请输入..." />
+-->
+
+<!-- Shared section heading:
+<h2 class="text-lg font-semibold text-foreground flex items-center gap-2">
+  <i data-lucide="icon-name" class="w-5 h-5 text-primary"></i>
+  标题
+</h2>
+-->

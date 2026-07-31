@@ -1,0 +1,77 @@
+{
+  "root": {
+    "nodeId": "gen-project-shell",
+    "kind": "project-shell",
+    "pageIds": ["page-legal", "page-login", "page-workspace-chat", "page-workspace-draft", "page-settings"],
+    "output": "partials/project-shell.html",
+    "sharedRegions": [
+      "brand CSS tokens (colors_and_type.css, wa- prefix, light/dark)",
+      "theme toggle (light/dark/system) button + JS",
+      "component classes: wa-btn, wa-glass, wa-card, wa-input, wa-pill, wa-tag",
+      "iconography: inline SVG stroke icons (Lucide-style), no emoji as functional UI icons",
+      "glassmorphism surface model (blur 12px, saturate 150%)",
+      "typography: Inter + Noto Sans SC sans-serif system",
+      "animation tokens: wa-fade-up, wa-fade-in, typing dots"
+    ],
+    "privateRegions": [],
+    "mutableSlots": [],
+    "status": "generated",
+    "children": [
+      {
+        "nodeId": "gen-page-legal",
+        "kind": "page-leaf",
+        "pageIds": ["page-legal"],
+        "output": "pages/legal.html",
+        "sharedRegions": [],
+        "privateRegions": ["centered compliance modal card, 6 clause sections, agree checkbox, agree/disagree buttons"],
+        "mutableSlots": [],
+        "status": "planned",
+        "children": []
+      },
+      {
+        "nodeId": "gen-page-login",
+        "kind": "page-leaf",
+        "pageIds": ["page-login"],
+        "output": "pages/login.html",
+        "sharedRegions": [],
+        "privateRegions": ["centered login/register card, logo, username/password inputs, warning box, login/register toggle, terms link"],
+        "mutableSlots": [],
+        "status": "planned",
+        "children": []
+      },
+      {
+        "nodeId": "gen-page-workspace-chat",
+        "kind": "page-leaf",
+        "pageIds": ["page-workspace-chat"],
+        "output": "pages/workspace-chat.html",
+        "sharedRegions": ["workspace shell: project bar(200px) + top bar + icon sidebar(48px) + content panel(360px)"],
+        "privateRegions": ["chat area (flex:1): user bubble, narrator card, character card w/ blue bar, AI citation cards, suggestion pills, typing indicator, input box"],
+        "mutableSlots": [],
+        "status": "planned",
+        "children": []
+      },
+      {
+        "nodeId": "gen-page-workspace-draft",
+        "kind": "page-leaf",
+        "pageIds": ["page-workspace-draft"],
+        "output": "pages/workspace-draft.html",
+        "sharedRegions": ["workspace shell: project bar(200px) + top bar + icon sidebar(48px) + content panel(360px)"],
+        "privateRegions": ["writing area (flex:1.4): chapter selector, rich editor, AI suggestion float bar, toolbar; chat area (flex:1)"],
+        "mutableSlots": [],
+        "status": "planned",
+        "children": []
+      },
+      {
+        "nodeId": "gen-page-settings",
+        "kind": "page-leaf",
+        "pageIds": ["page-settings"],
+        "output": "pages/settings.html",
+        "sharedRegions": [],
+        "privateRegions": ["single-column max 720px: API config cards (LLM/search/image), theme selector, data management (download/delete), legal links"],
+        "mutableSlots": [],
+        "status": "planned",
+        "children": []
+      }
+    ]
+  }
+}

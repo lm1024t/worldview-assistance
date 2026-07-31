@@ -1,0 +1,131 @@
+{
+  "data": [
+    {
+      "id": "page-legal",
+      "title": "法律合规页",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1753808400000,
+      "canvasData": {
+        "x": 620,
+        "y": 0,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/legal.html",
+        "interactions": [
+          {
+            "domId": "legal-agree-btn",
+            "targetPageId": "page-login"
+          },
+          {
+            "domId": "legal-disagree-btn",
+            "targetPageId": "page-legal",
+            "hideEdge": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-login",
+      "title": "登录注册页",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1753808400000,
+      "canvasData": {
+        "x": 0,
+        "y": 0,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/login.html",
+        "interactions": [
+          {
+            "domId": "submit-btn",
+            "targetPageId": "page-workspace-chat"
+          },
+          {
+            "domId": "legal-link",
+            "targetPageId": "page-legal"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-workspace-chat",
+      "title": "主工作台 · 对话模式",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1753808400000,
+      "canvasData": {
+        "x": 620,
+        "y": 462,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/workspace-chat.html",
+        "interactions": [
+          {
+            "domId": "draft-mode-btn",
+            "targetPageId": "page-workspace-draft"
+          },
+          {
+            "domId": "settings-link-btn",
+            "targetPageId": "page-settings"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-workspace-draft",
+      "title": "主工作台 · 试写作模式",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1753808400000,
+      "canvasData": {
+        "x": 0,
+        "y": 377,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/workspace-draft.html",
+        "interactions": [
+          {
+            "domId": "draft-back-btn",
+            "targetPageId": "page-workspace-chat"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-settings",
+      "title": "设置页",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1753808400000,
+      "canvasData": {
+        "x": 0,
+        "y": 754,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/settings.html",
+        "interactions": [
+          {
+            "domId": "settings-back-btn",
+            "targetPageId": "page-workspace-chat"
+          },
+          {
+            "domId": "view-terms-btn",
+            "targetPageId": "page-legal"
+          }
+        ]
+      }
+    }
+  ],
+  "config": {
+    "autoLayout": true,
+    "deviceType": "desktop",
+    "projectName": "WorldviewAssistance 小说辅助网站"
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "schemaVersion": "1.0",
+  "skillProvenance": {
+    "name": "solo-design",
+    "version": "2026.07.22.00.00.00",
+    "version_source": "skill-release-manifest.json",
+    "schema_version": "1.0",
+    "release": "prompt-base-cloud-ssot-migration",
+    "read_status": "loaded"
+  },
+  "project": {
+    "operation": "create",
+    "resolvedLane": "complex_html_page",
+    "intentProfile": {
+      "caseFamily": "complex_html_page",
+      "multiDeviceProject": false,
+      "replicationMode": null,
+      "operatingMode": "free-explore"
+    },
+    "selectedIntentWorkflowRead": true,
+    "contextRequirementsLoaded": [
+      { "path": "intent-workflows/intent-project-complex-build/INTENT_WORKFLOW.md", "readStatus": "loaded", "bodyRead": true },
+      { "path": "intent-workflows/intent-project-complex-build/start-complex-project-build.md", "readStatus": "loaded", "bodyRead": true },
+      { "path": "intent-workflows/intent-project-complex-build/00-requirement-and-style-intake.md", "readStatus": "loaded", "bodyRead": true },
+      { "path": "intent-workflows/intent-project-complex-build/02-page-composition.md", "readStatus": "loaded", "bodyRead": true },
+      { "path": "intent-workflows/intent-project-complex-build/03-interaction-validation-delivery.md", "readStatus": "loaded", "bodyRead": true },
+      { "path": "intent-workflows/intent-project-complex-build/interaction-wiring-plan.md", "readStatus": "loaded", "bodyRead": true },
+      { "path": "intent-workflows/intent-project-complex-build/complex-page-runtime.md", "readStatus": "loaded", "bodyRead": true },
+      { "path": "intent-workflows/intent-project-complex-build/complex-page-dispatch-contract.md", "readStatus": "loaded", "bodyRead": true },
+      { "path": "shared-runtime/agent-dispatch-runtime/shared-page-rendering-kernel.md", "readStatus": "loaded", "bodyRead": true },
+      { "path": "shared-runtime/agent-dispatch-runtime/lane-dispatch-index.md", "readStatus": "loaded", "bodyRead": true },
+      { "path": "shared-runtime/design-artifact-formats/design-project-file-format.md", "readStatus": "loaded", "bodyRead": true },
+      { "path": "shared-runtime/orchestration-summary-contract/orchestration-summary-contract.md", "readStatus": "loaded", "bodyRead": true },
+      { "path": "intent-workflows/intent-project-complex-build/orchestration-summary-fields.md", "readStatus": "loaded", "bodyRead": true }
+    ],
+    "contextReadScope": "Main Agent read orchestration-scope files (lane workflow, dispatch contracts, format spec, summary contract). Sub-Agents read visual-experience and delivery-quality constraint files directly per shared-page-rendering-kernel Phase 0/1 protocol.",
+    "validationRunDiscipline": {
+      "maxFullValidationRuns": 2,
+      "softWarningsTriggerRepair": false,
+      "blockingRepairMode": "targeted-once",
+      "forbiddenRepairTriggers": ["soft-warning-only", "provenance-warning-only", "style-warning-only"]
+    },
+    "lowValueCallWatchdog": {
+      "noProgressNextAction": "If 2 consecutive reasoning turns produce no file diff or structured decision, move to readiness or minimal blocked summary."
+    },
+    "deviceType": "desktop",
+    "projectName": "WorldviewAssistance 小说辅助网站",
+    "designRead": "novel-writing AI tool / creative writers / professional-utility / info-dense workbench / avoid generic mint/centered-hero SaaS look",
+    "designDials": { "layoutVariance": 4, "motionIntensity": 2, "visualDensity": 4 },
+    "styleDefinitionBrief": "AI novel-assistance workbench, cool blue (#3B82FC) on white/near-black, glassmorphism cards, icon-sidebar layout, Inter+Noto Sans SC, restrained elevation, document-dense.",
+    "styleContinuityAnchors": {
+      "typographySystem": { "title": "Inter, Noto Sans SC, sans-serif", "body": "Inter, Noto Sans SC, sans-serif" },
+      "radiusScale": { "small": "8px", "medium": "12px", "large": "16px", "full": "9999px" },
+      "surfaceDepthModel": "static surfaces border/surface-led (shadow alpha <=0.05); floating layers (modal/drawer/popover) may use deeper elevation",
+      "primaryHue": "#3B82FC",
+      "glassmorphism": "backdrop-filter blur(12px) saturate(150%)"
+    },
+    "cssPreflightEvidence": {
+      "command": "node apply-html-head-contract.mjs colors_and_type.css .preflight/preflight.html --title=Preflight --lang=zh --prefix=wa",
+      "exitCode": 0,
+      "infrastructureVerified": ["theme-vars", "semantic-token-fallback", "@theme inline", "tailwindcss CDN", "html class light"],
+      "status": "passed"
+    },
+    "generationTree": {
+      "root": "gen-project-shell",
+      "leaves": ["gen-page-legal", "gen-page-login", "gen-page-workspace-chat", "gen-page-workspace-draft", "gen-page-settings"],
+      "status": "planned"
+    },
+    "sharedProjectShellContract": {
+      "applies": true,
+      "type": "desktop-workbench",
+      "radiusScale": { "small": "8px", "medium": "12px", "large": "16px" },
+      "surfaceDepthModel": "border/surface-led static; floating layers deeper",
+      "sharedRegions": ["brand CSS (colors_and_type.css)", "theme toggle light/dark", "component classes wa-*", "inline SVG icons", "glassmorphism surfaces"]
+    },
+    "mobileNavigation": { "applies": false },
+    "wiringPlan": {
+      "visible": [
+        "legal → login (cta-agree)",
+        "login → workspace-chat (cta-login)",
+        "workspace-chat → workspace-draft (cta-draft)"
+      ],
+      "hidden": [
+        "login → legal (link-legal, hideEdge=true, reason=terms link)",
+        "workspace-chat → settings (nav-settings, hideEdge=true, reason=settings entry)",
+        "settings → workspace-chat (back-workspace, hideEdge=true, reason=back)",
+        "settings → legal (link-legal-terms, hideEdge=true, reason=terms link)",
+        "workspace-draft → workspace-chat (back-chat, hideEdge=true, reason=back to chat)"
+      ]
+    },
+    "hiddenInteractionPlan": [
+      { "domId": "link-legal", "source": "page-login", "target": "page-legal", "hideEdge": true },
+      { "domId": "nav-settings", "source": "page-workspace-chat", "target": "page-settings", "hideEdge": true },
+      { "domId": "back-workspace", "source": "page-settings", "target": "page-workspace-chat", "hideEdge": true },
+      { "domId": "link-legal-terms", "source": "page-settings", "target": "page-legal", "hideEdge": true },
+      { "domId": "back-chat", "source": "page-workspace-draft", "target": "page-workspace-chat", "hideEdge": true }
+    ],
+    "dispatchPreflightManifest": [],
+    "expectedDispatches": [],
+    "validationHistory": [],
+    "validationRepairLedger": []
+  },
+  "designSource": {
+    "operatingMode": "free-explore",
+    "cssFilePath": "colors_and_type.css",
+    "brandPrefix": "wa",
+    "styleConstraints": {
+      "radiusMax": 16,
+      "staticShadowAlphaMax": 0.05,
+      "singlePrimaryHueOnly": true,
+      "noSecondaryAccent": true
+    },
+    "libraryIdentity": null
+  },
+  "pages": [
+    {
+      "nodeId": "page-legal",
+      "htmlSrc": "pages/legal.html",
+      "title": "法律合规页",
+      "pageIndex": 1,
+      "visualNorthStar": "Centered glassmorphism compliance card, max-width 640px, 6 numbered clause sections with bold titles, prohibited-uses section in warning red, agree checkbox gating the primary button, scrollable content area, light/dark toggle.",
+      "compositionPattern": "centered-modal-card",
+      "continuityAnchors": ["brand blue #3B82FC accent", "glassmorphism card surface", "wa-btn primary/secondary", "light/dark theme toggle", "inline SVG icons"],
+      "componentPlan": ["wa-glass card", "wa-btn-primary", "wa-btn-secondary", "checkbox", "warning callout", "theme toggle"],
+      "imagePlan": [],
+      "chartsRequired": false
+    },
+    {
+      "nodeId": "page-login",
+      "htmlSrc": "pages/login.html",
+      "title": "登录注册页",
+      "pageIndex": 2,
+      "visualNorthStar": "Centered login/register card max-width 400px, book logo + subtitle, username/password inputs with show/hide toggle, orange warning box about no-password-reset, login/register tab toggle, terms link at bottom, soft gradient background.",
+      "compositionPattern": "centered-auth-card",
+      "continuityAnchors": ["brand blue #3B82FC accent", "glassmorphism card surface", "wa-btn-primary", "wa-input", "light/dark theme toggle", "warning callout"],
+      "componentPlan": ["wa-glass card", "wa-btn-primary", "wa-input", "password toggle", "tab toggle", "warning box (orange)", "theme toggle"],
+      "imagePlan": [],
+      "chartsRequired": false
+    },
+    {
+      "nodeId": "page-workspace-chat",
+      "htmlSrc": "pages/workspace-chat.html",
+      "title": "主工作台 · 对话模式",
+      "pageIndex": 3,
+      "visualNorthStar": "Four-column desktop workbench: project bar(200px) + chat area(flex:1) + icon sidebar(48px) + content panel(360px). Chat shows user bubbles (right, blue), narrator cards (left), character cards (left, blue 3px bar), AI citation cards, suggestion pills, typing indicator, multi-line input. Top bar with project name + search + theme + draft toggle.",
+      "compositionPattern": "multi-pane-workbench",
+      "continuityAnchors": ["brand blue #3B82FC accent", "glassmorphism surfaces", "icon sidebar (48px fixed)", "content panel 360px fixed width", "project bar 200px", "light/dark theme toggle", "inline SVG icons", "wa-pill suggestion bubbles"],
+      "componentPlan": ["project bar", "top bar", "chat message list (user/narrator/character)", "AI citation card", "suggestion pills", "typing indicator", "input box", "icon sidebar", "content panel with tabs (worldview/character/timeline/outline/excerpt/prompt)", "theme toggle"],
+      "imagePlan": [],
+      "chartsRequired": false
+    },
+    {
+      "nodeId": "page-workspace-draft",
+      "htmlSrc": "pages/workspace-draft.html",
+      "title": "主工作台 · 试写作模式",
+      "pageIndex": 4,
+      "visualNorthStar": "Five-column split workbench: project bar(200px) + writing area(flex:1.4) + chat area(flex:1) + icon sidebar(48px) + content panel(360px). Writing area has chapter selector, rich text editor (15px, line-height 1.9), AI suggestion float bar, bottom toolbar. Chat area narrower than chat mode.",
+      "compositionPattern": "multi-pane-workbench-split",
+      "continuityAnchors": ["brand blue #3B82FC accent", "glassmorphism surfaces", "icon sidebar (48px fixed)", "content panel 360px fixed width", "project bar 200px", "light/dark theme toggle", "inline SVG icons"],
+      "componentPlan": ["project bar", "writing area (chapter selector + editor + AI suggestion bar + toolbar)", "chat area (narrower)", "icon sidebar", "content panel", "theme toggle"],
+      "imagePlan": [],
+      "chartsRequired": false
+    },
+    {
+      "nodeId": "page-settings",
+      "htmlSrc": "pages/settings.html",
+      "title": "设置页",
+      "pageIndex": 5,
+      "visualNorthStar": "Single-column centered page max-width 720px with back button. Cards for: LLM API config (provider/address/key/model + test connectivity), search API (collapsible), image API (collapsible), theme selector (light/dark/system), data management (download JSON/Markdown + delete account red), legal links (terms + privacy).",
+      "compositionPattern": "single-column-settings",
+      "continuityAnchors": ["brand blue #3B82FC accent", "glassmorphism card surfaces", "wa-btn-primary/secondary/danger", "wa-input", "light/dark theme toggle", "inline SVG icons"],
+      "componentPlan": ["back button", "API config cards", "connectivity test button", "theme selector", "download buttons", "delete account (danger)", "legal links", "theme toggle"],
+      "imagePlan": [],
+      "chartsRequired": false
+    }
+  ],
+  "assets": []
+}
