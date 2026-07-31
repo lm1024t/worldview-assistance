@@ -23,6 +23,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
 
       - name: Determine basePath
         id: basepath
@@ -30,16 +32,16 @@ jobs:
           REPO="${{ github.event.repository.name }}"
           OWNER="${{ github.repository_owner }}"
           CUSTOM="${{ vars.CUSTOM_DOMAIN }}"
-          # 自定义域名 或 用户页面 (username.github.io) → 不需要 basePath
           if [[ -n "$CUSTOM" ]] || [[ "$REPO" == "$OWNER.github.io" ]]; then
             echo "repo_name=" >> $GITHUB_OUTPUT
           else
             echo "repo_name=$REPO" >> $GITHUB_OUTPUT
           fi
+          echo "Using repo_name: $REPO, owner: $OWNER, custom: $CUSTOM"
 
       - name: Install dependencies
         working-directory: frontend
-        run: npm install
+        run: npm install --no-audit --no-fund
 
       - name: Build
         working-directory: frontend
@@ -47,8 +49,13 @@ jobs:
           NEXT_PUBLIC_REPO_NAME: ${{ steps.basepath.outputs.repo_name }}
         run: npx next build --webpack
 
-      - name: Add .nojekyll
-        run: touch frontend/out/.nojekyll
+      - name: Verify output
+        run: |
+          echo "=== Build output ==="
+          ls -la frontend/out/ || echo "NO OUTPUT DIR"
+          echo "=== .nojekyll ==="
+          touch frontend/out/.nojekyll
+          ls -la frontend/out/.nojekyll
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
