@@ -1,5 +1,6 @@
 # 依赖
 node_modules/
+frontend/package-lock.json
 
 # 构建产物
 frontend/out/
